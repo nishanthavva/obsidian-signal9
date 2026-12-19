@@ -126,20 +126,32 @@ select.dropdown:focus {
   box-shadow: 0 0 0 2px var(--s9-ring);
 }
 
-/* Checkbox Toggle Switches */
+/* Checkbox Toggle Switches
+   Use inset box-shadow instead of border so Obsidian's toggle thumb stays dead-center */
 .checkbox-container {
   background-color: var(--s9-hover-strong);
-  border: 1px solid var(--s9-line-strong);
-  box-shadow: none;
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--s9-line);
+}
+
+.checkbox-container::after {
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.theme-dark .checkbox-container:not(.is-enabled)::after {
+  background-color: var(--s9-fg-muted);
 }
 
 .checkbox-container.is-enabled {
-  background-color: var(--s9-cta-bg);
-  border-color: var(--s9-cta-bg);
+  background-color: var(--s9-primary);
+  border: none;
+  box-shadow: none;
 }
 
 .checkbox-container.is-enabled::after {
-  background-color: var(--s9-cta-fg);
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
 
 /* Range Sliders */

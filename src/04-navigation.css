@@ -154,10 +154,29 @@ body:not(.is-grabbing) .nav-file-title.is-active:hover {
   padding: 12px 14px 24px;
 }
 
+/* Single unbroken vertical base rail on top-level outline branches so Chromium
+   fractional-DPI subpixel rounding (e.g. 125% Windows scaling at H4 depth) can
+   never create a 1px stair-step jog across nested heading rows */
+.workspace-leaf-content[data-type='outline'] .outline > .tree-item {
+  position: relative;
+  margin-block: 0;
+}
+
+.workspace-leaf-content[data-type='outline'] .outline > .tree-item::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0;
+  width: 2px;
+  background-color: var(--s9-line);
+  pointer-events: none;
+}
+
 .workspace-leaf-content[data-type='outline'] .tree-item-self {
   position: relative;
+  z-index: 1;
   border-radius: 0;
-  border-inline-start: 2px solid var(--s9-line);
+  border-inline-start: 2px solid transparent;
   background-color: transparent;
   padding-block: 5px;
   padding-inline: 13px 10px;
@@ -185,13 +204,12 @@ body:not(.is-grabbing) .workspace-leaf-content[data-type='outline'] .tree-item-s
   background-color: transparent;
 }
 
-/* Match Obsidian's outline nesting offset so every depth aligns its left
-   border onto one razor-straight unbroken vertical rail */
+/* Preserve Obsidian's native .tree-item-children horizontal offset (12px margin +
+   4px padding + 1px transparent guide = 17px/level) so it cancels Obsidian's inline
+   negative margin-inline-start on nested .tree-item-self rows, aligning every depth
+   onto one razor-straight unbroken vertical rail */
 .workspace-leaf-content[data-type='outline'] .tree-item-children {
-  border-inline-start: none;
   margin-block: 0;
-  margin-inline-start: 0;
-  padding-inline-start: 10px;
 }
 
 .workspace-leaf-content[data-type='outline'] .tree-item-inner {

@@ -311,7 +311,7 @@ body {
   --mobile-sidebar-background: var(--s9-sidebar-bg);
   --canvas-background: var(--s9-canvas-bg);
   --search-result-background: var(--s9-card-bg);
-  --toggle-thumb-color: var(--s9-fg);
+  --toggle-thumb-color: #ffffff;
 
   --color-red-rgb: 253, 115, 109;
   --color-red: #fd736d;
