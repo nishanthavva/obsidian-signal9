@@ -131,8 +131,12 @@ assert(
   'Styles all 4 Tooltip arrow placements'
 );
 assert(
-  !/^\s*button\s*\{/m.test(withoutComments),
+  !/[}\n]\s*button\s*\{|^button\s*\{/.test(withoutComments),
   'Guardrail: No unscoped bare `button {` rule (prevents leaking borders into Properties & icon buttons)'
+);
+assert(
+  !/:has\(/i.test(withoutComments),
+  'Performance: Zero `:has()` selectors (eliminates Obsidian broad selector invalidation warnings)'
 );
 assert(
   !/width:\s*max-content\s*;/i.test(withoutComments),
@@ -176,7 +180,7 @@ assert(css.includes('@media print'), 'Includes Print / PDF export styles');
 assert(css.includes('prefers-reduced-motion'), 'Respects prefers-reduced-motion accessibility');
 assert(css.includes(':focus-visible'), 'Includes keyboard :focus-visible outlines');
 assert(css.includes('.mermaid'), 'Styles Mermaid diagrams');
-assert(css.includes('mjx-container'), 'Styles MathJax equations');
+assert(css.includes('.MathJax'), 'Styles MathJax equations');
 assert(css.includes('.workspace-tabs.mod-stacked'), 'Styles Stacked Tabs');
 
 // 5. Style Settings @settings YAML Safety Validation
@@ -230,8 +234,8 @@ assert(
     : `Undefined --s9-* tokens found: ${undefinedTokens.join(', ')}`
 );
 
-const darkBlock = withoutComments.match(/\.theme-dark\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
-const lightBlock = withoutComments.match(/\.theme-light\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+const darkBlock = withoutComments.match(/\.theme-dark\s*\{([^}]*)\}/)?.[1] ?? '';
+const lightBlock = withoutComments.match(/\.theme-light\s*\{([^}]*)\}/)?.[1] ?? '';
 const darkS9 = new Set([...darkBlock.matchAll(/(--s9-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
 const lightS9 = new Set([...lightBlock.matchAll(/(--s9-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
 const missingInLight = [...darkS9].filter((t) => !lightS9.has(t));
@@ -283,7 +287,7 @@ assert(
 );
 assert(
   !/body\s*\{[^}]*text-rendering\s*:\s*optimizeLegibility/i.test(withoutComments) &&
-    css.includes('--s9-code-ligatures: none') &&
+    /--s9-code-ligatures\s*:\s*none/i.test(css) &&
     css.includes('s9-code-ligatures'),
   'Code Ligatures Guardrail: Default off (`--s9-code-ligatures: none`), zero global `optimizeLegibility`, toggleable via Style Settings'
 );

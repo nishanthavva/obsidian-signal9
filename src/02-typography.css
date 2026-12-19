@@ -157,10 +157,8 @@ body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .Hy
 }
 
 /* Keep the H1-H6 level label visible in focal accent when a heading is collapsed */
-body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6):has(.heading-collapse-indicator.is-collapsed)::before,
 body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6).is-collapsed::before,
-body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):has(.cm-fold-indicator.is-collapsed)::before,
-body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):has(.collapse-indicator.is-collapsed)::before {
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).is-collapsed::before {
   color: var(--s9-primary);
 }
 
@@ -271,7 +269,6 @@ body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .Hy
 .markdown-rendered del,
 .cm-strikethrough {
   color: var(--s9-fg-muted);
-  text-decoration-color: var(--s9-fg-faint);
 }
 
 /* Editorial Links */
@@ -283,10 +280,8 @@ body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .Hy
 .cm-s-obsidian .cm-url {
   color: var(--link-color);
   font-weight: 500;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
   transition: color var(--s9-fast) var(--s9-ease),
-              text-decoration-color var(--s9-fast) var(--s9-ease),
+              border-bottom-color var(--s9-fast) var(--s9-ease),
               opacity var(--s9-fast) var(--s9-ease);
 }
 
@@ -303,18 +298,19 @@ body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .Hy
   text-decoration: none;
 }
 
-.theme-light .markdown-rendered a,
+.theme-light .markdown-rendered a:not(.tag),
 .theme-light .cm-s-obsidian .cm-hmd-internal-link,
 .theme-light .cm-s-obsidian .cm-link {
-  text-decoration: underline;
-  text-decoration-color: rgba(20, 22, 26, 0.32);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(20, 22, 26, 0.32);
+  padding-bottom: 1px;
 }
 
-.theme-light .markdown-rendered a:hover,
+.theme-light .markdown-rendered a:not(.tag):hover,
 .theme-light .cm-s-obsidian .cm-hmd-internal-link:hover,
 .theme-light .cm-s-obsidian .cm-link:hover {
   color: var(--s9-fg);
-  text-decoration-color: var(--s9-fg);
+  border-bottom-color: var(--s9-fg);
 }
 
 /* Unresolved internal links */
@@ -322,9 +318,9 @@ body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .Hy
 .cm-s-obsidian .cm-hmd-internal-link.is-unresolved {
   color: var(--link-unresolved-color);
   opacity: 0.72;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: var(--s9-line-strong);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--s9-line-strong);
+  padding-bottom: 1px;
 }
 
 .markdown-rendered a.is-unresolved:hover {

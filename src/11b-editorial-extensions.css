@@ -290,16 +290,25 @@ body:not(.s9-disable-outliner-bullets) .markdown-source-view.mod-cm6 .cm-active-
 .callout[data-callout='grid'] > .callout-content,
 .callout[data-callout='img-grid'] > .callout-content {
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.callout[data-callout='gallery'] > .callout-content > p,
+.callout[data-callout='grid'] > .callout-content > p,
+.callout[data-callout='img-grid'] > .callout-content > p {
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
   align-items: start;
 }
 
-.callout[data-callout='gallery'] > .callout-content > p,
-.callout[data-callout='grid'] > .callout-content > p,
-.callout[data-callout='img-grid'] > .callout-content > p {
-  display: contents;
+.callout[data-callout='gallery'] > .callout-content > p br,
+.callout[data-callout='grid'] > .callout-content > p br,
+.callout[data-callout='img-grid'] > .callout-content > p br {
+  display: none;
 }
 
 .callout[data-callout='gallery'] img,
@@ -311,28 +320,19 @@ body:not(.s9-disable-outliner-bullets) .markdown-source-view.mod-cm6 .cm-active-
   object-fit: cover;
 }
 
-/* Per-note cssclasses: [img-grid] & inline #grid hash modifier */
-.markdown-preview-view.img-grid p:has(img + img),
-.markdown-preview-view.img-grid p:has(.image-embed + .image-embed),
-.markdown-rendered p:has(img[src*='#grid']),
-.markdown-rendered p:has(.image-embed[src*='#grid']) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 14px;
-  align-items: start;
+/* Per-note cssclasses: [img-grid] & inline #grid hash modifier (zero-:has selector) */
+.markdown-preview-view.img-grid p > img,
+.markdown-preview-view.img-grid p > .image-embed,
+.markdown-rendered p > img[src*='#grid'],
+.markdown-rendered p > .image-embed[src*='#grid'] {
+  display: inline-block;
+  width: calc(50% - 8px);
+  vertical-align: top;
+  margin: 4px;
 }
 
-.markdown-preview-view.img-grid p:has(img + img) br,
-.markdown-preview-view.img-grid p:has(.image-embed + .image-embed) br,
-.markdown-rendered p:has(img[src*='#grid']) br,
-.markdown-rendered p:has(.image-embed[src*='#grid']) br {
-  display: none;
-}
-
-.markdown-preview-view.img-grid p:has(img + img) img,
-.markdown-preview-view.img-grid p:has(.image-embed + .image-embed) img,
-.markdown-rendered p:has(img[src*='#grid']) img,
-.markdown-rendered p:has(.image-embed[src*='#grid']) img {
+.markdown-preview-view.img-grid p > .image-embed img,
+.markdown-rendered p > .image-embed[src*='#grid'] img {
   width: 100%;
   height: auto;
   display: block;
@@ -554,29 +554,25 @@ body:not(.s9-disable-image-zoom) .markdown-rendered img:not(.emoji):active {
   color: var(--s9-primary);
 }
 
-/* Nested milestone callouts inside > [!timeline] */
-.callout[data-callout='timeline'] > .callout-content:has(> .callout) {
-  position: relative;
-  padding-inline-start: 28px;
-}
-
-.callout[data-callout='timeline'] > .callout-content:has(> .callout)::before {
-  content: '';
-  position: absolute;
-  inset-inline-start: 7px;
-  top: 14px;
-  bottom: 14px;
-  width: 1px;
-  background-color: var(--s9-line-strong);
-}
-
+/* Nested milestone callouts inside > [!timeline] (zero-:has vertical rail) */
 .callout[data-callout='timeline'] > .callout-content > .callout {
   position: relative;
   background-color: var(--s9-card-bg);
   border: 1px solid var(--s9-line);
   border-radius: var(--s9-radius);
   padding: 12px 16px;
-  margin: 0 0 14px;
+  margin-block: 0 14px;
+  margin-inline-start: 28px;
+}
+
+.callout[data-callout='timeline'] > .callout-content > .callout:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: -22px;
+  top: 24px;
+  bottom: -24px;
+  width: 1px;
+  background-color: var(--s9-line-strong);
 }
 
 .callout[data-callout='timeline'] > .callout-content > .callout:last-child {
@@ -833,9 +829,12 @@ body:not(.s9-disable-image-zoom) .markdown-rendered img:not(.emoji):active {
   margin: 0;
 }
 
-.callout[data-callout='infobox'] > .callout-content > p:has(img),
-.callout[data-callout='infobox'] > .callout-content > p:has(.image-embed) {
-  padding: 0;
+.callout[data-callout='infobox'] > .callout-content > p > img:not(.emoji),
+.callout[data-callout='infobox'] > .callout-content > p > .image-embed {
+  width: calc(100% + 28px);
+  max-width: none;
+  margin-block: -10px;
+  margin-inline: -14px;
 }
 
 .callout[data-callout='infobox'] img:not(.emoji) {

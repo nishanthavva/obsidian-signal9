@@ -94,7 +94,7 @@ body.s9-simple-hr .markdown-source-view.mod-cm6 .hr hr {
   background-image: none;
   background-color: var(--s9-line);
   border: none;
-  clip-path: none;
+  border-radius: 0;
 }
 
 /* DM Sans blockquotes instead of Source Serif 4 */
@@ -106,16 +106,17 @@ body.s9-sans-blockquotes .cm-s-obsidian .HyperMD-quote {
 }
 
 /* Always underline links in Dark Mode */
-body.s9-underline-dark-links.theme-dark .markdown-rendered a,
+body.s9-underline-dark-links.theme-dark .markdown-rendered a:not(.tag),
 body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-hmd-internal-link,
 body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-link {
-  text-decoration: underline;
-  text-decoration-color: rgba(245, 196, 81, 0.42);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(245, 196, 81, 0.42);
+  padding-bottom: 1px;
 }
 
-body.s9-underline-dark-links.theme-dark .markdown-rendered a:hover,
+body.s9-underline-dark-links.theme-dark .markdown-rendered a:not(.tag):hover,
 body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-hmd-internal-link:hover {
-  text-decoration-color: var(--s9-primary-hover);
+  border-bottom-color: var(--s9-primary-hover);
 }
 
 /* Optional Amber-Gold accent mode in Light Mode */

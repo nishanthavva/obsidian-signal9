@@ -237,12 +237,12 @@ progress::-webkit-progress-value {
   color: var(--s9-fg);
 }
 
-.markdown-rendered mjx-container,
-.cm-s-obsidian mjx-container {
+.markdown-rendered .MathJax,
+.cm-s-obsidian .MathJax {
   color: var(--s9-fg);
 }
 
-.markdown-rendered mjx-container[display='true'] {
+.markdown-rendered .MathJax[display='true'] {
   margin: 0;
 }
 

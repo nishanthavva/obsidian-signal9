@@ -27,7 +27,6 @@ body:not(.s9-disable-alt-checkboxes) li[data-task='-'],
 body:not(.s9-disable-alt-checkboxes) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='-'] {
   color: var(--s9-fg-faint);
   text-decoration: line-through;
-  text-decoration-color: var(--s9-task-done-strike);
 }
 
 /* [/] In Progress */
@@ -336,7 +335,6 @@ body.print,
   .markdown-rendered table,
   .callout,
   .markdown-rendered .mermaid {
-    break-inside: avoid;
     page-break-inside: avoid;
   }
 
@@ -344,7 +342,6 @@ body.print,
   .markdown-rendered h2,
   .markdown-rendered h3,
   .markdown-rendered h4 {
-    break-after: avoid;
     page-break-after: avoid;
   }
 

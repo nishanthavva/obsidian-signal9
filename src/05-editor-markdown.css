@@ -110,8 +110,6 @@
   border-radius: var(--code-radius);
   padding: 1.5px 6px;
   vertical-align: baseline;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 /* Inline code inside Headings - inherits bold weight & crisp chip feel */
@@ -292,14 +290,7 @@
   );
   border-top: 1px solid var(--s9-line-soft);
   border-bottom: 1px solid var(--s9-line-soft);
-  clip-path: polygon(
-    6px 0,
-    calc(100% - 6px) 0,
-    100% 50%,
-    calc(100% - 6px) 100%,
-    6px 100%,
-    0 50%
-  );
+  border-radius: 3px;
 }
 
 /* --------------------------------------------------------------------------
@@ -434,8 +425,6 @@ input[type='checkbox'].task-list-item-checkbox:checked::after {
 .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='x'],
 .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='X'] {
   color: var(--s9-fg-subtle);
-  text-decoration-color: var(--s9-task-done-strike);
-  text-decoration-thickness: 1px;
 }
 
 /* --------------------------------------------------------------------------

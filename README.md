@@ -202,7 +202,7 @@ node scripts/fetch-fonts.mjs  # Re-fetch official SIL OFL variable .woff2 font b
 .
 ├── manifest.json                 # Obsidian theme manifest
 ├── theme.css                     # Compiled production theme (zero network calls)
-├── screenshot.png                # 512x288 (16:9) Dark/Light split thumbnail for Obsidian directory
+├── screenshot.png                # 1280x720 (16:9) Dark/Light split thumbnail for Obsidian directory
 ├── screenshots/
 │   ├── dark.png                  # Full-resolution Dark Mode preview
 │   └── light.png                 # Full-resolution Light Mode preview

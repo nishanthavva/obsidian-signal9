@@ -85,21 +85,50 @@ function buildEmbeddedFontsCss() {
   ].join('\n');
 }
 
+function minifyCssPreservingSettings(source) {
+  const preserved = [];
+  const placeholderPrefix = '__S9_PRESERVED_BLOCK_';
+
+  // Preserve /* @settings ... */ YAML blocks and quoted strings/data URIs verbatim
+  let masked = source.replace(/\/\*\s*@settings[\s\S]*?\*\//g, (match) => {
+    const id = preserved.length;
+    preserved.push(`\n${match}\n`);
+    return `${placeholderPrefix}${id}__`;
+  });
+
+  // Strip all remaining standard CSS comments
+  masked = masked.replace(/\/\*[\s\S]*?\*\//g, '');
+
+  // Mask quoted strings ('...' and "...") so their whitespace/chars are untouched
+  masked = masked.replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g, (match) => {
+    const id = preserved.length;
+    preserved.push(match);
+    return `${placeholderPrefix}${id}__`;
+  });
+
+  // Collapse whitespace safely without breaking calc(), media queries, or descendant :pseudo selectors
+  let out = masked
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}>~;])\s*/g, '$1')
+    .replace(/,\s+/g, ',')
+    .replace(/;}/g, '}')
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
+    .replace(/([a-z0-9-])\s*:\s+/gi, '$1:')
+    .trim();
+
+  // Restore masked strings and @settings blocks in reverse order
+  for (let i = preserved.length - 1; i >= 0; i--) {
+    out = out.replace(`${placeholderPrefix}${i}__`, () => preserved[i]);
+  }
+  return out.trim();
+}
+
 function build() {
   const manifest = readManifest();
   const files = getSourceFiles();
 
-  const header = [
-    '/*',
-    ` * ${manifest.name} v${manifest.version} - Obsidian Theme`,
-    ' * Editorial technical-handbook aesthetic for Obsidian.',
-    ' * Warm obsidian dark mode, crisp paper light mode, amber-gold focal accents,',
-    ' * self-contained DM Sans + JetBrains Mono + Source Serif 4 variable fonts.',
-    ' *',
-    ' * Generated from assets/fonts/*.woff2 + src/*.css - run `node scripts/build.mjs`.',
-    ' */',
-    '',
-  ].join('\n');
+  const header = `/* ${manifest.name} v${manifest.version} - Obsidian Theme | MIT License | Generated via scripts/build.mjs */`;
 
   const bodyChunks = [buildEmbeddedFontsCss()];
 
@@ -107,13 +136,12 @@ function build() {
     const fullPath = path.join(SRC_DIR, file);
     const raw = fs.readFileSync(fullPath, 'utf8').replace(/\r\n/g, '\n').trim();
     if (raw.length > 0) {
-      bodyChunks.push(
-        `/* ==========================================================================\n   ${file}\n   ========================================================================== */\n\n${raw}`
-      );
+      bodyChunks.push(raw);
     }
   }
 
-  const output = [header, bodyChunks.join('\n\n\n'), ''].join('\n');
+  const minifiedBody = minifyCssPreservingSettings(bodyChunks.join('\n\n'));
+  const output = `${header}\n${minifiedBody}\n`;
   fs.writeFileSync(OUT_FILE, output, 'utf8');
 
   const kb = (Buffer.byteLength(output, 'utf8') / 1024).toFixed(1);
