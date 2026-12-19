@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local design exploration & audit mockups (kept out of public repo)
+preview/standout-snippets.html
+preview/standout-snippets-part2.html
+preview/top-themes-audit.html

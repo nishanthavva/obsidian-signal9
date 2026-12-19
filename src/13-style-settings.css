@@ -1,0 +1,678 @@
+/* ==========================================================================
+   Style Settings Plugin Support
+   Toggles for Signal9 signature motifs, typography, density & color surfaces
+   ========================================================================== */
+
+/* Hide 3-dot window header on code blocks (Reading View & Live Preview) */
+body.s9-hide-code-dots .markdown-rendered pre:not(.frontmatter) {
+  padding-top: 0;
+}
+
+body.s9-hide-code-dots .markdown-rendered pre:not(.frontmatter)::before {
+  display: none;
+}
+
+body.s9-hide-code-dots .markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock-begin:not(.cm-active) {
+  background-image: none;
+}
+
+body.s9-hide-code-dots .markdown-rendered pre > button.copy-code-button {
+  top: 8px;
+  inset-inline-end: 8px;
+}
+
+/* Optional JetBrains Mono Programming Ligatures (Off by default for unambiguous === / =>) */
+body.s9-code-ligatures {
+  --s9-code-ligatures: contextual;
+}
+
+body.s9-code-ligatures .markdown-rendered pre:not(.frontmatter),
+body.s9-code-ligatures .markdown-rendered pre:not(.frontmatter) > code,
+body.s9-code-ligatures .markdown-rendered :not(pre) > code,
+body.s9-code-ligatures .HyperMD-codeblock,
+body.s9-code-ligatures .cm-inline-code {
+  font-feature-settings: 'calt' 1, 'liga' 1;
+}
+
+/* Optional Horizontal Scroll in Code Blocks (No-Wrap Reading & Live Preview) */
+body.s9-code-scroll {
+  --code-white-space: pre;
+}
+
+body.s9-code-scroll .markdown-source-view.mod-cm6 .HyperMD-codeblock:not(.HyperMD-codeblock-begin) {
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Optional Native Obsidian Accent Color Sync (respects Appearance -> Accent color picker) */
+body.s9-use-obsidian-accent {
+  --s9-primary: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --s9-primary-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 8%));
+  --s9-cta-bg: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --s9-cta-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 8%));
+  --s9-accent-wash: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.11);
+  --s9-accent-wash-strong: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.18);
+  --s9-accent-line: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.38);
+  --s9-ring: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.40);
+  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-1: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-2: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 8%));
+}
+
+/* Seamless / Borderless Embeds (blends transclusions cleanly into parent note) */
+body.s9-seamless-embeds .markdown-embed,
+body.s9-seamless-embeds .internal-embed.markdown-embed {
+  background-color: transparent;
+  border: none;
+  border-inline-start: 2px solid var(--s9-line-strong);
+  border-radius: 0;
+}
+
+body.s9-seamless-embeds .markdown-embed-title {
+  background-color: transparent;
+  border-bottom: none;
+  padding: 0 32px 6px 16px;
+}
+
+body.s9-seamless-embeds .markdown-embed-content {
+  padding: 4px 0 4px 16px;
+}
+
+body.s9-hide-embed-titles .markdown-embed-title {
+  display: none;
+}
+
+/* Adaptive Dark Mode PDFs (gentle inversion for bright white pages in Dark Mode) */
+body.s9-dark-pdf-invert.theme-dark .pdf-viewer .page {
+  filter: invert(0.88) hue-rotate(180deg) contrast(0.95);
+}
+
+/* Minimal 1px hairline horizontal rules instead of hatched dividers */
+body.s9-simple-hr .markdown-rendered hr,
+body.s9-simple-hr .markdown-source-view.mod-cm6 .hr hr {
+  height: 1px;
+  background-image: none;
+  background-color: var(--s9-line);
+  border: none;
+  clip-path: none;
+}
+
+/* DM Sans blockquotes instead of Source Serif 4 */
+body.s9-sans-blockquotes .markdown-rendered blockquote,
+body.s9-sans-blockquotes .cm-s-obsidian .HyperMD-quote {
+  font-family: var(--font-text);
+  font-size: 1.04em;
+  line-height: 1.62;
+}
+
+/* Always underline links in Dark Mode */
+body.s9-underline-dark-links.theme-dark .markdown-rendered a,
+body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-hmd-internal-link,
+body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 196, 81, 0.42);
+}
+
+body.s9-underline-dark-links.theme-dark .markdown-rendered a:hover,
+body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-hmd-internal-link:hover {
+  text-decoration-color: var(--s9-primary-hover);
+}
+
+/* Optional Amber-Gold accent mode in Light Mode */
+body.s9-light-gold-accent.theme-light {
+  --s9-primary: #a57700;
+  --s9-primary-hover: #875f00;
+  --s9-accent-wash: rgba(245, 196, 81, 0.16);
+  --s9-accent-line: rgba(165, 119, 0, 0.40);
+  --s9-nav-active-bg: rgba(245, 196, 81, 0.20);
+  --s9-nav-active-border: rgba(165, 119, 0, 0.42);
+  --s9-nav-active-fg: #6b4b00;
+  --blockquote-border-color: #d9a11b;
+  --link-color: #966b00;
+  --link-color-hover: #6b4b00;
+  --link-external-color: #966b00;
+  --link-external-color-hover: #6b4b00;
+}
+
+/* Optional Colored Heading Bars in Light Mode (default Light Mode uses stepped monochrome ink bars) */
+body.s9-light-colored-heading-bars.theme-light,
+body.s9-colored-heading-text.theme-light {
+  --s9-h1: #8f6200;
+  --s9-h2: #9a4e17;
+  --s9-h3: #146346;
+  --s9-h4: #1f4c8c;
+  --s9-h5: #6d3f9c;
+  --s9-h6: var(--s9-fg-label);
+}
+
+/* Optional Colored Heading Text (by default only the Border-style indicator bars are colored) */
+body.s9-colored-heading-text {
+  --h1-color: var(--s9-h1);
+  --h2-color: var(--s9-h2);
+  --h3-color: var(--s9-h3);
+  --h4-color: var(--s9-h4);
+  --h5-color: var(--s9-h5);
+  --h6-color: var(--s9-h6);
+}
+
+/* Compact Heading Scale */
+body.s9-compact-headings {
+  --inline-title-size: 1.85rem;
+  --h1-size: 1.55rem;
+  --h2-size: 1.3rem;
+  --h3-size: 1.12rem;
+  --h4-size: 1.02rem;
+}
+
+/* Dark Surface Brightness Presets */
+body.s9-dark-true-black.theme-dark {
+  --s9-page-bg: #000000;
+  --s9-canvas-bg: #000000;
+  --s9-sidebar-bg: #050505;
+  --s9-card-bg: #0a0a09;
+  --s9-popover-bg: #080808;
+  --s9-code-header-bg: #050505;
+}
+
+body.s9-dark-elevated.theme-dark {
+  --s9-page-bg: #0f0f0e;
+  --s9-canvas-bg: #141413;
+  --s9-sidebar-bg: #111110;
+  --s9-card-bg: #1a1917;
+  --s9-popover-bg: #161514;
+  --s9-code-header-bg: #131312;
+}
+
+/* --------------------------------------------------------------------------
+   Workspace Chrome Modes: Floating Card Panes, Auto-Hide Ribbon & Status Pill
+   -------------------------------------------------------------------------- */
+body.s9-floating-workspace:not(.is-mobile) .workspace {
+  padding: 0 8px 8px;
+  gap: 8px;
+  background-color: var(--s9-page-bg);
+}
+
+body.s9-floating-workspace:not(.is-mobile) .workspace-ribbon.mod-left {
+  border-inline-end: none;
+}
+
+body.s9-floating-workspace.is-popout-window:not(.is-mobile) .workspace {
+  padding: 6px;
+}
+
+body.s9-floating-workspace.is-fullscreen:not(.is-mobile) .workspace {
+  padding: 6px;
+}
+
+body.s9-floating-workspace:not(.is-mobile) .workspace-split.mod-left-split,
+body.s9-floating-workspace:not(.is-mobile) .workspace-split.mod-right-split,
+body.s9-floating-workspace:not(.is-mobile) .workspace-split.mod-root > .workspace-tabs {
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius-lg);
+  overflow: hidden;
+}
+
+body.s9-floating-workspace:not(.is-mobile) .workspace-split.mod-root {
+  gap: 8px;
+  background-color: var(--s9-page-bg);
+}
+
+body.s9-floating-workspace:not(.is-mobile) .workspace-leaf-resize-handle {
+  border-color: transparent;
+}
+
+body.s9-floating-workspace:not(.is-mobile) .workspace-leaf-resize-handle:hover,
+body.s9-floating-workspace:not(.is-mobile) .workspace-leaf-resize-handle:active {
+  border-color: var(--s9-accent-line);
+}
+
+/* Auto-Hide Left Ribbon (Desktop) */
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed) {
+  width: 12px;
+  min-width: 12px;
+  padding-inline: 0;
+  overflow: hidden;
+  transition: width var(--s9-med) var(--s9-ease),
+              min-width var(--s9-med) var(--s9-ease);
+}
+
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed) .side-dock-actions,
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed) .side-dock-settings {
+  opacity: 0;
+  transition: opacity var(--s9-fast) var(--s9-ease);
+}
+
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed):hover,
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed):focus-within {
+  width: var(--ribbon-width);
+  min-width: var(--ribbon-width);
+}
+
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed):hover .side-dock-actions,
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed):hover .side-dock-settings,
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed):focus-within .side-dock-actions,
+body.s9-auto-hide-ribbon:not(.is-mobile) .workspace-ribbon.mod-left:not(.is-collapsed):focus-within .side-dock-settings {
+  opacity: 1;
+}
+
+/* Floating Translucent Status Bar Pill (Desktop) */
+body.s9-floating-status:not(.is-mobile) .status-bar {
+  bottom: 12px;
+  inset-inline-end: 16px;
+  border: 1px solid var(--s9-line-strong);
+  border-radius: 999px;
+  padding: 4px 12px;
+  background-color: var(--s9-graph-hud-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-s);
+  opacity: 0.68;
+  transition: opacity var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+body.s9-floating-status:not(.is-mobile) .status-bar:hover {
+  opacity: 1;
+  border-color: var(--s9-accent-line);
+  color: var(--s9-fg);
+}
+
+/* --------------------------------------------------------------------------
+   Subtle Color-Coded Top-Level Folders (PARA / Johnny.Decimal Scannability)
+   -------------------------------------------------------------------------- */
+body.s9-colored-folders .nav-files-container > div > .nav-folder > .nav-folder-title {
+  position: relative;
+  padding-inline-start: 15px;
+}
+
+body.s9-colored-folders .nav-files-container > div > .nav-folder > .nav-folder-title::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background-color: var(--s9-h1);
+}
+
+body.s9-colored-folders .nav-files-container > div > .nav-folder:nth-of-type(6n + 2) > .nav-folder-title::before {
+  background-color: var(--s9-h2);
+}
+
+body.s9-colored-folders .nav-files-container > div > .nav-folder:nth-of-type(6n + 3) > .nav-folder-title::before {
+  background-color: var(--s9-h3);
+}
+
+body.s9-colored-folders .nav-files-container > div > .nav-folder:nth-of-type(6n + 4) > .nav-folder-title::before {
+  background-color: var(--s9-h4);
+}
+
+body.s9-colored-folders .nav-files-container > div > .nav-folder:nth-of-type(6n + 5) > .nav-folder-title::before {
+  background-color: var(--s9-h5);
+}
+
+body.s9-colored-folders .nav-files-container > div > .nav-folder:nth-of-type(6n + 6) > .nav-folder-title::before {
+  background-color: var(--color-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   One-Click Accent Palette Presets (Calibrated for Dark & Light Modes)
+   -------------------------------------------------------------------------- */
+body.s9-accent-sage.theme-dark {
+  --s9-primary: #58da98;
+  --s9-primary-hover: #7ee8b2;
+  --s9-cta-bg: #58da98;
+  --s9-cta-hover: #7ee8b2;
+  --s9-accent-wash: rgba(88, 218, 152, 0.10);
+  --s9-accent-wash-strong: rgba(88, 218, 152, 0.18);
+  --s9-accent-line: rgba(88, 218, 152, 0.36);
+  --s9-ring: rgba(88, 218, 152, 0.40);
+  --list-marker-color: rgba(88, 218, 152, 0.72);
+  --text-selection: rgba(88, 218, 152, 0.24);
+}
+
+body.s9-accent-sage.theme-light {
+  --s9-primary: #007e46;
+  --s9-primary-hover: #006136;
+  --s9-cta-bg: #007e46;
+  --s9-cta-hover: #006136;
+  --s9-cta-fg: #fbfbfc;
+  --s9-accent-wash: rgba(0, 126, 70, 0.09);
+  --s9-accent-wash-strong: rgba(0, 126, 70, 0.16);
+  --s9-accent-line: rgba(0, 126, 70, 0.34);
+  --s9-nav-active-bg: rgba(0, 126, 70, 0.12);
+  --s9-nav-active-border: rgba(0, 126, 70, 0.34);
+  --s9-nav-active-fg: #005c32;
+  --s9-ring: rgba(0, 126, 70, 0.35);
+}
+
+body.s9-accent-slate.theme-dark {
+  --s9-primary: #8cb4e8;
+  --s9-primary-hover: #aecbf2;
+  --s9-cta-bg: #8cb4e8;
+  --s9-cta-hover: #aecbf2;
+  --s9-accent-wash: rgba(140, 180, 232, 0.10);
+  --s9-accent-wash-strong: rgba(140, 180, 232, 0.18);
+  --s9-accent-line: rgba(140, 180, 232, 0.38);
+  --s9-ring: rgba(140, 180, 232, 0.40);
+  --list-marker-color: rgba(140, 180, 232, 0.72);
+  --text-selection: rgba(140, 180, 232, 0.24);
+}
+
+body.s9-accent-slate.theme-light {
+  --s9-primary: #1f4c8c;
+  --s9-primary-hover: #173a6d;
+  --s9-cta-bg: #1f4c8c;
+  --s9-cta-hover: #173a6d;
+  --s9-cta-fg: #fbfbfc;
+  --s9-accent-wash: rgba(31, 76, 140, 0.09);
+  --s9-accent-wash-strong: rgba(31, 76, 140, 0.16);
+  --s9-accent-line: rgba(31, 76, 140, 0.34);
+  --s9-nav-active-bg: rgba(31, 76, 140, 0.12);
+  --s9-nav-active-border: rgba(31, 76, 140, 0.34);
+  --s9-nav-active-fg: #173a6d;
+  --s9-ring: rgba(31, 76, 140, 0.35);
+}
+
+body.s9-accent-rose.theme-dark {
+  --s9-primary: #e09cb8;
+  --s9-primary-hover: #ebb7cc;
+  --s9-cta-bg: #e09cb8;
+  --s9-cta-hover: #ebb7cc;
+  --s9-accent-wash: rgba(224, 156, 184, 0.10);
+  --s9-accent-wash-strong: rgba(224, 156, 184, 0.18);
+  --s9-accent-line: rgba(224, 156, 184, 0.38);
+  --s9-ring: rgba(224, 156, 184, 0.40);
+  --list-marker-color: rgba(224, 156, 184, 0.72);
+  --text-selection: rgba(224, 156, 184, 0.24);
+}
+
+body.s9-accent-rose.theme-light {
+  --s9-primary: #a3386c;
+  --s9-primary-hover: #822a54;
+  --s9-cta-bg: #a3386c;
+  --s9-cta-hover: #822a54;
+  --s9-cta-fg: #fbfbfc;
+  --s9-accent-wash: rgba(163, 56, 108, 0.09);
+  --s9-accent-wash-strong: rgba(163, 56, 108, 0.16);
+  --s9-accent-line: rgba(163, 56, 108, 0.34);
+  --s9-nav-active-bg: rgba(163, 56, 108, 0.12);
+  --s9-nav-active-border: rgba(163, 56, 108, 0.34);
+  --s9-nav-active-fg: #822a54;
+  --s9-ring: rgba(163, 56, 108, 0.35);
+}
+
+body.s9-accent-terracotta.theme-dark {
+  --s9-primary: #f0a35e;
+  --s9-primary-hover: #f5b982;
+  --s9-cta-bg: #f0a35e;
+  --s9-cta-hover: #f5b982;
+  --s9-accent-wash: rgba(240, 163, 94, 0.10);
+  --s9-accent-wash-strong: rgba(240, 163, 94, 0.18);
+  --s9-accent-line: rgba(240, 163, 94, 0.38);
+  --s9-ring: rgba(240, 163, 94, 0.40);
+  --list-marker-color: rgba(240, 163, 94, 0.72);
+  --text-selection: rgba(240, 163, 94, 0.24);
+}
+
+body.s9-accent-terracotta.theme-light {
+  --s9-primary: #b45309;
+  --s9-primary-hover: #92400e;
+  --s9-cta-bg: #b45309;
+  --s9-cta-hover: #92400e;
+  --s9-cta-fg: #fbfbfc;
+  --s9-accent-wash: rgba(180, 83, 9, 0.09);
+  --s9-accent-wash-strong: rgba(180, 83, 9, 0.16);
+  --s9-accent-line: rgba(180, 83, 9, 0.34);
+  --s9-nav-active-bg: rgba(180, 83, 9, 0.12);
+  --s9-nav-active-border: rgba(180, 83, 9, 0.34);
+  --s9-nav-active-fg: #92400e;
+  --s9-ring: rgba(180, 83, 9, 0.35);
+}
+
+body.s9-accent-lavender.theme-dark {
+  --s9-primary: #d9a3c4;
+  --s9-primary-hover: #e6bdd7;
+  --s9-cta-bg: #d9a3c4;
+  --s9-cta-hover: #e6bdd7;
+  --s9-accent-wash: rgba(217, 163, 196, 0.10);
+  --s9-accent-wash-strong: rgba(217, 163, 196, 0.18);
+  --s9-accent-line: rgba(217, 163, 196, 0.38);
+  --s9-ring: rgba(217, 163, 196, 0.40);
+  --list-marker-color: rgba(217, 163, 196, 0.72);
+  --text-selection: rgba(217, 163, 196, 0.24);
+}
+
+body.s9-accent-lavender.theme-light {
+  --s9-primary: #6d3f9c;
+  --s9-primary-hover: #56307c;
+  --s9-cta-bg: #6d3f9c;
+  --s9-cta-hover: #56307c;
+  --s9-cta-fg: #fbfbfc;
+  --s9-accent-wash: rgba(109, 63, 156, 0.09);
+  --s9-accent-wash-strong: rgba(109, 63, 156, 0.16);
+  --s9-accent-line: rgba(109, 63, 156, 0.34);
+  --s9-nav-active-bg: rgba(109, 63, 156, 0.12);
+  --s9-nav-active-border: rgba(109, 63, 156, 0.34);
+  --s9-nav-active-fg: #56307c;
+  --s9-ring: rgba(109, 63, 156, 0.35);
+}
+
+/* @settings
+
+name: Signal9
+id: signal9-theme
+settings:
+  - id: s9-workspace-heading
+    title: Workspace Chrome
+    type: heading
+    level: 2
+    collapsed: false
+  - id: s9-floating-workspace
+    title: Floating Card Workspace Layout
+    description: Separates sidebars and editor panes into Border-style rounded floating cards over the outer frame (desktop).
+    type: class-toggle
+    default: false
+  - id: s9-auto-hide-ribbon
+    title: Auto-Hide Left Ribbon
+    description: Collapses the left icon ribbon to a slim edge rail until hovered or focused (desktop).
+    type: class-toggle
+    default: false
+  - id: s9-floating-status
+    title: Floating Status Bar Pill
+    description: Transforms the bottom status bar into a translucent floating telemetry pill that brightens on hover.
+    type: class-toggle
+    default: false
+  - id: s9-colored-folders
+    title: Color-Coded Top-Level Folders
+    description: Adds subtle 3px semantic vertical accent bars to top-level File Explorer folders for instant vault scanning.
+    type: class-toggle
+    default: false
+
+  - id: s9-motifs-heading
+    title: Signature Motifs
+    type: heading
+    level: 2
+    collapsed: false
+  - id: s9-hide-code-dots
+    title: Minimal Code Blocks (Hide 3-Dot Header)
+    description: Removes the monochrome 3-dot window header bar from fenced code blocks in Reading View.
+    type: class-toggle
+    default: false
+  - id: s9-code-ligatures
+    title: Enable Code Font Ligatures
+    description: Enables JetBrains Mono programming ligatures (joins =>, ===, !==, <= into single glyphs). Off by default for exact character clarity.
+    type: class-toggle
+    default: false
+  - id: s9-code-scroll
+    title: Horizontal Scroll in Code Blocks
+    description: Prevents long code lines from wrapping in Reading View and Live Preview, adding clean horizontal scrolling instead.
+    type: class-toggle
+    default: false
+  - id: s9-simple-hr
+    title: Minimal Hairline Dividers
+    description: Replaces diagonal hatched horizontal rules with a plain 1px hairline.
+    type: class-toggle
+    default: false
+  - id: s9-sans-blockquotes
+    title: Sans-Serif Blockquotes
+    description: Renders blockquotes in DM Sans instead of editorial Source Serif 4.
+    type: class-toggle
+    default: false
+  - id: s9-underline-dark-links
+    title: Underline Links in Dark Mode
+    description: Adds subtle gold underlines to internal and external links in Dark Mode.
+    type: class-toggle
+    default: false
+  - id: s9-light-gold-accent
+    title: Amber-Gold Accent in Light Mode
+    description: Uses warm amber-gold for Light Mode links, active sidebar pills, and outline indicators instead of monochrome ink.
+    type: class-toggle
+    default: false
+  - id: s9-disable-alt-checkboxes
+    title: Disable Alternate Checkboxes
+    description: 'Turns off custom icons for [-], [/], [>], [<], [!], [?], and [*] tasks if you prefer another checkbox snippet.'
+    type: class-toggle
+    default: false
+  - id: s9-seamless-embeds
+    title: Seamless / Borderless Embeds
+    description: Removes card borders and background fill from embedded notes for inline transclusion flow.
+    type: class-toggle
+    default: false
+  - id: s9-hide-embed-titles
+    title: Hide Embed Titles
+    description: Hides the source filename eyebrow above embedded markdown notes.
+    type: class-toggle
+    default: false
+  - id: s9-dark-pdf-invert
+    title: Adaptive Dark Mode PDFs
+    description: Applies a gentle dark inversion filter to PDF pages when using Dark Mode.
+    type: class-toggle
+    default: false
+  - id: s9-graph-no-grid
+    title: Hide Graph Coordinate Grid
+    description: Removes the subtle drafting dot-grid field behind Graph View and Local Graph.
+    type: class-toggle
+    default: false
+  - id: s9-disable-semantic-tags
+    title: Disable Semantic Status Tag Colors
+    description: 'Turns off automatic semantic tinting on status, priority, and type tags.'
+    type: class-toggle
+    default: false
+  - id: s9-disable-outliner-bullets
+    title: Disable Outliner Depth Bullets
+    description: 'Uses uniform list bullets instead of distinct disc, hollow circle, and square shapes by nesting depth.'
+    type: class-toggle
+    default: false
+  - id: s9-disable-image-captions
+    title: Disable Automatic Image Captions
+    description: 'Stops displaying alt-text image aliases as monospace captions beneath images.'
+    type: class-toggle
+    default: false
+  - id: s9-disable-image-zoom
+    title: Disable Click-to-Zoom Images
+    description: Disables the pure-CSS click-and-hold image lightbox zoom in Reading View.
+    type: class-toggle
+    default: false
+
+  - id: s9-typography-heading
+    title: Typography & Reading Layout
+    type: heading
+    level: 2
+    collapsed: false
+  - id: s9-colored-heading-text
+    title: Colored Heading Text
+    description: Colors H1-H5 text to match their Signal9 indicator bars (off by default, matching Border theme where only the bars are colored).
+    type: class-toggle
+    default: false
+  - id: s9-light-colored-heading-bars
+    title: Colored Heading Bars in Light Mode
+    description: Uses 5 semantic hues for H1-H5 margin bars in Light Mode instead of the default stepped monochrome ink ladder.
+    type: class-toggle
+    default: false
+  - id: s9-headings-no-bars
+    title: Hide Heading Indicator Bars
+    description: Removes the Border-style colored vertical bars before H1-H5 headings.
+    type: class-toggle
+    default: false
+  - id: s9-compact-headings
+    title: Compact Heading Scale
+    description: Reduces heading sizes for dense technical notes and reference wikis.
+    type: class-toggle
+    default: false
+  - id: file-line-width
+    title: Readable Line Width
+    description: Maximum measure of the central reading and editing column (default 720px).
+    type: variable-number-slider
+    default: 720
+    min: 560
+    max: 1100
+    step: 20
+    format: px
+  - id: line-height-normal
+    title: Prose Line Height
+    description: Vertical rhythm for paragraphs and lists (default 1.68).
+    type: variable-number-slider
+    default: 1.68
+    min: 1.35
+    max: 1.95
+    step: 0.02
+
+  - id: s9-surfaces-heading
+    title: Colors & Surface Tone
+    type: heading
+    level: 2
+    collapsed: false
+  - id: s9-use-obsidian-accent
+    title: Use Obsidian Native Accent Color
+    description: Syncs Signal9 primary accents and CTAs with the accent color chosen in Obsidian Settings -> Appearance -> Accent color.
+    type: class-toggle
+    default: false
+  - id: s9-accent-preset
+    title: Accent Palette Preset
+    description: One-click mode-calibrated accent preset across links, active pills, checkboxes, and blockquotes.
+    type: class-select
+    allowEmpty: false
+    default: s9-accent-default
+    options:
+      - label: Signal9 Amber Gold (Default)
+        value: s9-accent-default
+      - label: Terminal Sage
+        value: s9-accent-sage
+      - label: Ice Slate
+        value: s9-accent-slate
+      - label: Editorial Rose
+        value: s9-accent-rose
+      - label: Warm Terracotta
+        value: s9-accent-terracotta
+      - label: Muted Lavender
+        value: s9-accent-lavender
+  - id: s9-dark-surface
+    title: Dark Mode Surface Preset
+    description: 'Choose between Warm Obsidian (#0b0b0b), True OLED Black (#000000), or Elevated Charcoal (#141413).'
+    type: class-select
+    allowEmpty: false
+    default: s9-dark-default
+    options:
+      - label: 'Obsidian Default (#0b0b0b)'
+        value: s9-dark-default
+      - label: 'True Black OLED (#000000)'
+        value: s9-dark-true-black
+      - label: 'Elevated Charcoal (#141413)'
+        value: s9-dark-elevated
+  - id: s9-cta-bg
+    title: Primary CTA Accent Fill
+    description: 'Focal fill color for primary action buttons and toggles (default #f5c451).'
+    type: variable-color
+    format: hex
+    default: '#f5c451'
+  - id: s9-primary
+    title: Primary Accent Color
+    description: Overrides the primary link, blockquote bar, and active outline indicator color per mode.
+    type: variable-themed-color
+    format: hex
+    default-light: '#14161a'
+    default-dark: '#f5c451'
+*/

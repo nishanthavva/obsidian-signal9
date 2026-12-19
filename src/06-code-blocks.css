@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Code Blocks & Syntax Highlighting
+   Signature 3-dot monochrome header bar + balanced Signal9 syntax palette
+   ========================================================================== */
+
+/* Reading View Code Block Container
+   Header bar stays pinned while inner <code> handles horizontal scroll cleanly */
+.markdown-rendered pre:not(.frontmatter) {
+  position: relative;
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius);
+  padding: 36px 0 0;
+  margin: 1.65em 0;
+  overflow: hidden;
+  line-height: 1.66;
+  font-family: var(--font-monospace);
+  font-size: var(--s9-code-block-size);
+  font-variant-ligatures: var(--s9-code-ligatures);
+  color: var(--s9-syn-text);
+  box-shadow: none;
+}
+
+/* Signature 3-Dot Window Header Bar */
+.markdown-rendered pre:not(.frontmatter)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background-color: var(--s9-code-header-bg);
+  border-bottom: 1px solid var(--s9-line);
+  border-radius: calc(var(--s9-radius) - 1px) calc(var(--s9-radius) - 1px) 0 0;
+  background-image:
+    radial-gradient(circle at 18px 50%, var(--s9-code-dot) 3.5px, transparent 4px),
+    radial-gradient(circle at 31px 50%, var(--s9-code-dot) 3.5px, transparent 4px),
+    radial-gradient(circle at 44px 50%, var(--s9-code-dot) 3.5px, transparent 4px);
+  pointer-events: none;
+}
+
+.markdown-rendered pre:not(.frontmatter) > code {
+  display: block;
+  overflow-x: auto;
+  white-space: var(--code-white-space);
+  padding: 16px 20px 18px;
+  font-family: var(--font-monospace);
+  font-size: inherit;
+  font-variant-ligatures: var(--s9-code-ligatures);
+  line-height: inherit;
+  color: var(--s9-syn-text);
+  background: transparent;
+  border: none;
+}
+
+/* Tighter margins for code blocks inside callouts, quotes & embeds */
+.callout pre:not(.frontmatter),
+.markdown-embed pre:not(.frontmatter),
+.markdown-rendered blockquote pre:not(.frontmatter) {
+  margin: 1em 0;
+  font-size: 0.875em;
+}
+
+/* Floating Copy Code Button inside Top Header Strip */
+.markdown-rendered pre > button.copy-code-button {
+  position: absolute;
+  top: 5px;
+  inset-inline-end: 8px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  box-shadow: none;
+  background-color: transparent;
+  color: var(--s9-fg-label);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.72;
+  transition: opacity var(--s9-fast) var(--s9-ease),
+              background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-rendered pre:hover > button.copy-code-button {
+  opacity: 1;
+}
+
+.markdown-rendered pre > button.copy-code-button:hover {
+  background-color: var(--s9-hover);
+  border-color: var(--s9-line);
+  color: var(--s9-fg);
+}
+
+/* Live Preview (CodeMirror 6) Fenced Code Blocks */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock,
+.cm-s-obsidian .HyperMD-codeblock {
+  font-family: var(--font-monospace);
+  font-size: var(--s9-code-block-size);
+  font-variant-ligatures: var(--s9-code-ligatures);
+  line-height: 1.66;
+  color: var(--s9-syn-text);
+  background-color: var(--s9-card-bg);
+  border-inline-start: 1px solid var(--s9-line);
+  border-inline-end: 1px solid var(--s9-line);
+  padding-inline: 16px;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin,
+.cm-s-obsidian .HyperMD-codeblock-begin {
+  position: relative;
+  min-height: 36px;
+  background-color: var(--s9-code-header-bg);
+  border-top: 1px solid var(--s9-line);
+  border-bottom: 1px solid var(--s9-line);
+  border-top-left-radius: var(--s9-radius);
+  border-top-right-radius: var(--s9-radius);
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 20px;
+  color: var(--s9-fg-label);
+  font-size: 12px;
+}
+
+/* Signature 3-Dot Window Header Bar in Live Preview (steps aside while editing fence line) */
+body:not(.s9-hide-code-dots) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-codeblock-begin:not(.cm-active) {
+  background-image:
+    radial-gradient(circle at 18px 50%, var(--s9-code-dot) 3.5px, transparent 4px),
+    radial-gradient(circle at 31px 50%, var(--s9-code-dot) 3.5px, transparent 4px),
+    radial-gradient(circle at 44px 50%, var(--s9-code-dot) 3.5px, transparent 4px);
+  background-repeat: no-repeat;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-end,
+.cm-s-obsidian .HyperMD-codeblock-end {
+  border-bottom: 1px solid var(--s9-line);
+  border-bottom-left-radius: var(--s9-radius);
+  border-bottom-right-radius: var(--s9-radius);
+  padding-bottom: 8px;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .code-block-flair,
+.cm-s-obsidian .code-block-flair {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 10px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  margin: 0;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--s9-fg-label);
+  border-radius: 4px;
+  padding: 0 7px;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .code-block-flair:hover,
+.cm-s-obsidian .code-block-flair:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting - Reading View (Prism)
+   Balanced Signal9 syntax palette
+   -------------------------------------------------------------------------- */
+.markdown-rendered .token.comment,
+.markdown-rendered .token.prolog,
+.markdown-rendered .token.doctype,
+.markdown-rendered .token.cdata {
+  color: var(--s9-syn-comment);
+  font-style: italic;
+}
+
+.markdown-rendered .token.punctuation {
+  color: var(--s9-fg-muted);
+}
+
+.markdown-rendered .token.keyword,
+.markdown-rendered .token.atrule,
+.markdown-rendered .token.rule,
+.markdown-rendered .token.tag,
+.markdown-rendered .token.important {
+  color: var(--s9-syn-keyword);
+}
+
+.markdown-rendered .token.string,
+.markdown-rendered .token.char,
+.markdown-rendered .token.attr-value,
+.markdown-rendered .token.regex,
+.markdown-rendered .token.inserted {
+  color: var(--s9-syn-string);
+}
+
+.markdown-rendered .token.operator,
+.markdown-rendered .token.entity {
+  color: var(--s9-syn-operator);
+}
+
+.markdown-rendered .token.builtin,
+.markdown-rendered .token.class-name,
+.markdown-rendered .token.property,
+.markdown-rendered .token.attr-name,
+.markdown-rendered .token.selector {
+  color: var(--s9-syn-type);
+}
+
+.markdown-rendered .token.function,
+.markdown-rendered .token.method {
+  color: var(--s9-syn-function);
+}
+
+.markdown-rendered .token.variable {
+  color: var(--s9-syn-identifier);
+}
+
+.markdown-rendered .token.number,
+.markdown-rendered .token.boolean,
+.markdown-rendered .token.constant,
+.markdown-rendered .token.symbol,
+.markdown-rendered .token.url {
+  color: var(--s9-syn-number);
+}
+
+.markdown-rendered .token.deleted {
+  color: var(--s9-syn-deleted);
+  background-color: var(--s9-syn-diff-del-bg);
+}
+
+.markdown-rendered .token.inserted {
+  background-color: var(--s9-syn-diff-add-bg);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting - Live Preview (CodeMirror 6)
+   Scoped so code comments never collide with Markdown %%comments%%
+   -------------------------------------------------------------------------- */
+.cm-s-obsidian .HyperMD-codeblock .cm-comment {
+  color: var(--s9-syn-comment);
+  font-style: italic;
+}
+
+.cm-s-obsidian .cm-keyword,
+.cm-s-obsidian .cm-meta,
+.cm-s-obsidian .cm-tag {
+  color: var(--s9-syn-keyword);
+}
+
+.cm-s-obsidian .cm-string,
+.cm-s-obsidian .cm-string-2 {
+  color: var(--s9-syn-string);
+}
+
+.cm-s-obsidian .cm-operator {
+  color: var(--s9-syn-operator);
+}
+
+.cm-s-obsidian .cm-builtin,
+.cm-s-obsidian .cm-type,
+.cm-s-obsidian .cm-qualifier,
+.cm-s-obsidian .cm-attribute {
+  color: var(--s9-syn-type);
+}
+
+.cm-s-obsidian .cm-def,
+.cm-s-obsidian .cm-property {
+  color: var(--s9-syn-function);
+}
+
+.cm-s-obsidian .cm-variable,
+.cm-s-obsidian .cm-variable-2,
+.cm-s-obsidian .cm-variable-3 {
+  color: var(--s9-syn-identifier);
+}
+
+.cm-s-obsidian .cm-number,
+.cm-s-obsidian .cm-atom {
+  color: var(--s9-syn-number);
+}
+
+.cm-s-obsidian .cm-bracket,
+.cm-s-obsidian .cm-punctuation {
+  color: var(--s9-fg-muted);
+}

@@ -1,0 +1,659 @@
+/* ==========================================================================
+   Graph View, Canvas, PDF/Media & Mobile Responsive Polish
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Graph View & Local Graph - Signal9 Spatial Observatory & Floating HUD
+   Subtle coordinate dot field, high-contrast semantic WebGL palette,
+   and precision-crafted translucent instrument controls.
+   -------------------------------------------------------------------------- */
+.workspace-leaf-content[data-type='graph'] .view-content,
+.workspace-leaf-content[data-type='localgraph'] .view-content {
+  background-color: var(--s9-canvas-bg);
+  background-image: radial-gradient(circle, var(--s9-graph-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+}
+
+body.s9-graph-no-grid .workspace-leaf-content[data-type='graph'] .view-content,
+body.s9-graph-no-grid .workspace-leaf-content[data-type='localgraph'] .view-content {
+  background-image: none;
+}
+
+/* WebGL Color Bridge - Clear Semantic Hierarchy */
+.graph-view.color-fill {
+  color: var(--s9-graph-node);
+}
+
+.graph-view.color-fill-focused {
+  color: var(--s9-primary);
+}
+
+.graph-view.color-fill-tag {
+  color: var(--s9-mark-yes);
+}
+
+.graph-view.color-fill-attachment {
+  color: var(--s9-syn-keyword);
+}
+
+.graph-view.color-fill-unresolved {
+  color: var(--s9-fg-faint);
+  opacity: 0.45;
+}
+
+.graph-view.color-fill-highlight {
+  color: var(--s9-cta-bg);
+}
+
+.graph-view.color-line {
+  color: var(--s9-graph-line);
+}
+
+.graph-view.color-line-highlight {
+  color: var(--s9-primary);
+}
+
+.graph-view.color-arrow {
+  color: var(--s9-graph-arrow);
+  opacity: 0.78;
+}
+
+.graph-view.color-text {
+  color: var(--s9-fg);
+}
+
+.graph-view.color-circle {
+  color: var(--s9-primary);
+}
+
+/* Floating Graph Controls HUD */
+.graph-controls {
+  top: 14px;
+  inset-inline-end: 14px;
+  width: 268px;
+  max-height: calc(100% - 28px);
+  background-color: var(--s9-graph-hud-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius-lg);
+  box-shadow: var(--s9-graph-hud-shadow);
+  padding: 6px 0;
+  transition: border-color var(--s9-fast) var(--s9-ease),
+              background-color var(--s9-fast) var(--s9-ease);
+}
+
+/* Collapsed floating icon cluster */
+.graph-controls.is-close {
+  width: auto;
+  padding: 4px;
+  border-radius: var(--s9-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.graph-controls-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.graph-controls-button:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+.graph-controls-button:focus-visible {
+  outline: 2px solid var(--s9-ring);
+  outline-offset: 1px;
+}
+
+.graph-controls-button.mod-open,
+.graph-controls-button.mod-reset {
+  color: var(--s9-fg-muted);
+}
+
+.graph-controls-button.mod-open:hover,
+.graph-controls-button.mod-reset:hover {
+  color: var(--s9-primary);
+}
+
+/* Accordion Sections inside Graph Controls */
+.graph-control-section {
+  border-top: 1px solid var(--s9-line-soft);
+  padding: 4px 14px;
+}
+
+.graph-control-section:first-of-type {
+  border-top: none;
+}
+
+.graph-control-section-header,
+.graph-control-section .tree-item-self {
+  padding: 7px 2px;
+  border-radius: var(--s9-radius-xs);
+  color: var(--s9-fg-label);
+  transition: color var(--s9-fast) var(--s9-ease);
+}
+
+.graph-control-section-header:hover,
+.graph-control-section .tree-item-self:hover {
+  background-color: transparent;
+  color: var(--s9-fg);
+}
+
+.graph-control-section .tree-item-inner {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 550;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+
+.graph-control-content {
+  padding: 4px 0 10px;
+}
+
+/* Settings Rows inside Graph Controls */
+.graph-control-section .setting-item {
+  border-top: none;
+  padding: 6px 0;
+  gap: 10px;
+}
+
+.graph-control-section .setting-item-name {
+  font-size: 12.5px;
+  font-weight: 450;
+  color: var(--s9-fg-body);
+}
+
+.graph-control-section .setting-item.mod-slider {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 7px 0;
+}
+
+.graph-control-section .setting-item.mod-slider .setting-item-control {
+  width: 100%;
+  padding-top: 0;
+}
+
+/* Filter Search Input */
+.graph-control-section .search-input-container {
+  margin: 2px 0 8px;
+}
+
+.graph-control-section .search-input-container input {
+  font-size: 12.5px;
+  height: 30px;
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg);
+}
+
+.graph-control-section .search-input-container input:focus {
+  border-color: var(--s9-line-strong);
+  box-shadow: 0 0 0 2px var(--s9-ring);
+}
+
+/* Color Groups List */
+.graph-color-groups-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 0 8px;
+}
+
+.graph-color-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: var(--s9-radius-sm);
+  transition: background-color var(--s9-fast) var(--s9-ease);
+}
+
+.graph-color-group:hover {
+  background-color: var(--s9-hover);
+}
+
+.graph-color-group .search-input-container {
+  margin: 0;
+  flex: 1;
+}
+
+.graph-color-group .search-input-container input {
+  height: 28px;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+}
+
+.graph-color-group input[type='color'] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--s9-line-strong);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.graph-color-group .clickable-icon {
+  opacity: 0.45;
+  color: var(--s9-fg-label);
+  transition: opacity var(--s9-fast) var(--s9-ease), color var(--s9-fast) var(--s9-ease);
+}
+
+.graph-color-group:hover .clickable-icon {
+  opacity: 0.9;
+}
+
+.graph-color-group .clickable-icon:hover {
+  opacity: 1;
+  color: var(--s9-mark-no);
+}
+
+.graph-color-button-container {
+  padding-top: 2px;
+}
+
+.graph-color-button-container button {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 550;
+  height: 30px;
+  border-radius: var(--s9-radius-sm);
+}
+
+/* Compact HUD sizing when Local Graph lives in a narrow sidebar */
+.workspace-split.mod-left-split .graph-controls,
+.workspace-split.mod-right-split .graph-controls {
+  top: 10px;
+  inset-inline-end: 10px;
+  max-width: calc(100% - 20px);
+}
+
+/* --------------------------------------------------------------------------
+   Obsidian Canvas
+   -------------------------------------------------------------------------- */
+.canvas-wrapper {
+  background-color: var(--s9-canvas-bg);
+  --canvas-dot-pattern: var(--s9-line-strong);
+  --canvas-color: var(--color-yellow-rgb);
+}
+
+.canvas-node-container {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius);
+  box-shadow: var(--shadow-s);
+  transition: border-color var(--s9-fast) var(--s9-ease);
+}
+
+/* Preserve user-assigned Canvas card & group colors */
+.canvas-node.mod-canvas-color-1 .canvas-node-container,
+.canvas-node.mod-canvas-color-2 .canvas-node-container,
+.canvas-node.mod-canvas-color-3 .canvas-node-container,
+.canvas-node.mod-canvas-color-4 .canvas-node-container,
+.canvas-node.mod-canvas-color-5 .canvas-node-container,
+.canvas-node.mod-canvas-color-6 .canvas-node-container {
+  border-color: rgba(var(--canvas-color), 0.55);
+  background-color: rgba(var(--canvas-color), 0.06);
+}
+
+.canvas-node.is-focused .canvas-node-container,
+.canvas-node.is-selected .canvas-node-container {
+  border-color: var(--s9-primary);
+  box-shadow: 0 0 0 2px var(--s9-ring);
+}
+
+/* Tighter comfortable margins inside Canvas note cards */
+.canvas-node-content .markdown-preview-view,
+.canvas-node-content .markdown-source-view.mod-cm6 {
+  --file-margins: 14px 18px;
+}
+
+.canvas-node-label {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--s9-fg-label);
+}
+
+.canvas-node-group .canvas-node-container {
+  background-color: var(--s9-accent-wash);
+  border-style: dashed;
+  border-color: var(--s9-line-strong);
+}
+
+.canvas-node-group[class*='mod-canvas-color-'] .canvas-node-container {
+  background-color: rgba(var(--canvas-color), 0.07);
+  border-color: rgba(var(--canvas-color), 0.45);
+}
+
+.canvas-path-label {
+  background-color: var(--s9-popover-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius-xs);
+  color: var(--s9-fg);
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  padding: 2px 7px;
+}
+
+.canvas-controls {
+  gap: 6px;
+}
+
+.canvas-control-group {
+  background-color: var(--s9-popover-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius);
+  box-shadow: var(--shadow-s);
+}
+
+.canvas-card-menu {
+  background-color: var(--s9-popover-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius);
+  box-shadow: var(--shadow-l);
+}
+
+/* --------------------------------------------------------------------------
+   PDF Viewer & Media
+   -------------------------------------------------------------------------- */
+.pdf-container {
+  background-color: var(--s9-page-bg);
+}
+
+.pdf-toolbar {
+  background-color: var(--s9-sidebar-bg);
+  border-bottom: 1px solid var(--s9-line);
+  gap: 4px;
+}
+
+.pdf-toolbar input.pdf-page-input {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-xs);
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  text-align: center;
+}
+
+.pdf-sidebar-container {
+  background-color: var(--s9-sidebar-bg);
+  border-inline-end: 1px solid var(--s9-line);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile & Tablet Polish (iOS, Android & Narrow Viewports)
+   Respects Obsidian safe-area insets, 40-44px touch targets, full-bleed cards,
+   unclipped heading bars, and compact spatial/table/code ergonomics.
+   -------------------------------------------------------------------------- */
+.is-mobile .workspace-drawer {
+  background-color: var(--mobile-sidebar-background);
+  border-color: var(--s9-line);
+}
+
+.is-mobile .workspace-drawer-backdrop {
+  background-color: var(--background-modifier-cover);
+}
+
+/* Tablet Ergonomics (iPad / Android Tablets) */
+.is-tablet {
+  --file-margins: 28px 32px;
+  --metadata-label-width: 10.5em;
+}
+
+.is-tablet .workspace-drawer {
+  border-inline-end: 1px solid var(--s9-line);
+}
+
+.is-tablet .workspace-drawer.mod-right {
+  border-inline-end: none;
+  border-inline-start: 1px solid var(--s9-line);
+}
+
+.is-mobile .workspace-drawer-header {
+  border-bottom: 1px solid var(--s9-line);
+  padding: 10px 14px;
+}
+
+.is-mobile .workspace-drawer-header-name {
+  font-weight: 650;
+  color: var(--s9-fg);
+}
+
+.is-mobile .workspace-drawer-tab-option-item {
+  border-radius: var(--s9-radius-sm);
+  padding: 8px 12px;
+  min-height: 40px;
+}
+
+.is-mobile .nav-folder-title,
+.is-mobile .nav-file-title {
+  padding: 8px 12px;
+  min-height: 38px;
+  font-size: 14px;
+}
+
+.is-mobile .mobile-navbar,
+.is-mobile .mobile-toolbar {
+  background-color: var(--s9-page-bg);
+  border-top: 1px solid var(--s9-line);
+}
+
+.is-mobile .mobile-navbar-action,
+.is-mobile .mobile-toolbar-option {
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.is-mobile .mobile-navbar-action:active,
+.is-mobile .mobile-toolbar-option:active {
+  background-color: var(--s9-hover-strong);
+  color: var(--s9-primary);
+}
+
+/* Preserve Obsidian's native safe-area-inset-top on mobile view headers */
+.is-mobile .view-header {
+  height: auto;
+  min-height: var(--header-height);
+  padding-inline: 10px;
+  background-color: var(--s9-canvas-bg);
+  border-bottom: 1px solid var(--s9-line);
+}
+
+.is-mobile .view-header-title {
+  font-size: 14px;
+}
+
+.is-mobile .modal.mod-settings .vertical-tab-content {
+  padding: 16px 18px;
+}
+
+.is-mobile .menu {
+  border-radius: var(--s9-radius-xl) var(--s9-radius-xl) 0 0;
+  padding: 10px 10px max(14px, env(safe-area-inset-bottom));
+}
+
+.is-mobile .menu-item {
+  min-height: 42px;
+  padding: 9px 14px;
+  font-size: 14.5px;
+}
+
+.is-mobile .prompt {
+  border-radius: var(--s9-radius-xl) var(--s9-radius-xl) 0 0;
+}
+
+.is-mobile .suggestion-item {
+  min-height: 42px;
+  padding: 10px 14px;
+}
+
+/* Keep Graph HUD safely inside phone/tablet viewports */
+.is-mobile .graph-controls:not(.is-close) {
+  top: 10px;
+  inset-inline-end: 10px;
+  width: min(268px, calc(100vw - 24px));
+  max-height: 62vh;
+}
+
+/* Phone-Specific Ergonomics (<= 640px / .is-phone) */
+.is-phone {
+  --file-margins: 20px 16px;
+  --inline-title-size: 1.85rem;
+  --h1-size: 1.55rem;
+  --h2-size: 1.32rem;
+  --h3-size: 1.15rem;
+  --h4-size: 1.04rem;
+  --metadata-label-width: 7.5em;
+  --list-indent: 1.35em;
+}
+
+/* Prevent Border-style heading bars from clipping past narrow phone margins */
+.is-phone:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+.is-phone:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6)::before {
+  content: '';
+  width: 3px;
+  margin-inline-start: 0;
+  padding-inline-end: 0;
+  margin-inline-end: 9px;
+}
+
+.is-phone:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6) .heading-collapse-indicator {
+  inset-inline-start: -14px;
+  width: 24px;
+}
+
+.is-phone .markdown-rendered blockquote {
+  font-size: 1.08em;
+  padding-inline-start: 14px;
+  margin: 1.25em 0;
+}
+
+/* Preserve full-bleed Properties & Embed header bands on phones */
+.is-phone .metadata-container {
+  padding: 0;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+}
+
+.is-phone .metadata-properties-heading {
+  padding: 8px 12px;
+}
+
+.is-phone .metadata-property {
+  padding: 4px 12px;
+  min-height: 36px;
+}
+
+.is-phone .metadata-property-key {
+  padding-inline-end: 10px;
+  font-size: 12.5px;
+}
+
+.is-phone .metadata-property-value {
+  font-size: 13.5px;
+}
+
+.is-phone .metadata-add-button {
+  padding: 8px 12px;
+}
+
+.is-phone .markdown-embed,
+.is-phone .internal-embed.markdown-embed {
+  padding: 0;
+  margin: 1.2em 0;
+}
+
+.is-phone .markdown-embed-title {
+  padding: 8px 36px 8px 12px;
+}
+
+.is-phone .markdown-embed-content {
+  padding: 12px 14px;
+}
+
+/* Compact Tables, Code Blocks, Callouts & Extensions on Phones */
+.is-phone .markdown-rendered th,
+.is-phone .markdown-rendered td,
+.is-phone .markdown-source-view.mod-cm6 .cm-table-widget th,
+.is-phone .markdown-source-view.mod-cm6 .cm-table-widget td {
+  padding: 8px 11px;
+  font-size: 13px;
+}
+
+.is-phone .markdown-rendered pre:not(.frontmatter),
+.is-phone .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+  font-size: 13.5px;
+}
+
+.is-phone .markdown-rendered pre:not(.frontmatter) > code {
+  padding: 12px 14px 14px;
+}
+
+.is-phone .callout {
+  padding: 12px 14px;
+  margin: 1.2em 0;
+}
+
+.is-phone .callout[data-callout='tabs'] .callout[data-callout='tab'] > .callout-title {
+  padding: 7px 11px;
+  font-size: 11.5px;
+}
+
+.is-phone .callout[data-callout='tabs'] .callout[data-callout='tab'] > .callout-content {
+  padding: 12px 14px;
+}
+
+.is-phone .callout[data-callout='infobox'],
+.is-phone .callout[data-callout='sidenote'],
+.is-phone .callout[data-callout='margin'] {
+  float: none;
+  width: 100%;
+  margin: 1.1em 0;
+}
+
+.is-phone .callout[data-callout='board'] > .callout-content > ul {
+  grid-template-columns: 1fr;
+}
+
+/* Narrow Tablet & Phone Responsive Fallback (<= 820px even without .is-phone) */
+@media (max-width: 820px) {
+  body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+  body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6)::before {
+    content: '';
+    width: 3px;
+    margin-inline-start: 0;
+    padding-inline-end: 0;
+    margin-inline-end: 9px;
+  }
+
+  .markdown-rendered th,
+  .markdown-rendered td {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .graph-controls:not(.is-close) {
+    width: min(268px, calc(100% - 20px));
+  }
+}

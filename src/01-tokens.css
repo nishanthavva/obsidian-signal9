@@ -1,0 +1,901 @@
+/* ==========================================================================
+   Signal9 Design Tokens
+   Dual-mode editorial technical-handbook palette mapped to Obsidian CSS variables.
+   ========================================================================== */
+
+body {
+  /* Typography Triad (Base64-Embedded OFL Variable Fonts - Zero Setup, 100% Offline) */
+  --s9-font-sans: 'Signal9 Sans', 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --s9-font-mono: 'Signal9 Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --s9-font-serif: 'Signal9 Serif', 'Source Serif 4', 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+
+  --font-interface-theme: var(--s9-font-sans);
+  --font-text-theme: var(--s9-font-sans);
+  --font-monospace-theme: var(--s9-font-mono);
+
+  /* Editorial Reading & Scale Geometry
+     Note: --font-text-size is intentionally NOT set on body so Obsidian's native
+     Settings -> Appearance -> Font size slider & Ctrl+Scroll zoom work cleanly. */
+  --font-ui-smaller: 11px;
+  --font-ui-small: 12.5px;
+  --font-ui-medium: 13.5px;
+  --font-ui-large: 16px;
+
+  /* Default Accent HSL on body (0,0,1 specificity so Obsidian Appearance Accent Color overrides cleanly) */
+  --accent-h: 42;
+  --accent-s: 89%;
+  --accent-l: 64%;
+
+  --line-height-normal: 1.68;
+  --line-height-tight: 1.32;
+  --file-line-width: 720px;
+  --file-margins: 40px 48px;
+
+  /* Geometry & Radii (9px base radius) */
+  --s9-radius-xs: 4px;
+  --s9-radius-sm: 6px;
+  --s9-radius: 9px;
+  --s9-radius-lg: 12px;
+  --s9-radius-xl: 16px;
+
+  --radius-s: 4px;
+  --radius-m: 7px;
+  --radius-l: 9px;
+  --radius-xl: 12px;
+
+  --input-radius: 9px;
+  --button-radius: 9px;
+  --checkbox-radius: 5px;
+  --checkbox-size: clamp(15px, calc(var(--font-text-size, 16px) * 0.96), 20px);
+  --callout-radius: 11px;
+  --modal-radius: 12px;
+  --prompt-radius: 12px;
+  --tab-radius: 7px;
+  --tab-radius-active: 7px;
+  --tab-curve: 0px;
+
+  /* Hairlines & Chrome Dimensions */
+  --border-width: 1px;
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --header-height: 44px;
+  --tab-height: 36px;
+  --tab-stacked-header-width: 38px;
+  --ribbon-width: 44px;
+  --nav-item-padding: 5px 10px 5px 12px;
+  --nav-item-size: 13px;
+  --nav-item-weight: 450;
+  --nav-item-weight-hover: 500;
+  --nav-item-weight-active: 550;
+  --nav-indentation-guide-width: 1px;
+
+  /* Motion (Signal9 + Obsidian Native Duration Contract) */
+  --s9-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --s9-fast: 120ms;
+  --s9-med: 180ms;
+  --anim-duration-superfast: 70ms;
+  --anim-duration-fast: var(--s9-fast);
+  --anim-duration-moderate: var(--s9-med);
+  --anim-duration-slow: 280ms;
+
+  /* Icons & Controls Contract */
+  --icon-opacity: 0.78;
+  --icon-opacity-hover: 1;
+  --icon-opacity-active: 1;
+  --clickable-icon-radius: var(--s9-radius-sm);
+  --status-bar-radius: var(--s9-radius-sm);
+  --status-bar-border-width: 1px 0 0 1px;
+  --checklist-done-decoration: line-through;
+
+  /* Callout Native Variables Contract (plugin & snippet compatibility) */
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.28;
+  --callout-padding: 16px 20px;
+  --callout-content-padding: 8px 0 0;
+  --callout-title-padding: 0;
+  --callout-blend-mode: normal;
+
+  /* Heading Scales & Native Font Mapping */
+  --bold-weight: 650;
+  --inline-title-font: var(--font-text);
+  --h1-font: var(--font-text);
+  --h2-font: var(--font-text);
+  --h3-font: var(--font-text);
+  --h4-font: var(--font-text);
+  --h5-font: var(--font-text);
+  --h6-font: var(--font-monospace);
+  --inline-title-size: 2.35rem;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.06;
+  --inline-title-margin-bottom: 0.65em;
+
+  --h1-size: 1.9rem;
+  --h2-size: 1.5rem;
+  --h3-size: 1.25rem;
+  --h4-size: 1.08rem;
+  --h5-size: 0.98rem;
+  --h6-size: 0.78rem;
+
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 500;
+
+  --h1-line-height: 1.12;
+  --h2-line-height: 1.2;
+  --h3-line-height: 1.28;
+  --h4-line-height: 1.35;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.4;
+
+  /* Flat Hairline Elevation - Minimal Shadows */
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-l: 0 12px 32px rgba(0, 0, 0, 0.28);
+
+  /* Blockquote defaults */
+  --blockquote-border-thickness: 2px;
+  --blockquote-background-color: transparent;
+  --blockquote-font-style: normal;
+
+  /* Code defaults */
+  --code-size: 0.9em;
+  --code-radius: 5px;
+  --code-white-space: pre-wrap;
+  --s9-code-block-size: 0.92em;
+  --s9-code-ligatures: none;
+
+  /* List markers */
+  --list-indent: 1.65em;
+  --list-spacing: 0.32em;
+  --list-bullet-size: 5px;
+  --list-bullet-radius: 50%;
+
+  /* Tag pills */
+  --tag-size: 12px;
+  --tag-weight: 500;
+  --tag-radius: 5px;
+  --tag-padding-x: 8px;
+  --tag-padding-y: 2px;
+
+  /* Table defaults */
+  --table-border-width: 1px;
+  --table-header-weight: 600;
+  --table-header-size: 13px;
+  --table-text-size: 14px;
+  --table-line-height: 1.5;
+  --table-white-space: normal;
+
+  /* Properties (Metadata) native variables */
+  --metadata-padding: 0;
+  --metadata-gap: 0px;
+  --metadata-divider-width: 0px;
+  --metadata-border-width: 1px;
+  --metadata-border-radius: var(--s9-radius);
+  --metadata-property-radius: 0px;
+  --metadata-property-radius-hover: 0px;
+  --metadata-property-radius-focus: 0px;
+  --metadata-label-width: 12.5em;
+  --metadata-label-font: var(--font-interface);
+  --metadata-label-font-size: 13.5px;
+  --metadata-input-font: var(--font-interface);
+  --metadata-input-font-size: 14.5px;
+  --metadata-input-height: 34px;
+  --metadata-sidebar-label-font-size: 12.5px;
+  --metadata-sidebar-input-font-size: 13px;
+
+  /* Embeds native variables */
+  --embed-padding: 0px;
+  --embed-border-start: 1px solid var(--s9-line);
+  --embed-border-end: 1px solid var(--s9-line);
+  --embed-border-top: 1px solid var(--s9-line);
+  --embed-border-bottom: 1px solid var(--s9-line);
+  --embed-max-height: 750px;
+  --embed-canvas-max-height: 440px;
+
+  /* Bases native variables */
+  --bases-header-height: 38px;
+  --bases-header-border-width: 1px;
+  --bases-header-padding-start: 12px;
+  --bases-header-padding-end: 12px;
+  --bases-embed-border-width: 1px;
+  --bases-embed-border-radius: var(--s9-radius);
+  --bases-embed-width: 100%;
+  --bases-table-container-border-width: 1px;
+  --bases-table-container-border-radius: var(--s9-radius-lg);
+  --bases-table-header-weight: 600;
+  --bases-table-cell-shadow-active: inset 0 0 0 1.5px var(--s9-primary);
+
+  /* Signature Amber-Gold CTA Fill (shared across both themes) */
+  --s9-cta-bg: #f5c451;
+  --s9-cta-fg: #191510;
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE - Warm Obsidian Elevation + Amber-Gold Focal Accents
+   Signal9 warm obsidian dark palette
+   -------------------------------------------------------------------------- */
+.theme-dark {
+  color-scheme: dark;
+
+  /* Core Tonal Surfaces */
+  --s9-page-bg: #080808;
+  --s9-canvas-bg: #0b0b0b;
+  --s9-sidebar-bg: #0d0d0c;
+  --s9-band-bg: #0e0e0d;
+  --s9-card-bg: #100f0e;
+  --s9-popover-bg: #0d0d0c;
+  --s9-elevated-bg: #151412;
+
+  /* Ink Scale (Warm Parchment Off-White #f4f3f1) */
+  --s9-fg: #f4f3f1;
+  --s9-fg-body: rgba(244, 243, 241, 0.82);
+  --s9-fg-muted: rgba(244, 243, 241, 0.60);
+  --s9-fg-subtle: rgba(244, 243, 241, 0.52);
+  --s9-fg-label: rgba(244, 243, 241, 0.48);
+  --s9-fg-faint: rgba(244, 243, 241, 0.30);
+
+  /* Hairlines & Surfaces */
+  --s9-line-soft: rgba(255, 255, 255, 0.06);
+  --s9-line: rgba(255, 255, 255, 0.08);
+  --s9-line-strong: rgba(255, 255, 255, 0.14);
+  --s9-hover: rgba(255, 255, 255, 0.07);
+  --s9-hover-strong: rgba(255, 255, 255, 0.11);
+
+  /* Focal Accent (Amber-Gold #f5c451) */
+  --s9-primary: #f5c451;
+  --s9-primary-hover: #ffd873;
+  --s9-primary-fg: #191510;
+  --s9-cta-hover: #ffd873;
+  --s9-accent-wash: rgba(245, 196, 81, 0.09);
+  --s9-accent-wash-strong: rgba(245, 196, 81, 0.16);
+  --s9-accent-panel: #1d1a11;
+  --s9-accent-line: rgba(245, 196, 81, 0.35);
+  --s9-ring: rgba(245, 196, 81, 0.40);
+
+  /* Active Nav Pill (Warm Gold Wash + Border) */
+  --s9-nav-active-bg: var(--s9-accent-wash);
+  --s9-nav-active-border: var(--s9-accent-line);
+  --s9-nav-active-fg: var(--s9-primary);
+
+  /* Decorative Motifs */
+  --s9-divider-hatch: rgba(255, 255, 255, 0.11);
+  --s9-code-dot: rgba(255, 255, 255, 0.22);
+  --s9-code-header-bg: #0b0b0b;
+
+  /* Semantic Marks */
+  --s9-mark-yes: #58da98;
+  --s9-mark-gold: #f5c451;
+  --s9-mark-no: #fd736d;
+
+  /* Signal9 Dark Syntax Palette (6 harmonious editorial hues) */
+  --s9-syn-comment: rgba(244, 243, 241, 0.50);
+  --s9-syn-keyword: #d9a3c4;
+  --s9-syn-function: #e8b88a;
+  --s9-syn-type: #8cb4e8;
+  --s9-syn-identifier: #d5dce6;
+  --s9-syn-text: rgba(244, 243, 241, 0.88);
+  --s9-syn-bright: #f4f3f1;
+  --s9-syn-string: #86c98d;
+  --s9-syn-operator: #f5c451;
+  --s9-syn-number: #b5a8e8;
+  --s9-syn-constant: #b5a8e8;
+  --s9-syn-deleted: #d99a92;
+  --s9-syn-diff-del-bg: #2a1614;
+  --s9-syn-diff-add-bg: #17231a;
+  --s9-syn-diff-chg-bg: #2b2315;
+
+  /* Obsidian Base Scale & Monochrome RGB Bridge (prevents cold-grey plugin fallbacks) */
+  --mono-rgb-0: 8, 8, 8;
+  --mono-rgb-100: 244, 243, 241;
+  --color-base-00: #080808;
+  --color-base-05: #0b0b0b;
+  --color-base-10: #0d0d0c;
+  --color-base-20: #100f0e;
+  --color-base-25: #151412;
+  --color-base-30: #1e1d1b;
+  --color-base-35: #282724;
+  --color-base-40: #383632;
+  --color-base-50: #5c5953;
+  --color-base-60: #7f7c75;
+  --color-base-70: #a6a39c;
+  --color-base-100: #f4f3f1;
+
+  /* Obsidian Accent & Color Palette Variables */
+  --color-accent: var(--s9-primary);
+  --color-accent-1: var(--s9-primary);
+  --color-accent-2: var(--s9-primary-hover);
+  --caret-color: var(--s9-primary);
+  --workspace-background-translucent: rgba(11, 11, 11, 0.74);
+  --mobile-sidebar-background: var(--s9-sidebar-bg);
+  --canvas-background: var(--s9-canvas-bg);
+  --search-result-background: var(--s9-card-bg);
+  --toggle-thumb-color: var(--s9-fg);
+
+  --color-red-rgb: 253, 115, 109;
+  --color-red: #fd736d;
+  --color-orange-rgb: 240, 163, 94;
+  --color-orange: #f0a35e;
+  --color-yellow-rgb: 245, 196, 81;
+  --color-yellow: #f5c451;
+  --color-green-rgb: 88, 218, 152;
+  --color-green: #58da98;
+  --color-cyan-rgb: 134, 201, 168;
+  --color-cyan: #86c9a8;
+  --color-blue-rgb: 140, 180, 232;
+  --color-blue: #8cb4e8;
+  --color-purple-rgb: 217, 163, 196;
+  --color-purple: #d9a3c4;
+  --color-pink-rgb: 224, 156, 184;
+  --color-pink: #e09cb8;
+
+  /* Obsidian Surfaces */
+  --background-primary: var(--s9-canvas-bg);
+  --background-primary-alt: var(--s9-card-bg);
+  --background-secondary: var(--s9-sidebar-bg);
+  --background-secondary-alt: var(--s9-page-bg);
+
+  --background-modifier-hover: var(--s9-hover);
+  --background-modifier-active-hover: var(--s9-accent-wash);
+  --background-modifier-border: var(--s9-line);
+  --background-modifier-border-hover: var(--s9-line-strong);
+  --background-modifier-border-focus: var(--s9-ring);
+  --background-modifier-form-field: var(--s9-card-bg);
+  --background-modifier-cover: rgba(5, 5, 5, 0.72);
+  --background-modifier-error: #960000;
+  --background-modifier-error-hover: #b41a1a;
+  --background-modifier-success: #1a5c3a;
+  --background-modifier-message: #151412;
+
+  /* Obsidian Text */
+  --text-normal: var(--s9-fg-body);
+  --text-muted: var(--s9-fg-muted);
+  --text-faint: var(--s9-fg-faint);
+  --text-accent: var(--s9-primary);
+  --text-accent-hover: var(--s9-primary-hover);
+  --text-on-accent: var(--s9-primary-fg);
+  --text-on-accent-inverted: var(--s9-fg);
+  --text-error: var(--s9-mark-no);
+  --text-warning: var(--s9-mark-gold);
+  --text-success: var(--s9-mark-yes);
+  --text-selection: rgba(245, 196, 81, 0.24);
+  --text-highlight-bg: rgba(245, 196, 81, 0.22);
+  --text-highlight-bg-active: rgba(245, 196, 81, 0.36);
+
+  /* Interactive & Chrome */
+  --interactive-normal: var(--s9-card-bg);
+  --interactive-hover: var(--s9-elevated-bg);
+  --interactive-accent: var(--s9-primary);
+  --interactive-accent-hover: var(--s9-primary-hover);
+  --input-shadow: inset 0 0 0 1px var(--s9-line-strong);
+  --input-shadow-hover: inset 0 0 0 1px var(--s9-fg-muted);
+
+  --titlebar-background: var(--s9-page-bg);
+  --titlebar-background-focused: var(--s9-page-bg);
+  --titlebar-text-color: var(--s9-fg-muted);
+  --titlebar-text-color-focused: var(--s9-fg);
+  --ribbon-background: var(--s9-page-bg);
+  --ribbon-background-collapsed: var(--s9-page-bg);
+  --tab-container-background: var(--s9-page-bg);
+  --tab-background-active: var(--s9-canvas-bg);
+  --tab-text-color: var(--s9-fg-muted);
+  --tab-text-color-active: var(--s9-fg);
+  --tab-text-color-focused: var(--s9-fg);
+  --tab-text-color-focused-active: var(--s9-fg);
+  --tab-text-color-focused-active-current: var(--s9-fg);
+  --tab-outline-color: var(--s9-line);
+  --tab-divider-color: var(--s9-line-soft);
+  --divider-color: var(--s9-line);
+  --divider-color-hover: var(--s9-accent-line);
+  --status-bar-background: var(--s9-page-bg);
+  --status-bar-text-color: var(--s9-fg-label);
+  --status-bar-border-color: var(--s9-line);
+
+  /* Headings & Markdown - Neutral Ink Text + Border-Style Signal9 Bar Palette (Dark) */
+  --s9-h1: #f5c451;
+  --s9-h2: #e8b88a;
+  --s9-h3: #9ed4b6;
+  --s9-h4: #a3c2e6;
+  --s9-h5: #d9a8c7;
+  --s9-h6: var(--s9-fg-label);
+
+  --h1-color: var(--s9-fg);
+  --h2-color: var(--s9-fg);
+  --h3-color: var(--s9-fg);
+  --h4-color: var(--s9-fg);
+  --h5-color: var(--s9-fg-body);
+  --h6-color: var(--s9-fg-label);
+  --inline-title-color: var(--s9-fg);
+  --bold-color: var(--s9-fg);
+  --italic-color: var(--s9-fg);
+
+  --link-color: var(--s9-primary);
+  --link-color-hover: var(--s9-primary-hover);
+  --link-external-color: var(--s9-primary);
+  --link-external-color-hover: var(--s9-primary-hover);
+  --link-unresolved-color: var(--s9-fg-muted);
+  --link-decoration: none;
+  --link-decoration-hover: none;
+  --link-external-decoration: none;
+  --link-external-decoration-hover: none;
+
+  --blockquote-border-color: var(--s9-primary);
+  --blockquote-color: var(--s9-fg);
+
+  /* Inline Code Chips (#1c1c1c equivalent fill + subtle 1px frame on #0b0b0b) */
+  --s9-inline-code-bg: rgba(255, 255, 255, 0.075);
+  --s9-inline-code-border: rgba(255, 255, 255, 0.13);
+
+  --code-normal: var(--s9-fg);
+  --code-background: var(--s9-inline-code-bg);
+  --code-comment: var(--s9-syn-comment);
+  --code-function: var(--s9-syn-function);
+  --code-important: var(--s9-syn-operator);
+  --code-keyword: var(--s9-syn-keyword);
+  --code-operator: var(--s9-syn-operator);
+  --code-property: var(--s9-syn-type);
+  --code-punctuation: var(--s9-fg-muted);
+  --code-string: var(--s9-syn-string);
+  --code-tag: var(--s9-syn-keyword);
+  --code-value: var(--s9-syn-number);
+
+  --tag-color: var(--s9-fg-body);
+  --tag-color-hover: var(--s9-canvas-bg);
+  --tag-background: rgba(255, 255, 255, 0.055);
+  --tag-background-hover: var(--s9-fg);
+  --tag-border-color: var(--s9-line);
+  --tag-border-color-hover: var(--s9-fg);
+  --tag-border-width: 1px;
+
+  --s9-checkbox-bg: rgba(255, 255, 255, 0.035);
+  --s9-checkbox-border: rgba(244, 243, 241, 0.38);
+  --s9-checkbox-hover-bg: var(--s9-accent-wash);
+  --s9-task-done-strike: rgba(244, 243, 241, 0.28);
+
+  --checkbox-color: var(--s9-primary);
+  --checkbox-color-hover: var(--s9-primary-hover);
+  --checkbox-border-color: var(--s9-checkbox-border);
+  --checkbox-border-color-hover: var(--s9-primary);
+  --checkbox-marker-color: var(--s9-primary-fg);
+  --checklist-done-color: var(--s9-fg-subtle);
+
+  --list-marker-color: rgba(245, 196, 81, 0.72);
+  --list-marker-color-hover: var(--s9-primary);
+  --list-marker-color-collapsed: var(--s9-primary);
+  --indentation-guide-color: var(--s9-line);
+  --indentation-guide-color-active: var(--s9-accent-line);
+
+  --table-background: var(--s9-card-bg);
+  --table-header-background: rgba(255, 255, 255, 0.025);
+  --table-header-background-hover: rgba(255, 255, 255, 0.04);
+  --table-header-border-color: var(--s9-line);
+  --table-border-color: var(--s9-line);
+  --table-row-background-hover: rgba(255, 255, 255, 0.025);
+  --table-row-alt-background: rgba(255, 255, 255, 0.015);
+  --table-column-alt-background: rgba(255, 255, 255, 0.015);
+
+  /* Properties, Embeds & Bases (Dark) */
+  --metadata-background: var(--s9-card-bg);
+  --metadata-border-color: var(--s9-line);
+  --metadata-divider-color: transparent;
+  --metadata-divider-color-hover: transparent;
+  --metadata-divider-color-focus: transparent;
+  --metadata-label-text-color: var(--s9-fg-muted);
+  --metadata-label-text-color-hover: var(--s9-fg);
+  --metadata-label-background-hover: transparent;
+  --metadata-label-background-active: transparent;
+  --metadata-input-text-color: var(--s9-fg);
+  --metadata-input-background: transparent;
+  --metadata-input-background-hover: transparent;
+  --metadata-input-background-active: transparent;
+  --metadata-property-background: transparent;
+  --metadata-property-background-hover: var(--table-row-background-hover);
+  --metadata-property-background-active: var(--table-row-background-hover);
+  --metadata-property-box-shadow-focus: inset 0 0 0 1px var(--s9-accent-line);
+
+  --embed-background: var(--s9-card-bg);
+  --embed-block-shadow-hover: 0 0 0 1px var(--s9-line-strong);
+
+  --bases-embed-border-color: var(--s9-line);
+  --bases-table-header-background: var(--table-header-background);
+  --bases-table-header-background-hover: var(--table-header-background-hover);
+  --bases-table-header-color: var(--s9-fg);
+  --bases-table-border-color: var(--s9-line);
+  --bases-table-group-background: var(--table-header-background);
+  --bases-cards-background: var(--s9-card-bg);
+  --bases-cards-border-color: var(--s9-line);
+  --bases-cards-shadow: none;
+  --bases-cards-shadow-hover: none;
+
+  --nav-item-color: var(--s9-fg-muted);
+  --nav-item-color-hover: var(--s9-fg);
+  --nav-item-color-active: var(--s9-fg);
+  --nav-item-color-selected: var(--s9-fg);
+  --nav-item-background-hover: var(--s9-hover);
+  --nav-item-background-active: var(--s9-hover-strong);
+  --nav-item-background-selected: var(--s9-accent-wash-strong);
+  --nav-indentation-guide-color: var(--s9-line);
+  --nav-collapse-icon-color: var(--s9-fg-faint);
+  --nav-collapse-icon-color-collapsed: var(--s9-fg-muted);
+  --collapse-icon-color: var(--s9-fg-faint);
+  --collapse-icon-color-collapsed: var(--s9-fg-muted);
+
+  --icon-color: var(--s9-fg-muted);
+  --icon-color-hover: var(--s9-fg);
+  --icon-color-active: var(--s9-primary);
+  --icon-color-focused: var(--s9-fg);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(255, 255, 255, 0.12);
+  --scrollbar-active-thumb-bg: rgba(255, 255, 255, 0.24);
+
+  --modal-background: var(--s9-popover-bg);
+  --modal-border-color: var(--s9-line-strong);
+  --prompt-border-color: var(--s9-line-strong);
+  --drag-ghost-background: var(--s9-elevated-bg);
+  --drag-ghost-text-color: var(--s9-fg);
+
+  /* Graph View Palette & Floating HUD (+ Native Obsidian Graph Vars) */
+  --s9-graph-dot: rgba(255, 255, 255, 0.045);
+  --s9-graph-node: rgba(244, 243, 241, 0.72);
+  --s9-graph-line: rgba(255, 255, 255, 0.14);
+  --s9-graph-arrow: rgba(244, 243, 241, 0.62);
+  --s9-graph-hud-bg: rgba(13, 13, 12, 0.88);
+  --s9-graph-hud-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+
+  --graph-text: var(--s9-fg);
+  --graph-line: var(--s9-graph-line);
+  --graph-node: var(--s9-graph-node);
+  --graph-node-unresolved: var(--s9-fg-faint);
+  --graph-node-focused: var(--s9-primary);
+  --graph-node-tag: var(--s9-mark-yes);
+  --graph-node-attachment: var(--s9-syn-keyword);
+
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-l: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE - Crisp Editorial Monochrome + Amber-Gold CTAs
+   Signal9 crisp paper light palette
+   -------------------------------------------------------------------------- */
+.theme-light {
+  color-scheme: light;
+
+  /* Core Tonal Surfaces */
+  --s9-page-bg: #f1f2f5;
+  --s9-canvas-bg: #fbfbfc;
+  --s9-sidebar-bg: #f5f6f8;
+  --s9-band-bg: #f1f2f5;
+  --s9-card-bg: #ffffff;
+  --s9-popover-bg: #ffffff;
+  --s9-elevated-bg: #ffffff;
+
+  /* Ink Scale (Deep Crisp Charcoal #14161a) */
+  --s9-fg: #14161a;
+  --s9-fg-body: rgba(20, 22, 26, 0.82);
+  --s9-fg-muted: rgba(20, 22, 26, 0.62);
+  --s9-fg-subtle: rgba(20, 22, 26, 0.56);
+  --s9-fg-label: rgba(20, 22, 26, 0.52);
+  --s9-fg-faint: rgba(20, 22, 26, 0.36);
+
+  /* Hairlines & Surfaces */
+  --s9-line-soft: rgba(20, 22, 26, 0.07);
+  --s9-line: rgba(20, 22, 26, 0.10);
+  --s9-line-strong: rgba(20, 22, 26, 0.16);
+  --s9-hover: rgba(20, 22, 26, 0.055);
+  --s9-hover-strong: rgba(20, 22, 26, 0.09);
+
+  /* Focal Accent (Monochrome Ink Primary + Amber-Gold CTA) */
+  --s9-primary: #14161a;
+  --s9-primary-hover: #000000;
+  --s9-primary-fg: #fbfbfc;
+  --s9-cta-hover: #eab534;
+  --s9-accent-wash: rgba(20, 22, 26, 0.045);
+  --s9-accent-wash-strong: rgba(20, 22, 26, 0.08);
+  --s9-accent-panel: #ecedef;
+  --s9-accent-line: rgba(20, 22, 26, 0.22);
+  --s9-ring: rgba(20, 22, 26, 0.35);
+
+  /* Active Nav Pill (Solid Ink Pill for crisp light-mode contrast) */
+  --s9-nav-active-bg: #14161a;
+  --s9-nav-active-border: #14161a;
+  --s9-nav-active-fg: #fbfbfc;
+
+  /* Decorative Motifs */
+  --s9-divider-hatch: rgba(20, 22, 26, 0.14);
+  --s9-code-dot: rgba(20, 22, 26, 0.20);
+  --s9-code-header-bg: #fbfbfc;
+
+  /* Semantic Marks */
+  --s9-mark-yes: #007e46;
+  --s9-mark-gold: #a57700;
+  --s9-mark-no: #c9302d;
+
+  /* Signal9 Light Syntax Palette (6 harmonious editorial hues) */
+  --s9-syn-comment: rgba(20, 22, 26, 0.56);
+  --s9-syn-keyword: #8c3462;
+  --s9-syn-function: #9a4e17;
+  --s9-syn-type: #1f4c8c;
+  --s9-syn-identifier: #2d3340;
+  --s9-syn-text: rgba(20, 22, 26, 0.88);
+  --s9-syn-bright: #14161a;
+  --s9-syn-string: #1f6b47;
+  --s9-syn-operator: #a57700;
+  --s9-syn-number: #6d3f9c;
+  --s9-syn-constant: #6d3f9c;
+  --s9-syn-deleted: #9b2c26;
+  --s9-syn-diff-del-bg: #fbeaea;
+  --s9-syn-diff-add-bg: #e8f4ee;
+  --s9-syn-diff-chg-bg: #edf2fb;
+
+  /* Obsidian Base Scale & Monochrome RGB Bridge (Light) */
+  --mono-rgb-0: 251, 251, 252;
+  --mono-rgb-100: 20, 22, 26;
+  --color-base-00: #ffffff;
+  --color-base-05: #fbfbfc;
+  --color-base-10: #f5f6f8;
+  --color-base-20: #f1f2f5;
+  --color-base-25: #e8eaef;
+  --color-base-30: #dcdfe6;
+  --color-base-35: #cfd3dc;
+  --color-base-40: #b8bec9;
+  --color-base-50: #8c93a0;
+  --color-base-60: #666d7a;
+  --color-base-70: #454b56;
+  --color-base-100: #14161a;
+
+  /* Obsidian Accent & Color Palette Variables */
+  --color-accent: var(--s9-primary);
+  --color-accent-1: var(--s9-primary);
+  --color-accent-2: var(--s9-primary-hover);
+  --caret-color: var(--s9-primary);
+  --workspace-background-translucent: rgba(245, 246, 248, 0.78);
+  --mobile-sidebar-background: var(--s9-sidebar-bg);
+  --canvas-background: var(--s9-canvas-bg);
+  --search-result-background: var(--s9-card-bg);
+  --toggle-thumb-color: #ffffff;
+
+  --color-red-rgb: 201, 48, 45;
+  --color-red: #c9302d;
+  --color-orange-rgb: 196, 102, 28;
+  --color-orange: #c4661c;
+  --color-yellow-rgb: 165, 119, 0;
+  --color-yellow: #a57700;
+  --color-green-rgb: 0, 126, 70;
+  --color-green: #007e46;
+  --color-cyan-rgb: 15, 107, 82;
+  --color-cyan: #0f6b52;
+  --color-blue-rgb: 31, 76, 140;
+  --color-blue: #1f4c8c;
+  --color-purple-rgb: 109, 63, 156;
+  --color-purple: #6d3f9c;
+  --color-pink-rgb: 163, 56, 108;
+  --color-pink: #a3386c;
+
+  /* Obsidian Surfaces */
+  --background-primary: var(--s9-canvas-bg);
+  --background-primary-alt: var(--s9-card-bg);
+  --background-secondary: var(--s9-sidebar-bg);
+  --background-secondary-alt: var(--s9-page-bg);
+
+  --background-modifier-hover: var(--s9-hover);
+  --background-modifier-active-hover: var(--s9-accent-wash-strong);
+  --background-modifier-border: var(--s9-line);
+  --background-modifier-border-hover: var(--s9-line-strong);
+  --background-modifier-border-focus: var(--s9-ring);
+  --background-modifier-form-field: var(--s9-card-bg);
+  --background-modifier-cover: rgba(20, 22, 26, 0.35);
+  --background-modifier-error: #d2483a;
+  --background-modifier-error-hover: #b8382b;
+  --background-modifier-success: #007e46;
+  --background-modifier-message: #14161a;
+
+  /* Obsidian Text */
+  --text-normal: var(--s9-fg-body);
+  --text-muted: var(--s9-fg-muted);
+  --text-faint: var(--s9-fg-faint);
+  --text-accent: var(--s9-primary);
+  --text-accent-hover: var(--s9-primary-hover);
+  --text-on-accent: var(--s9-cta-fg);
+  --text-on-accent-inverted: var(--s9-fg);
+  --text-error: var(--s9-mark-no);
+  --text-warning: var(--s9-mark-gold);
+  --text-success: var(--s9-mark-yes);
+  --text-selection: rgba(20, 22, 26, 0.14);
+  --text-highlight-bg: rgba(245, 196, 81, 0.36);
+  --text-highlight-bg-active: rgba(245, 196, 81, 0.56);
+
+  /* Interactive & Chrome */
+  --interactive-normal: var(--s9-card-bg);
+  --interactive-hover: var(--s9-sidebar-bg);
+  --interactive-accent: var(--s9-cta-bg);
+  --interactive-accent-hover: var(--s9-cta-hover);
+  --input-shadow: inset 0 0 0 1px var(--s9-line-strong);
+  --input-shadow-hover: inset 0 0 0 1px var(--s9-fg-muted);
+
+  --titlebar-background: var(--s9-page-bg);
+  --titlebar-background-focused: var(--s9-page-bg);
+  --titlebar-text-color: var(--s9-fg-muted);
+  --titlebar-text-color-focused: var(--s9-fg);
+  --ribbon-background: var(--s9-page-bg);
+  --ribbon-background-collapsed: var(--s9-page-bg);
+  --tab-container-background: var(--s9-page-bg);
+  --tab-background-active: var(--s9-canvas-bg);
+  --tab-text-color: var(--s9-fg-muted);
+  --tab-text-color-active: var(--s9-fg);
+  --tab-text-color-focused: var(--s9-fg);
+  --tab-text-color-focused-active: var(--s9-fg);
+  --tab-text-color-focused-active-current: var(--s9-fg);
+  --tab-outline-color: var(--s9-line);
+  --tab-divider-color: var(--s9-line-soft);
+  --divider-color: var(--s9-line);
+  --divider-color-hover: var(--s9-line-strong);
+  --status-bar-background: var(--s9-page-bg);
+  --status-bar-text-color: var(--s9-fg-label);
+  --status-bar-border-color: var(--s9-line);
+
+  /* Headings & Markdown - Stepped Editorial Monochrome Ink Bars (Light) */
+  --s9-h1: #14161a;
+  --s9-h2: rgba(20, 22, 26, 0.72);
+  --s9-h3: rgba(20, 22, 26, 0.48);
+  --s9-h4: rgba(20, 22, 26, 0.30);
+  --s9-h5: rgba(20, 22, 26, 0.18);
+  --s9-h6: rgba(20, 22, 26, 0.14);
+
+  --h1-color: var(--s9-fg);
+  --h2-color: var(--s9-fg);
+  --h3-color: var(--s9-fg);
+  --h4-color: var(--s9-fg);
+  --h5-color: var(--s9-fg-body);
+  --h6-color: var(--s9-fg-label);
+  --inline-title-color: var(--s9-fg);
+  --bold-color: var(--s9-fg);
+  --italic-color: var(--s9-fg);
+
+  --link-color: var(--s9-primary);
+  --link-color-hover: var(--s9-primary-hover);
+  --link-external-color: var(--s9-primary);
+  --link-external-color-hover: var(--s9-primary-hover);
+  --link-unresolved-color: var(--s9-fg-muted);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+
+  --blockquote-border-color: var(--s9-primary);
+  --blockquote-color: var(--s9-fg);
+
+  /* Inline Code Chips (crisp paper tint + subtle hairline frame) */
+  --s9-inline-code-bg: rgba(20, 22, 26, 0.065);
+  --s9-inline-code-border: rgba(20, 22, 26, 0.14);
+
+  --code-normal: var(--s9-fg);
+  --code-background: var(--s9-inline-code-bg);
+  --code-comment: var(--s9-syn-comment);
+  --code-function: var(--s9-syn-function);
+  --code-important: var(--s9-syn-operator);
+  --code-keyword: var(--s9-syn-keyword);
+  --code-operator: var(--s9-syn-operator);
+  --code-property: var(--s9-syn-type);
+  --code-punctuation: var(--s9-fg-muted);
+  --code-string: var(--s9-syn-string);
+  --code-tag: var(--s9-syn-keyword);
+  --code-value: var(--s9-syn-number);
+
+  --tag-color: var(--s9-fg-body);
+  --tag-color-hover: var(--s9-canvas-bg);
+  --tag-background: rgba(20, 22, 26, 0.055);
+  --tag-background-hover: var(--s9-fg);
+  --tag-border-color: var(--s9-line);
+  --tag-border-color-hover: var(--s9-fg);
+  --tag-border-width: 1px;
+
+  --s9-checkbox-bg: #ffffff;
+  --s9-checkbox-border: rgba(20, 22, 26, 0.34);
+  --s9-checkbox-hover-bg: var(--s9-accent-wash);
+  --s9-task-done-strike: rgba(20, 22, 26, 0.28);
+
+  --checkbox-color: var(--s9-primary);
+  --checkbox-color-hover: var(--s9-primary-hover);
+  --checkbox-border-color: var(--s9-checkbox-border);
+  --checkbox-border-color-hover: var(--s9-primary);
+  --checkbox-marker-color: var(--s9-primary-fg);
+  --checklist-done-color: var(--s9-fg-subtle);
+
+  --list-marker-color: rgba(20, 22, 26, 0.55);
+  --list-marker-color-hover: var(--s9-fg);
+  --list-marker-color-collapsed: var(--s9-fg);
+  --indentation-guide-color: var(--s9-line);
+  --indentation-guide-color-active: var(--s9-accent-line);
+
+  --table-background: var(--s9-card-bg);
+  --table-header-background: rgba(20, 22, 26, 0.025);
+  --table-header-background-hover: rgba(20, 22, 26, 0.04);
+  --table-header-border-color: var(--s9-line);
+  --table-border-color: var(--s9-line);
+  --table-row-background-hover: rgba(20, 22, 26, 0.02);
+  --table-row-alt-background: rgba(20, 22, 26, 0.015);
+  --table-column-alt-background: rgba(20, 22, 26, 0.015);
+
+  /* Properties, Embeds & Bases (Light) */
+  --metadata-background: var(--s9-card-bg);
+  --metadata-border-color: var(--s9-line);
+  --metadata-divider-color: transparent;
+  --metadata-divider-color-hover: transparent;
+  --metadata-divider-color-focus: transparent;
+  --metadata-label-text-color: var(--s9-fg-muted);
+  --metadata-label-text-color-hover: var(--s9-fg);
+  --metadata-label-background-hover: transparent;
+  --metadata-label-background-active: transparent;
+  --metadata-input-text-color: var(--s9-fg);
+  --metadata-input-background: transparent;
+  --metadata-input-background-hover: transparent;
+  --metadata-input-background-active: transparent;
+  --metadata-property-background: transparent;
+  --metadata-property-background-hover: var(--table-row-background-hover);
+  --metadata-property-background-active: var(--table-row-background-hover);
+  --metadata-property-box-shadow-focus: inset 0 0 0 1px var(--s9-accent-line);
+
+  --embed-background: var(--s9-card-bg);
+  --embed-block-shadow-hover: 0 0 0 1px var(--s9-line-strong);
+
+  --bases-embed-border-color: var(--s9-line);
+  --bases-table-header-background: var(--table-header-background);
+  --bases-table-header-background-hover: var(--table-header-background-hover);
+  --bases-table-header-color: var(--s9-fg);
+  --bases-table-border-color: var(--s9-line);
+  --bases-table-group-background: var(--table-header-background);
+  --bases-cards-background: var(--s9-card-bg);
+  --bases-cards-border-color: var(--s9-line);
+  --bases-cards-shadow: none;
+  --bases-cards-shadow-hover: none;
+
+  --nav-item-color: var(--s9-fg-muted);
+  --nav-item-color-hover: var(--s9-fg);
+  --nav-item-color-active: var(--s9-fg);
+  --nav-item-color-selected: var(--s9-fg);
+  --nav-item-background-hover: var(--s9-hover);
+  --nav-item-background-active: var(--s9-hover-strong);
+  --nav-item-background-selected: var(--s9-accent-wash-strong);
+  --nav-indentation-guide-color: var(--s9-line);
+  --nav-collapse-icon-color: var(--s9-fg-faint);
+  --nav-collapse-icon-color-collapsed: var(--s9-fg-muted);
+  --collapse-icon-color: var(--s9-fg-faint);
+  --collapse-icon-color-collapsed: var(--s9-fg-muted);
+
+  --icon-color: var(--s9-fg-muted);
+  --icon-color-hover: var(--s9-fg);
+  --icon-color-active: var(--s9-fg);
+  --icon-color-focused: var(--s9-fg);
+
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(20, 22, 26, 0.14);
+  --scrollbar-active-thumb-bg: rgba(20, 22, 26, 0.28);
+
+  --modal-background: var(--s9-popover-bg);
+  --modal-border-color: var(--s9-line-strong);
+  --prompt-border-color: var(--s9-line-strong);
+  --drag-ghost-background: var(--s9-elevated-bg);
+  --drag-ghost-text-color: var(--s9-fg);
+
+  /* Graph View Palette & Floating HUD (+ Native Obsidian Graph Vars) */
+  --s9-graph-dot: rgba(20, 22, 26, 0.06);
+  --s9-graph-node: rgba(20, 22, 26, 0.68);
+  --s9-graph-line: rgba(20, 22, 26, 0.14);
+  --s9-graph-arrow: rgba(20, 22, 26, 0.52);
+  --s9-graph-hud-bg: rgba(255, 255, 255, 0.90);
+  --s9-graph-hud-shadow: 0 10px 28px rgba(20, 22, 26, 0.10);
+
+  --graph-text: var(--s9-fg);
+  --graph-line: var(--s9-graph-line);
+  --graph-node: var(--s9-graph-node);
+  --graph-node-unresolved: var(--s9-fg-faint);
+  --graph-node-focused: var(--s9-primary);
+  --graph-node-tag: var(--s9-mark-yes);
+  --graph-node-attachment: var(--s9-syn-keyword);
+
+  --shadow-s: 0 1px 2px rgba(20, 22, 26, 0.06);
+  --shadow-l: 0 12px 32px rgba(20, 22, 26, 0.12);
+}

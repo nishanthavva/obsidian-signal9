@@ -1,0 +1,715 @@
+/* ==========================================================================
+   Editor (Live Preview CM6) & Reading View Markdown Elements
+   Inline code chips, Source Serif quotes, #tag badges, lists & hatched rules
+   ========================================================================== */
+
+/* Editor & Reading Canvas */
+.markdown-source-view.mod-cm6,
+.markdown-preview-view {
+  background-color: var(--s9-canvas-bg);
+}
+
+.cm-s-obsidian {
+  font-family: var(--font-text);
+  line-height: var(--line-height-normal);
+  color: var(--s9-fg-body);
+}
+
+/* Active line subtle breathing highlight in Live Preview */
+.cm-s-obsidian .cm-active {
+  background-color: transparent;
+}
+
+.cm-s-obsidian .cm-cursor,
+.cm-s-obsidian .cm-cursor-primary {
+  border-inline-start: 2px solid var(--s9-primary);
+}
+
+/* Live Preview (CM6) Text Selection, Fold Placeholders, Matching Brackets & %%Comments%% */
+.cm-s-obsidian .cm-selectionBackground {
+  background-color: var(--s9-accent-wash-strong);
+}
+
+.cm-s-obsidian.cm-focused .cm-selectionBackground {
+  background-color: var(--text-selection);
+}
+
+.cm-s-obsidian .cm-foldPlaceholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--s9-hover-strong);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius-xs);
+  color: var(--s9-primary);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 0 6px;
+  margin: 0 4px;
+  vertical-align: middle;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease);
+}
+
+.cm-s-obsidian .cm-foldPlaceholder:hover {
+  background-color: var(--s9-accent-wash);
+  border-color: var(--s9-accent-line);
+}
+
+.cm-s-obsidian .cm-matchingBracket,
+.cm-s-obsidian .cm-nonmatchingBracket {
+  background-color: var(--s9-accent-wash-strong);
+  border-bottom: 1.5px solid var(--s9-primary);
+  border-radius: 2px;
+  color: var(--s9-fg);
+}
+
+.cm-s-obsidian .cm-nonmatchingBracket {
+  background-color: rgba(var(--color-red-rgb), 0.16);
+  border-bottom-color: var(--s9-mark-no);
+}
+
+/* Markdown %%comments%% outside code blocks - quiet editorial note tint */
+.cm-s-obsidian .cm-line:not(.HyperMD-codeblock) .cm-comment {
+  color: var(--s9-fg-faint);
+  font-style: italic;
+}
+
+/* Editor Markdown Syntax Formatting Tokens (#, *, _, [, ]) */
+.cm-s-obsidian .cm-formatting {
+  color: var(--s9-fg-faint);
+  font-weight: 400;
+}
+
+.cm-s-obsidian .cm-formatting-header {
+  color: var(--s9-fg-faint);
+  font-family: var(--font-monospace);
+  font-size: 0.72em;
+  vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   Inline Code Chips
+   High-specificity CM6 & Reading View selectors so border + elevated fill
+   win over Obsidian's app.css defaults without !important
+   -------------------------------------------------------------------------- */
+.markdown-rendered :not(pre) > code,
+.markdown-preview-view :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-line .cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code),
+.markdown-source-view.mod-cm6.cm-s-obsidian span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code),
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code) {
+  font-family: var(--font-monospace);
+  font-size: var(--code-size);
+  font-weight: 450;
+  font-variant-ligatures: var(--s9-code-ligatures);
+  color: var(--s9-fg);
+  background-color: var(--s9-inline-code-bg);
+  background-clip: padding-box;
+  border: 1px solid var(--s9-inline-code-border);
+  border-radius: var(--code-radius);
+  padding: 1.5px 6px;
+  vertical-align: baseline;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Inline code inside Headings - inherits bold weight & crisp chip feel */
+.markdown-rendered :is(h1, h2, h3, h4) :not(pre) > code,
+.markdown-rendered :is(h1, h2, h3, h4) > code,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header .cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code),
+.markdown-source-view.mod-cm6.cm-s-obsidian .HyperMD-header span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code),
+.cm-s-obsidian .HyperMD-header span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code) {
+  font-weight: 600;
+  font-size: 0.88em;
+  padding: 1.5px 8px;
+  border-radius: 6px;
+}
+
+/* Prevent double border seams in CM6 formatting tokens */
+.markdown-source-view.mod-cm6 .cm-line span.cm-formatting-code,
+.cm-s-obsidian span.cm-formatting-code {
+  color: var(--s9-fg-faint);
+  background-color: transparent;
+  border: none;
+  padding: 0 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial Blockquotes (Source Serif 4 + 2px accent rule)
+   -------------------------------------------------------------------------- */
+.markdown-rendered blockquote {
+  font-family: var(--s9-font-serif);
+  font-size: 1.18em;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.52;
+  letter-spacing: -0.005em;
+  color: var(--blockquote-color);
+  background-color: transparent;
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+  border-radius: 0;
+  margin: 1.55em 0;
+  padding: 3px 0 3px 22px;
+}
+
+.markdown-rendered blockquote p {
+  color: var(--blockquote-color);
+  line-height: 1.52;
+  margin-bottom: 0.7em;
+}
+
+.markdown-rendered blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Attribution elements inside blockquote (never break multi-paragraph quotes) */
+.markdown-rendered blockquote footer,
+.markdown-rendered blockquote cite {
+  display: block;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  color: var(--s9-fg-subtle);
+  margin-top: 8px;
+}
+
+/* Prevent recursive font-size inflation in nested blockquotes */
+.markdown-rendered blockquote blockquote {
+  font-size: 1em;
+  margin: 0.9em 0 0.4em;
+  padding-inline-start: 16px;
+  border-inline-start-color: var(--s9-line-strong);
+  color: var(--s9-fg-body);
+}
+
+/* Live Preview Blockquotes */
+.cm-s-obsidian .HyperMD-quote {
+  font-family: var(--s9-font-serif);
+  font-size: 1.14em;
+  line-height: 1.52;
+  color: var(--blockquote-color);
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote::before {
+  border-inline-start: var(--blockquote-border-thickness) solid var(--blockquote-border-color);
+}
+
+.cm-s-obsidian .HyperMD-quote-2 {
+  font-size: 1.04em;
+  color: var(--s9-fg-body);
+}
+
+/* Source Mode YAML Frontmatter & Live Preview Footnotes */
+.cm-s-obsidian .cm-hmd-frontmatter {
+  font-family: var(--font-monospace);
+  font-size: 12.5px;
+  color: var(--s9-fg-muted);
+}
+
+.cm-s-obsidian .cm-def.cm-hmd-frontmatter {
+  color: var(--s9-fg-label);
+}
+
+.cm-s-obsidian .cm-footref {
+  font-family: var(--font-monospace);
+  font-size: 0.82em;
+  color: var(--link-color);
+}
+
+/* --------------------------------------------------------------------------
+   Command Badge #Tags (monospace pill aesthetic)
+   -------------------------------------------------------------------------- */
+.markdown-rendered a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  font-family: var(--font-monospace);
+  font-size: var(--tag-size);
+  font-weight: var(--tag-weight);
+  line-height: 1.35;
+  color: var(--tag-color);
+  background-color: var(--tag-background);
+  border-color: var(--tag-border-color);
+  text-decoration: none;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-rendered a.tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--tag-border-color);
+  border-radius: var(--tag-radius);
+  padding: var(--tag-padding-y) var(--tag-padding-x);
+  vertical-align: middle;
+}
+
+.markdown-rendered a.tag:hover {
+  background-color: var(--tag-background-hover);
+  border-color: var(--tag-border-color-hover);
+  color: var(--tag-color-hover);
+  text-decoration: none;
+}
+
+/* Include top/bottom border on all segments so nested #parent/child tags stay unbroken */
+.cm-s-obsidian span.cm-hashtag {
+  border-top: 1px solid var(--tag-border-color);
+  border-bottom: 1px solid var(--tag-border-color);
+  padding: 2px 0;
+}
+
+.cm-s-obsidian span.cm-hashtag-begin {
+  border-inline-start: 1px solid var(--tag-border-color);
+  border-start-start-radius: var(--tag-radius);
+  border-end-start-radius: var(--tag-radius);
+  padding-block: 2px;
+  padding-inline: 7px 0;
+}
+
+.cm-s-obsidian span.cm-hashtag-end {
+  border-inline-end: 1px solid var(--tag-border-color);
+  border-start-end-radius: var(--tag-radius);
+  border-end-end-radius: var(--tag-radius);
+  padding-block: 2px;
+  padding-inline: 0 7px;
+}
+
+/* --------------------------------------------------------------------------
+   Diagonal Hatched Horizontal Rules
+   -------------------------------------------------------------------------- */
+.markdown-rendered hr,
+.markdown-source-view.mod-cm6 .hr hr {
+  border: none;
+  height: 12px;
+  margin: 2.2em 0;
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--s9-divider-hatch) 0px,
+    var(--s9-divider-hatch) 1.5px,
+    transparent 1.5px,
+    transparent 5px
+  );
+  border-top: 1px solid var(--s9-line-soft);
+  border-bottom: 1px solid var(--s9-line-soft);
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 50%,
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 50%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Lists & Task Checkboxes
+   -------------------------------------------------------------------------- */
+.markdown-rendered ul,
+.markdown-rendered ol {
+  padding-inline-start: var(--list-indent);
+  margin-top: 0.25em;
+  margin-bottom: 1.2em;
+}
+
+.markdown-rendered li {
+  margin-bottom: var(--list-spacing);
+  color: var(--s9-fg-body);
+  line-height: var(--line-height-normal);
+}
+
+.markdown-rendered ul > li::marker {
+  color: var(--list-marker-color);
+}
+
+.markdown-rendered ol > li::marker {
+  font-family: var(--font-monospace);
+  font-size: 0.86em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--s9-primary);
+}
+
+.cm-s-obsidian .cm-formatting-list-ul .list-bullet::after {
+  width: var(--list-bullet-size);
+  height: var(--list-bullet-size);
+  background-color: var(--list-marker-color);
+}
+
+.cm-s-obsidian .cm-formatting-list-ol {
+  font-family: var(--font-monospace);
+  font-size: 0.88em;
+  color: var(--s9-primary);
+}
+
+/* Task Checkboxes (Operate-mode precision across Reading View, Live Preview & Tasks plugin) */
+input[type='checkbox'].task-list-item-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  min-width: var(--checkbox-size);
+  min-height: var(--checkbox-size);
+  padding: 0;
+  border-radius: var(--checkbox-radius);
+  border: 1.5px solid var(--checkbox-border-color);
+  background-color: var(--s9-checkbox-bg);
+  vertical-align: -0.16em;
+  top: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease),
+              transform 110ms var(--s9-ease),
+              box-shadow var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-source-view.mod-cm6 .task-list-item-checkbox {
+  vertical-align: -0.16em;
+  top: 0;
+  margin-inline-end: 0.55em;
+}
+
+input[type='checkbox'].task-list-item-checkbox:hover {
+  border-color: var(--checkbox-border-color-hover);
+  background-color: var(--s9-checkbox-hover-bg);
+}
+
+input[type='checkbox'].task-list-item-checkbox:active {
+  transform: scale(0.92);
+}
+
+input[type='checkbox'].task-list-item-checkbox:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+input[type='checkbox'].task-list-item-checkbox:checked {
+  background-color: var(--checkbox-color);
+  border: 1.5px solid var(--checkbox-color);
+  box-shadow: none;
+}
+
+input[type='checkbox'].task-list-item-checkbox:checked:hover {
+  background-color: var(--checkbox-color-hover);
+  border-color: var(--checkbox-color-hover);
+}
+
+/* Explicit 100% size + zeroed physical/logical offsets override Obsidian app.css's
+   `top: -1px; inset-inline-start: -1px; width/height: var(--checkbox-size)` so the
+   checkmark stays mathematically dead-center at every font size and DPI. */
+input[type='checkbox'].task-list-item-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+  transform: none;
+  pointer-events: none;
+  background-color: var(--checkbox-marker-color);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.3L6.4 11.5L12.8 4.7'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.3L6.4 11.5L12.8 4.7'/%3E%3C/svg%3E");
+  -webkit-mask-size: 78% 78%;
+  mask-size: 78% 78%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center center;
+  mask-position: center center;
+}
+
+.markdown-rendered li.task-list-item.is-checked,
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='x'],
+.markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='X'] {
+  color: var(--s9-fg-subtle);
+  text-decoration-color: var(--s9-task-done-strike);
+  text-decoration-thickness: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Live Preview Rendered Block Chrome (.cm-embed-block & .edit-block-button)
+   -------------------------------------------------------------------------- */
+.markdown-source-view.mod-cm6 .cm-embed-block {
+  border-radius: var(--s9-radius);
+  transition: box-shadow var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block:hover {
+  box-shadow: var(--embed-block-shadow-hover);
+}
+
+.edit-block-button {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  box-shadow: none;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  padding: 4px;
+  top: 8px;
+  inset-inline-end: 8px;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease),
+              opacity var(--s9-fast) var(--s9-ease);
+}
+
+.edit-block-button:hover {
+  background-color: var(--s9-hover-strong);
+  border-color: var(--s9-line-strong);
+  color: var(--s9-fg);
+}
+
+/* --------------------------------------------------------------------------
+   Images, Embeds (Markdown, File, PDF, Media, Canvas, Query) & Footnotes
+   -------------------------------------------------------------------------- */
+.markdown-rendered img:not(.emoji) {
+  border-radius: var(--s9-radius);
+  border: 1px solid var(--s9-line);
+}
+
+/* Markdown Note, Heading & Block Embeds
+   Shared Signal9 card architecture: full 1px hairline frame + tonal header band */
+.markdown-embed,
+.internal-embed.markdown-embed {
+  position: relative;
+  background-color: var(--embed-background);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-lg);
+  padding: 0;
+  margin: 1.5em 0;
+  overflow: hidden;
+  transition: border-color var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-embed:hover,
+.internal-embed.markdown-embed:hover {
+  border-color: var(--s9-line-strong);
+}
+
+.markdown-embed-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--s9-fg-label);
+  background-color: var(--table-header-background);
+  padding: 9px 40px 9px 16px;
+  margin: 0;
+  border-bottom: 1px solid var(--s9-line);
+}
+
+.markdown-embed-title::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--s9-primary);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.markdown-embed-title:empty {
+  display: none;
+}
+
+.markdown-embed-content {
+  --file-margins: 0px;
+  max-height: var(--embed-max-height);
+  overflow-y: auto;
+  padding: 16px 18px;
+}
+
+.markdown-embed-content .markdown-preview-view {
+  padding: 0;
+  background-color: transparent;
+}
+
+.markdown-embed-content .markdown-preview-sizer {
+  min-height: 0;
+  padding: 0;
+}
+
+.markdown-embed-content .inline-title {
+  display: none;
+}
+
+.markdown-embed-content .markdown-preview-section > :first-child {
+  margin-top: 0;
+}
+
+.markdown-embed-content .markdown-preview-section > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-embed-link,
+.file-embed-link {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--s9-radius-xs);
+  color: var(--s9-fg-label);
+  opacity: 0.72;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease),
+              opacity var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-embed:hover .markdown-embed-link,
+.file-embed:hover .file-embed-link {
+  opacity: 1;
+}
+
+.markdown-embed-link:hover,
+.file-embed-link:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-primary);
+}
+
+.file-embed-link {
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-end: 10px;
+}
+
+/* Nested Embeds - step down into a quiet recessed surface without nested card bloat */
+.markdown-embed .markdown-embed {
+  background-color: var(--s9-canvas-bg);
+  border: 1px solid var(--s9-line-soft);
+  border-radius: var(--s9-radius);
+  margin: 1em 0;
+}
+
+.markdown-embed .markdown-embed .markdown-embed-title {
+  padding: 7px 36px 7px 14px;
+}
+
+.markdown-embed .markdown-embed .markdown-embed-title::before {
+  background-color: var(--s9-fg-label);
+}
+
+.markdown-embed .markdown-embed .markdown-embed-content {
+  padding: 12px 14px;
+}
+
+/* Fix task checkbox alignment inside embedded notes in Live Preview */
+.markdown-source-view.mod-cm6 .internal-embed .task-list-item-checkbox {
+  margin-inline-start: calc(var(--checkbox-size, 16px) * -1.35);
+}
+
+/* Non-Markdown Attachment / File Embeds */
+.file-embed,
+.internal-embed.file-embed {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius);
+  padding: 12px 42px 12px 16px;
+  margin: 1.2em 0;
+  color: var(--s9-fg);
+  transition: border-color var(--s9-fast) var(--s9-ease),
+              background-color var(--s9-fast) var(--s9-ease);
+}
+
+.file-embed:hover,
+.internal-embed.file-embed:hover {
+  border-color: var(--s9-line-strong);
+  background-color: var(--s9-elevated-bg);
+}
+
+.file-embed-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-monospace);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--s9-fg);
+}
+
+/* PDF, Canvas, Audio & Video Embeds */
+.internal-embed.pdf-embed,
+.internal-embed.canvas-embed {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius);
+  overflow: hidden;
+  margin: 1.4em 0;
+}
+
+.internal-embed.media-embed video {
+  border-radius: var(--s9-radius);
+  border: 1px solid var(--s9-line);
+  max-width: 100%;
+}
+
+.internal-embed.audio-embed {
+  margin: 1.2em 0;
+}
+
+/* Embedded Search / Query Blocks (```query) */
+.internal-query {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius);
+  margin: 1.4em 0;
+  overflow: hidden;
+}
+
+.internal-query .internal-query-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background-color: var(--table-header-background);
+  border-bottom: 1px solid var(--s9-line);
+}
+
+.internal-query .internal-query-header-title {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--s9-fg-label);
+}
+
+.internal-query .search-result-container {
+  padding: 10px 12px;
+}
+
+.markdown-rendered .footnotes {
+  margin-top: 2.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--s9-line);
+  font-size: 0.88em;
+  color: var(--s9-fg-muted);
+}
+
+.markdown-rendered .footnote-ref a {
+  font-family: var(--font-monospace);
+  font-size: 0.82em;
+  padding: 0 3px;
+}

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal9 - Obsidian Theme Visual Preview</title>
+  <style>
+    /* Minimal Obsidian app.css layout skeleton so ../theme.css renders identically to Obsidian */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    body {
+      --default-font: system-ui, sans-serif;
+      --font-monospace-default: ui-monospace, monospace;
+      --font-interface: var(--font-interface-theme, var(--default-font));
+      --font-text: var(--font-text-theme, var(--default-font));
+      --font-monospace: var(--font-monospace-theme, var(--font-monospace-default));
+      font-family: var(--font-interface);
+      font-size: var(--font-text-size, 16px);
+      background: var(--background-secondary-alt);
+      color: var(--text-normal);
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Top Preview Bar mimicking Obsidian Titlebar + Tabs + Live Theme Controls */
+    .workspace-tab-header-container {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      flex-shrink: 0;
+    }
+    .workspace-tab-header-container-inner {
+      display: flex;
+      align-items: center;
+    }
+    .workspace-tab-header {
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .workspace-tab-header-inner {
+      display: inline-flex;
+      align-items: center;
+    }
+    .preview-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .preview-controls button {
+      height: 30px;
+      padding: 0 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 3-Column Obsidian Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+    .workspace-ribbon.mod-left {
+      width: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .side-dock-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .clickable-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+    }
+    .workspace-split.mod-left-split {
+      width: 256px;
+      border-right: 1px solid var(--divider-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+    .workspace-split.mod-root {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--background-primary);
+    }
+    .view-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .view-header-title-container {
+      display: flex;
+      align-items: center;
+    }
+    .view-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .markdown-preview-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 36px 48px 80px;
+    }
+    .markdown-preview-sizer {
+      max-width: var(--file-line-width, 720px);
+      margin: 0 auto;
+    }
+    .workspace-split.mod-right-split {
+      width: 248px;
+      border-left: 1px solid var(--divider-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+    .pane-eyebrow {
+      font-family: var(--font-monospace);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--s9-fg-label);
+      padding: 14px 14px 6px;
+    }
+    .nav-folder-title, .nav-file-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tree-item-self {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .metadata-property {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .metadata-property-key {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .metadata-property-key-input {
+      width: 100%;
+    }
+    .metadata-property-value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .view-header-nav-buttons {
+      display: flex;
+      align-items: center;
+      margin-right: 8px;
+    }
+    .callout-title {
+      display: flex;
+      align-items: center;
+    }
+    .task-list-item {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-left: -1.4em;
+    }
+    .status-bar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      z-index: 20;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--s9-fg);
+      margin-right: 14px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f5c451;
+    }
+  </style>
+  <link rel="stylesheet" href="../theme.css" />
+</head>
+<body class="theme-dark">
+  <div class="app-container">
+    <!-- Top Tab Bar -->
+    <div class="workspace-tab-header-container">
+      <div class="workspace-tab-header-container-inner">
+        <div class="brand-mark"><span class="brand-dot"></span>Signal9</div>
+        <div class="workspace-tab-header is-active">
+          <div class="workspace-tab-header-inner">
+            <span class="workspace-tab-header-inner-title">Local-First Sync Engine.md</span>
+          </div>
+        </div>
+        <div class="workspace-tab-header">
+          <div class="workspace-tab-header-inner">
+            <span class="workspace-tab-header-inner-title">API Caching Handbook.md</span>
+          </div>
+        </div>
+        <div class="workspace-tab-header">
+          <div class="workspace-tab-header-inner">
+            <span class="workspace-tab-header-inner-title">Architecture.canvas</span>
+          </div>
+        </div>
+      </div>
+      <div class="preview-controls">
+        <button id="toggle-dots" type="button">3-Dot Code</button>
+        <button id="toggle-hr" type="button">Hatched HR</button>
+        <button id="toggle-serif" type="button">Serif Quotes</button>
+        <button id="toggle-theme" type="button" class="mod-cta">Switch to Light Mode</button>
+      </div>
+    </div>
+
+    <!-- 3-Column Obsidian Workspace -->
+    <div class="workspace">
+      <!-- Left Ribbon -->
+      <div class="workspace-ribbon mod-left">
+        <div class="side-dock-actions">
+          <div class="clickable-icon" title="Quick Switcher">⌘</div>
+          <div class="clickable-icon" title="Graph View">◎</div>
+          <div class="clickable-icon" title="New Canvas">⊞</div>
+          <div class="clickable-icon" title="Daily Note">◷</div>
+        </div>
+      </div>
+
+      <!-- Left File Explorer -->
+      <aside class="workspace-split mod-left-split">
+        <div class="workspace-leaf-content" data-type="file-explorer">
+          <div class="pane-eyebrow">Explore</div>
+          <div class="nav-files-container">
+            <div>
+              <div class="nav-folder">
+                <div class="nav-folder-title"><span>Guides</span><span class="tree-item-flair">3</span></div>
+                <div class="nav-folder-children">
+                  <div class="nav-file-title"><span>Distributed Fundamentals</span></div>
+                  <div class="nav-file-title"><span>Engineering Roadmap</span></div>
+                  <div class="nav-file-title"><span>Systems Glossary</span></div>
+                </div>
+              </div>
+              <div class="nav-folder">
+                <div class="nav-folder-title"><span>Architecture Notes</span><span class="tree-item-flair">5</span></div>
+                <div class="nav-folder-children">
+                  <div class="nav-file-title is-active"><span>Local-First Sync Engine</span></div>
+                  <div class="nav-file-title"><span>API Caching Handbook</span></div>
+                  <div class="nav-file-title"><span>Schema Migrations</span></div>
+                  <div class="nav-file-title"><span>Architecture Map</span><span class="nav-file-tag">CANVAS</span></div>
+                  <div class="nav-file-title"><span>Latency &amp; Throughput</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Reading / Editor Pane -->
+      <main class="workspace-split mod-root">
+        <div class="workspace-leaf mod-active" style="display:flex;flex-direction:column;height:100%;">
+          <div class="view-header">
+            <div style="display:flex;align-items:center;">
+              <div class="view-header-nav-buttons">
+                <button class="clickable-icon" type="button" title="Navigate back">←</button>
+                <button class="clickable-icon" type="button" title="Navigate forward">→</button>
+              </div>
+              <div class="view-header-title-container">
+                <span class="view-header-breadcrumb">40 Journal</span>
+                <span class="view-header-breadcrumb-separator">/</span>
+                <span class="view-header-breadcrumb">41 Daily Notes</span>
+                <span class="view-header-breadcrumb-separator">/</span>
+                <span class="view-header-title">2026-12-17</span>
+              </div>
+            </div>
+            <div class="view-actions">
+              <button class="clickable-icon" type="button" title="Reading View">📖</button>
+              <button class="clickable-icon" type="button" title="More Options">⋯</button>
+            </div>
+          </div>
+
+          <div class="markdown-preview-view markdown-rendered">
+            <div class="markdown-preview-sizer">
+              <!-- Obsidian Properties Card (Real DOM inputs & plugin stepper buttons) -->
+              <div class="metadata-container">
+                <div class="metadata-properties-heading">
+                  <div class="metadata-properties-title">Properties</div>
+                </div>
+                <div class="metadata-properties">
+                  <div class="metadata-property">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">📅</span>
+                      <input type="text" class="metadata-property-key-input" value="date" />
+                    </div>
+                    <div class="metadata-property-value">
+                      <input type="date" class="metadata-input-date" value="2026-12-17" />
+                    </div>
+                  </div>
+                  <div class="metadata-property">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">#</span>
+                      <input type="text" class="metadata-property-key-input" value="year" />
+                    </div>
+                    <div class="metadata-property-value">
+                      <button type="button">+</button>
+                      <button type="button">−</button>
+                      <input type="number" class="metadata-input-number" value="2026" />
+                    </div>
+                  </div>
+                  <div class="metadata-property">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">#</span>
+                      <input type="text" class="metadata-property-key-input" value="health_energy" />
+                    </div>
+                    <div class="metadata-property-value">
+                      <button type="button">+</button>
+                      <button type="button">−</button>
+                      <input type="number" class="metadata-input-number" placeholder="Empty" />
+                    </div>
+                  </div>
+                  <div class="metadata-property">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">☑</span>
+                      <input type="text" class="metadata-property-key-input" value="published" />
+                    </div>
+                    <div class="metadata-property-value">
+                      <input type="checkbox" class="metadata-input-checkbox" checked />
+                    </div>
+                  </div>
+                  <div class="metadata-property" data-property-key="authors">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">≡</span>
+                      <input type="text" class="metadata-property-key-input" value="authors" />
+                    </div>
+                    <div class="metadata-property-value">
+                      <div class="multi-select-container">
+                        <span class="multi-select-pill">Alex Rivera</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="metadata-property" data-property-key="tags">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">#</span>
+                      <input type="text" class="metadata-property-key-input" value="tags" />
+                    </div>
+                    <div class="metadata-property-value">
+                      <div class="multi-select-container">
+                        <span class="multi-select-pill">type/curated</span>
+                        <span class="multi-select-pill">zone/areas</span>
+                        <span class="multi-select-pill">zone/areas/literature_notes</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="metadata-add-button" type="button">+ Add property</button>
+              </div>
+
+              <div class="inline-title">Designing Local-First Sync Engines</div>
+
+              <h6>Systems Architecture · Signal9 Handbook</h6>
+
+              <p>
+                <a class="internal-link" href="#">Local-First Sync</a> treats the on-device database as the primary
+                source of truth. Mutations append to a local <code>vault.db</code> journal, reconcile over
+                <code>sync.toml</code>, and converge deterministically. For deeper context, read the
+                <a class="external-link" href="https://www.sqlite.org/wal.html">SQLite WAL reference</a>
+                or draft a <a class="internal-link is-unresolved" href="#">Storage Benchmarks</a> note.
+              </p>
+
+              <p>
+                <a class="tag" href="#">#signal9-theme</a>
+                <a class="tag" href="#">#local-first</a>
+                <a class="tag" href="#">#sync-engine</a>
+              </p>
+
+              <blockquote>
+                <p>“Simplicity is a prerequisite for reliability. Software that works cleanly on a single machine before touching the network degrades gracefully when the network disappears.”</p>
+                <p>Multi-paragraph blockquotes preserve full Source Serif 4 legibility rather than shrinking into tiny metadata text.</p>
+                <footer>— Editorial Pull-Quote · Source Serif 4 + 2px Focal Bar</footer>
+              </blockquote>
+
+              <div class="internal-embed markdown-embed">
+                <a class="markdown-embed-link" href="#" title="Open source note">↗</a>
+                <div class="markdown-embed-title">Architecture Notes · Embed</div>
+                <div class="markdown-embed-content">
+                  <div class="markdown-preview-view">
+                    <div class="markdown-preview-sizer">
+                      <div class="markdown-preview-section">
+                        <p>Embedded notes render with a clean <code>2px</code> focal accent bar, pinned open-note action, and stepped-down nested embed framing:</p>
+                        <div class="internal-embed markdown-embed">
+                          <div class="markdown-embed-title">Nested Transclusion</div>
+                          <div class="markdown-embed-content">
+                            <div class="markdown-preview-section">
+                              <p>Nested embeds step down surface contrast and padding automatically so transclusions never feel bloated.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="internal-embed file-embed">
+                <div class="file-embed-title">📄 Signal9-Architecture-Spec.pdf</div>
+                <a class="file-embed-link" href="#" title="Open file">↗</a>
+              </div>
+
+              <hr />
+
+              <h2>4. Create Your <code>sync-worker.sh</code> Script</h2>
+              <h3>Heading Hierarchy Preview (H3 Soft Sage)</h3>
+              <h4>Sub-Section Precision (H4 Slate Mist)</h4>
+
+              <p>
+                Before enabling background <a class="internal-link" href="#">Replication</a>, test a single snapshot pass.
+                Every write in your <code>vault.db</code> journal is flushed with <strong>deterministic ordering</strong>,
+                preserving a strict <mark>local latency budget</mark>:
+              </p>
+
+              <pre><button class="copy-code-button" type="button">Copy</button><code><span class="token comment">#!/bin/bash</span>
+<span class="token keyword">set</span> -euo pipefail
+
+<span class="token function">sqlite3</span> <span class="token variable">vault.db</span> <span class="token string">".backup './snapshots/latest.sqlite'"</span>
+<span class="token function">echo</span> <span class="token string">"Snapshot verified and queued for sync."</span></code></pre>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Strategy</th>
+                    <th>Latency</th>
+                    <th>Impact</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Last-Write-Wins (<code>LWW</code>)</td>
+                    <td><code>&lt; 2 ms</code></td>
+                    <td>Instant writes for simple metadata and settings</td>
+                  </tr>
+                  <tr>
+                    <td>Operational Transform (<code>OT</code>)</td>
+                    <td><code>20–80 ms</code></td>
+                    <td>Requires a central server to order operations</td>
+                  </tr>
+                  <tr>
+                    <td>State-Based CRDT</td>
+                    <td><code>&lt; 5 ms</code></td>
+                    <td>Commutative merges with full offline resilience</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="callout" data-callout="note">
+                <div class="callout-title">
+                  <span class="callout-icon">✦</span>
+                  <span>Signal9 · Editorial Handbook Callout</span>
+                </div>
+                <div class="callout-content">
+                  <p>Crisp <code>1px</code> tinted borders and soft ambient wash keep notes structured without visual heaviness.</p>
+                </div>
+              </div>
+
+              <div class="callout" data-callout="success">
+                <div class="callout-title">
+                  <span class="callout-icon">✓</span>
+                  <span>Ready for Both Dark &amp; Light Modes</span>
+                </div>
+                <div class="callout-content">
+                  <p>Toggle the top-right button to inspect Signal9's crisp Light Mode monochrome contrast and solid ink navigation pills.</p>
+                </div>
+              </div>
+
+              <ul>
+                <li class="task-list-item is-checked"><input type="checkbox" class="task-list-item-checkbox" checked /> <span>Verify warm obsidian dark canvas (<code>#0b0b0b</code>) &amp; amber-gold focal accent (<code>#f5c451</code>)</span></li>
+                <li class="task-list-item is-checked"><input type="checkbox" class="task-list-item-checkbox" checked /> <span>Confirm DM Sans, JetBrains Mono &amp; Source Serif 4 typographic hierarchy</span></li>
+                <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" /> <span>Drop <code>theme.css</code> &amp; <code>manifest.json</code> into <code>.obsidian/themes/Signal9/</code></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Outline Pane -->
+      <aside class="workspace-split mod-right-split">
+        <div class="workspace-leaf-content" data-type="outline">
+          <div class="pane-eyebrow">On this page</div>
+          <div class="outline">
+            <div class="tree-item-self"><span>Configure Local Storage</span></div>
+            <div class="tree-item-self"><span>Define Merge Invariants</span></div>
+            <div class="tree-item-self is-active"><span>4. Create Your sync-worker.sh Script</span></div>
+            <div class="tree-item-self"><span>Synchronization Tradeoffs</span></div>
+            <div class="tree-item-self"><span>Verification Checklist</span></div>
+          </div>
+
+          <div class="pane-eyebrow">Calendar</div>
+          <div id="calendar-container">
+            <div class="nav">
+              <div class="title"><span class="month">December</span><span class="year">2026</span></div>
+              <div class="right-nav">
+                <button class="arrow" type="button" title="Previous">‹</button>
+                <button class="reset-button" type="button" title="Today">●</button>
+                <button class="arrow" type="button" title="Next">›</button>
+              </div>
+            </div>
+            <table class="calendar" style="width:100%;text-align:center;">
+              <thead>
+                <tr><th>W</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="week-num">50</td><td class="day">14</td><td class="day">15</td><td class="day">16</td><td class="day active">17</td><td class="day today">18</td><td class="day">19</td><td class="day">20</td></tr>
+                <tr><td class="week-num">51</td><td class="day">21</td><td class="day">22</td><td class="day">23</td><td class="day">24</td><td class="day">25</td><td class="day">26</td><td class="day">27</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <div class="status-bar">
+      <div class="status-bar-item mod-clickable">3 backlinks</div>
+      <div class="status-bar-item">184 words</div>
+      <div class="status-bar-item">Signal9 v1.0.0</div>
+    </div>
+  </div>
+
+  <script>
+    const body = document.body;
+    const themeBtn = document.getElementById('toggle-theme');
+    themeBtn.addEventListener('click', () => {
+      const isDark = body.classList.contains('theme-dark');
+      body.classList.toggle('theme-dark', !isDark);
+      body.classList.toggle('theme-light', isDark);
+      themeBtn.textContent = isDark ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+    });
+    document.getElementById('toggle-dots').addEventListener('click', () => {
+      body.classList.toggle('s9-hide-code-dots');
+    });
+    document.getElementById('toggle-hr').addEventListener('click', () => {
+      body.classList.toggle('s9-simple-hr');
+    });
+    document.getElementById('toggle-serif').addEventListener('click', () => {
+      body.classList.toggle('s9-sans-blockquotes');
+    });
+  </script>
+</body>
+</html>

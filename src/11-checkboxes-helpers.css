@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Alternate Checkboxes, Per-Note cssclasses, Accessibility & Print/PDF
+   Standard power-user features benchmarked against top Obsidian themes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Alternate Task Checkboxes (Minimal / Things / AnuPpuccin Standard)
+   Supported: [-] cancelled, [/] in-progress, [>] forwarded, [<] scheduled,
+              [!] important, [?] question, [*] starred
+   -------------------------------------------------------------------------- */
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='-']:checked,
+body:not(.s9-disable-alt-checkboxes) li[data-task='-'] > input[type='checkbox']:checked,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='-'] input[type='checkbox']:checked {
+  background-color: var(--s9-hover-strong);
+  border-color: var(--s9-checkbox-border);
+}
+
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='-']:checked::after,
+body:not(.s9-disable-alt-checkboxes) li[data-task='-'] > input[type='checkbox']:checked::after,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='-'] input[type='checkbox']:checked::after {
+  background-color: var(--s9-fg-muted);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' d='M3.8 8h8.4'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' d='M3.8 8h8.4'/%3E%3C/svg%3E");
+}
+
+body:not(.s9-disable-alt-checkboxes) li[data-task='-'],
+body:not(.s9-disable-alt-checkboxes) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='-'] {
+  color: var(--s9-fg-faint);
+  text-decoration: line-through;
+  text-decoration-color: var(--s9-task-done-strike);
+}
+
+/* [/] In Progress */
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='/']:checked,
+body:not(.s9-disable-alt-checkboxes) li[data-task='/'] > input[type='checkbox']:checked,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='/'] input[type='checkbox']:checked {
+  background-color: var(--s9-accent-wash-strong);
+  border-color: var(--s9-primary);
+}
+
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='/']:checked::after,
+body:not(.s9-disable-alt-checkboxes) li[data-task='/'] > input[type='checkbox']:checked::after,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='/'] input[type='checkbox']:checked::after {
+  background-color: var(--s9-primary);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M8 2.25a5.75 5.75 0 0 0 0 11.5V2.25z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M8 2.25a5.75 5.75 0 0 0 0 11.5V2.25z'/%3E%3C/svg%3E");
+}
+
+/* [>] Forwarded / Deferred */
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='>']:checked,
+body:not(.s9-disable-alt-checkboxes) li[data-task='>'] > input[type='checkbox']:checked,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='>'] input[type='checkbox']:checked {
+  background-color: rgba(var(--color-blue-rgb), 0.16);
+  border-color: var(--color-blue);
+}
+
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='>']:checked::after,
+body:not(.s9-disable-alt-checkboxes) li[data-task='>'] > input[type='checkbox']:checked::after,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='>'] input[type='checkbox']:checked::after {
+  background-color: var(--color-blue);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8h8.5M8.8 4.8L12 8l-3.2 3.2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8h8.5M8.8 4.8L12 8l-3.2 3.2'/%3E%3C/svg%3E");
+}
+
+/* [<] Scheduled */
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='<']:checked,
+body:not(.s9-disable-alt-checkboxes) li[data-task='<'] > input[type='checkbox']:checked,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='<'] input[type='checkbox']:checked {
+  background-color: rgba(var(--color-cyan-rgb), 0.16);
+  border-color: var(--color-cyan);
+}
+
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='<']:checked::after,
+body:not(.s9-disable-alt-checkboxes) li[data-task='<'] > input[type='checkbox']:checked::after,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='<'] input[type='checkbox']:checked::after {
+  background-color: var(--color-cyan);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M12.5 8H4M7.2 4.8L4 8l3.2 3.2'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M12.5 8H4M7.2 4.8L4 8l3.2 3.2'/%3E%3C/svg%3E");
+}
+
+/* [!] Important */
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='!']:checked,
+body:not(.s9-disable-alt-checkboxes) li[data-task='!'] > input[type='checkbox']:checked,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='!'] input[type='checkbox']:checked {
+  background-color: rgba(var(--color-red-rgb), 0.16);
+  border-color: var(--color-red);
+}
+
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='!']:checked::after,
+body:not(.s9-disable-alt-checkboxes) li[data-task='!'] > input[type='checkbox']:checked::after,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='!'] input[type='checkbox']:checked::after {
+  background-color: var(--color-red);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' d='M8 3.2v5.2'/%3E%3Ccircle cx='8' cy='12.2' r='1.25' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' d='M8 3.2v5.2'/%3E%3Ccircle cx='8' cy='12.2' r='1.25' fill='black'/%3E%3C/svg%3E");
+}
+
+/* [?] Question */
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='?']:checked,
+body:not(.s9-disable-alt-checkboxes) li[data-task='?'] > input[type='checkbox']:checked,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='?'] input[type='checkbox']:checked {
+  background-color: rgba(var(--color-purple-rgb), 0.16);
+  border-color: var(--color-purple);
+}
+
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='?']:checked::after,
+body:not(.s9-disable-alt-checkboxes) li[data-task='?'] > input[type='checkbox']:checked::after,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='?'] input[type='checkbox']:checked::after {
+  background-color: var(--color-purple);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M5.8 5.6a2.25 2.25 0 1 1 3.4 1.9c-.8.5-1.2.9-1.2 1.8'/%3E%3Ccircle cx='8' cy='12.4' r='1.15' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' d='M5.8 5.6a2.25 2.25 0 1 1 3.4 1.9c-.8.5-1.2.9-1.2 1.8'/%3E%3Ccircle cx='8' cy='12.4' r='1.15' fill='black'/%3E%3C/svg%3E");
+}
+
+/* [*] Starred */
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='*']:checked,
+body:not(.s9-disable-alt-checkboxes) li[data-task='*'] > input[type='checkbox']:checked,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='*'] input[type='checkbox']:checked {
+  background-color: rgba(var(--color-yellow-rgb), 0.16);
+  border-color: var(--s9-mark-gold);
+}
+
+body:not(.s9-disable-alt-checkboxes) input[type='checkbox'][data-task='*']:checked::after,
+body:not(.s9-disable-alt-checkboxes) li[data-task='*'] > input[type='checkbox']:checked::after,
+body:not(.s9-disable-alt-checkboxes) .HyperMD-task-line[data-task='*'] input[type='checkbox']:checked::after {
+  background-color: var(--s9-mark-gold);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M8 2.1l1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.55 4.29 13.5 5 9.37 2 6.45l4.15-.6L8 2.1z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M8 2.1l1.85 3.75 4.15.6-3 2.92.71 4.13L8 11.55 4.29 13.5 5 9.37 2 6.45l4.15-.6L8 2.1z'/%3E%3C/svg%3E");
+}
+
+/* Preserve normal text color on non-completed alternate tasks (Reading & Live Preview) */
+body:not(.s9-disable-alt-checkboxes) .markdown-rendered li.task-list-item[data-task='/'],
+body:not(.s9-disable-alt-checkboxes) .markdown-rendered li.task-list-item[data-task='>'],
+body:not(.s9-disable-alt-checkboxes) .markdown-rendered li.task-list-item[data-task='<'],
+body:not(.s9-disable-alt-checkboxes) .markdown-rendered li.task-list-item[data-task='!'],
+body:not(.s9-disable-alt-checkboxes) .markdown-rendered li.task-list-item[data-task='?'],
+body:not(.s9-disable-alt-checkboxes) .markdown-rendered li.task-list-item[data-task='*'],
+body:not(.s9-disable-alt-checkboxes) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='/'],
+body:not(.s9-disable-alt-checkboxes) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='>'],
+body:not(.s9-disable-alt-checkboxes) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='<'],
+body:not(.s9-disable-alt-checkboxes) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='!'],
+body:not(.s9-disable-alt-checkboxes) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='?'],
+body:not(.s9-disable-alt-checkboxes) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task='*'] {
+  color: var(--s9-fg-body);
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Per-Note Frontmatter Utility Classes (`cssclasses`)
+   Usage in YAML: cssclasses: [wide] | [readable-wide] | [cards] | [no-title]
+   -------------------------------------------------------------------------- */
+.markdown-preview-view.wide,
+.markdown-preview-view.full-width,
+.markdown-source-view.mod-cm6.wide,
+.markdown-source-view.mod-cm6.full-width {
+  --file-line-width: 100%;
+}
+
+.markdown-preview-view.readable-wide,
+.markdown-source-view.mod-cm6.readable-wide {
+  --file-line-width: 960px;
+}
+
+.markdown-preview-view.no-title .inline-title,
+.markdown-source-view.mod-cm6.no-title .inline-title {
+  display: none;
+}
+
+/* Signal9 Card-Grid Layout for Dataview & Markdown Tables (`cssclasses: [cards]`) */
+.cards .markdown-rendered table,
+.markdown-preview-view.cards table {
+  border: none;
+  background-color: transparent;
+  overflow: visible;
+}
+
+.cards .markdown-rendered thead,
+.markdown-preview-view.cards thead {
+  display: none;
+}
+
+.cards .markdown-rendered tbody,
+.markdown-preview-view.cards tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.cards .markdown-rendered tbody tr,
+.markdown-preview-view.cards tbody tr {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius);
+  padding: 16px;
+  transition: border-color var(--s9-fast) var(--s9-ease);
+}
+
+.cards .markdown-rendered tbody tr:hover,
+.markdown-preview-view.cards tbody tr:hover {
+  border-color: var(--s9-line-strong);
+  background-color: var(--s9-card-bg);
+}
+
+.cards .markdown-rendered tbody td,
+.markdown-preview-view.cards tbody td {
+  padding: 0;
+  border: none;
+}
+
+.cards .markdown-rendered tbody td:first-child,
+.markdown-preview-view.cards tbody td:first-child {
+  font-weight: 650;
+  color: var(--s9-fg);
+  font-size: 15px;
+  letter-spacing: -0.015em;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility: Keyboard Focus Rings & Reduced Motion
+   -------------------------------------------------------------------------- */
+button:focus-visible,
+a:focus-visible,
+.clickable-icon:focus-visible,
+.nav-file-title:focus-visible,
+.nav-folder-title:focus-visible,
+.tree-item-self:focus-visible,
+.workspace-tab-header:focus-visible,
+input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--s9-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print & Obsidian Export to PDF Styling
+   Targets both @media print and Obsidian's .print export container class,
+   maps high-contrast paper syntax tokens, and keeps heading bars inside margins.
+   -------------------------------------------------------------------------- */
+body.print,
+.print,
+.print.theme-dark,
+.print.theme-light {
+  --s9-canvas-bg: #ffffff;
+  --s9-card-bg: #fafafa;
+  --s9-code-header-bg: #f4f5f7;
+  --s9-fg: #14161a;
+  --s9-fg-body: #23262d;
+  --s9-fg-muted: #5a606d;
+  --s9-fg-label: #5a606d;
+  --s9-line: #d8dce3;
+  --s9-line-soft: #e6e9ef;
+  --s9-primary: #14161a;
+  --blockquote-border-color: #14161a;
+  --blockquote-color: #14161a;
+  --link-color: #14161a;
+  --table-background: #ffffff;
+  --table-header-background: #f4f5f7;
+  --s9-syn-comment: #666d7a;
+  --s9-syn-keyword: #8c3462;
+  --s9-syn-function: #9a4e17;
+  --s9-syn-type: #1f4c8c;
+  --s9-syn-identifier: #2d3340;
+  --s9-syn-text: #14161a;
+  --s9-syn-string: #1f6b47;
+  --s9-syn-operator: #a57700;
+  --s9-syn-number: #6d3f9c;
+  --s9-syn-constant: #6d3f9c;
+  background-color: #ffffff;
+  color: #14161a;
+}
+
+.print:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+  content: '';
+  width: 3px;
+  margin-inline-start: 0;
+  padding-inline-end: 0;
+  margin-inline-end: 9px;
+}
+
+@media print {
+  body,
+  .print,
+  .theme-dark,
+  .theme-light {
+    --s9-canvas-bg: #ffffff;
+    --s9-card-bg: #fafafa;
+    --s9-code-header-bg: #f4f5f7;
+    --s9-fg: #14161a;
+    --s9-fg-body: #23262d;
+    --s9-fg-muted: #5a606d;
+    --s9-fg-label: #5a606d;
+    --s9-line: #d8dce3;
+    --s9-line-soft: #e6e9ef;
+    --s9-primary: #14161a;
+    --blockquote-border-color: #14161a;
+    --blockquote-color: #14161a;
+    --link-color: #14161a;
+    --table-background: #ffffff;
+    --table-header-background: #f4f5f7;
+    --s9-syn-comment: #666d7a;
+    --s9-syn-keyword: #8c3462;
+    --s9-syn-function: #9a4e17;
+    --s9-syn-type: #1f4c8c;
+    --s9-syn-identifier: #2d3340;
+    --s9-syn-text: #14161a;
+    --s9-syn-string: #1f6b47;
+    --s9-syn-operator: #a57700;
+    --s9-syn-number: #6d3f9c;
+    --s9-syn-constant: #6d3f9c;
+    background-color: #ffffff;
+    color: #14161a;
+  }
+
+  /* Keep heading indicator bars safely inside PDF paper margins */
+  body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before {
+    content: '';
+    width: 3px;
+    margin-inline-start: 0;
+    padding-inline-end: 0;
+    margin-inline-end: 9px;
+  }
+
+  .markdown-rendered pre,
+  .markdown-rendered blockquote,
+  .markdown-rendered table,
+  .callout,
+  .markdown-rendered .mermaid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-rendered h3,
+  .markdown-rendered h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .markdown-rendered pre > button.copy-code-button,
+  .markdown-embed-link,
+  .file-embed-link,
+  .edit-block-button,
+  .metadata-add-button,
+  .document-search-container,
+  .view-header,
+  .status-bar {
+    display: none;
+  }
+}

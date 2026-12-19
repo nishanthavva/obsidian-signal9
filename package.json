@@ -1,0 +1,22 @@
+{
+  "name": "obsidian-signal9",
+  "version": "1.0.0",
+  "description": "Signal9: an editorial technical-handbook Obsidian theme featuring warm obsidian & crisp paper modes, amber-gold focal accents, bundled DM Sans + JetBrains Mono + Source Serif 4 fonts, and full Style Settings support.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-theme",
+    "signal9",
+    "dark-theme",
+    "light-theme",
+    "minimal",
+    "editorial"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,609 @@
+/* ==========================================================================
+   Overlays, Controls, Modals, Settings, Command Palette & Menus
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Buttons - Amber-Gold CTA + Tactile Elevated Secondary
+   Complete Operate-mode state matrix (default / hover / active / disabled / focus)
+   Uses Obsidian's native box-shadow contract so icon/inline/plugin buttons
+   never inherit unwanted borders.
+   -------------------------------------------------------------------------- */
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.mod-plain):not(.mod-muted)) {
+  font-family: var(--font-interface);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  border-radius: var(--button-radius);
+  border: none;
+  box-shadow: var(--input-shadow), var(--shadow-s);
+  background-color: var(--s9-elevated-bg);
+  color: var(--s9-fg);
+  cursor: pointer;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              box-shadow var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease),
+              transform var(--s9-fast) var(--s9-ease);
+}
+
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.mod-plain):not(.mod-muted)):hover {
+  background-color: var(--s9-hover-strong);
+  box-shadow: var(--input-shadow-hover), var(--shadow-s);
+}
+
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.mod-plain):not(.mod-muted)):active {
+  background-color: var(--s9-hover);
+  transform: translateY(0.5px);
+}
+
+button:disabled,
+button.is-disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primary CTA Button - Signature Amber-Gold (#f5c451 + #191510 espresso ink) */
+button.mod-cta {
+  background-color: var(--s9-cta-bg);
+  box-shadow: inset 0 0 0 1px var(--s9-cta-bg), var(--shadow-s);
+  color: var(--s9-cta-fg);
+  font-weight: 650;
+}
+
+button.mod-cta:hover {
+  background-color: var(--s9-cta-hover);
+  box-shadow: inset 0 0 0 1px var(--s9-cta-hover), var(--shadow-s);
+  color: var(--s9-cta-fg);
+}
+
+button.mod-cta:active {
+  filter: brightness(0.95);
+  transform: translateY(0.5px);
+}
+
+/* Destructive / Warning Button */
+button.mod-warning {
+  background-color: var(--background-modifier-error);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-error), var(--shadow-s);
+  color: #fefcf9;
+  font-weight: 600;
+}
+
+button.mod-warning:hover {
+  background-color: var(--background-modifier-error-hover);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-error-hover), var(--shadow-s);
+}
+
+button.mod-warning:active {
+  filter: brightness(0.94);
+  transform: translateY(0.5px);
+}
+
+.modal-close-button {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.modal-close-button:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+/* --------------------------------------------------------------------------
+   Text Inputs, Selects, Toggles & Sliders
+   Scoped away from Properties/inline inputs so YAML fields stay borderless.
+   -------------------------------------------------------------------------- */
+input[type='text']:where(:not(.metadata-property-key-input):not(.metadata-input-text):not(.prompt-input):not(.inline-title):not(.bases-search-input)),
+input[type='search']:where(:not(.prompt-input)),
+input[type='email'],
+input[type='password'],
+input[type='number']:where(:not(.metadata-input-number)),
+textarea:where(:not(.metadata-input-longtext)),
+select.dropdown {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--input-radius);
+  color: var(--s9-fg);
+  font-family: var(--font-interface);
+  box-shadow: none;
+  transition: border-color var(--s9-fast) var(--s9-ease),
+              box-shadow var(--s9-fast) var(--s9-ease);
+}
+
+input[type='text']:where(:not(.metadata-property-key-input):not(.metadata-input-text):not(.prompt-input):not(.inline-title):not(.bases-search-input)):focus,
+input[type='search']:where(:not(.prompt-input)):focus,
+input[type='email']:focus,
+input[type='password']:focus,
+input[type='number']:where(:not(.metadata-input-number)):focus,
+textarea:where(:not(.metadata-input-longtext)):focus,
+select.dropdown:focus {
+  border-color: var(--s9-primary);
+  box-shadow: 0 0 0 2px var(--s9-ring);
+}
+
+/* Checkbox Toggle Switches */
+.checkbox-container {
+  background-color: var(--s9-hover-strong);
+  border: 1px solid var(--s9-line-strong);
+  box-shadow: none;
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--s9-cta-bg);
+  border-color: var(--s9-cta-bg);
+}
+
+.checkbox-container.is-enabled::after {
+  background-color: var(--s9-cta-fg);
+}
+
+/* Range Sliders */
+input[type='range'] {
+  background-color: var(--s9-line-strong);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  background-color: var(--s9-fg);
+  border: 2px solid var(--s9-canvas-bg);
+  box-shadow: none;
+}
+
+.theme-dark input[type='range']::-webkit-slider-thumb {
+  background-color: var(--s9-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Modals & Settings Window
+   -------------------------------------------------------------------------- */
+.modal {
+  background-color: var(--s9-popover-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--modal-radius);
+  box-shadow: var(--shadow-l);
+}
+
+.modal-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--s9-fg);
+}
+
+.modal.mod-settings .vertical-tab-header {
+  background-color: var(--s9-sidebar-bg);
+  border-inline-end: 1px solid var(--s9-line);
+  padding: 14px 10px;
+}
+
+.modal.mod-settings .vertical-tab-header-group-title {
+  font-family: var(--font-monospace);
+  font-size: 10.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--s9-fg-label);
+  padding: 10px 10px 4px;
+}
+
+.modal.mod-settings .vertical-tab-nav-item {
+  border-radius: 7px;
+  border: 1px solid transparent;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--s9-fg-muted);
+  margin-bottom: 1px;
+}
+
+.modal.mod-settings .vertical-tab-nav-item:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+.modal.mod-settings .vertical-tab-nav-item.is-active {
+  background-color: var(--s9-nav-active-bg);
+  border-color: var(--s9-nav-active-border);
+  color: var(--s9-nav-active-fg);
+  font-weight: 550;
+}
+
+.modal.mod-settings .vertical-tab-nav-item.is-active .vertical-tab-nav-item-icon,
+.modal.mod-settings .vertical-tab-nav-item.is-active svg {
+  color: var(--s9-nav-active-fg);
+}
+
+.modal.mod-settings .vertical-tab-content {
+  background-color: var(--s9-canvas-bg);
+  padding: 28px 36px;
+}
+
+.setting-item {
+  border-top: 1px solid var(--s9-line-soft);
+}
+
+.setting-item-heading .setting-item-name {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--s9-fg);
+}
+
+.setting-item-name {
+  font-weight: 550;
+  color: var(--s9-fg);
+}
+
+.setting-item-description {
+  color: var(--s9-fg-muted);
+  line-height: 1.5;
+}
+
+/* Hotkeys & Community Plugin / Theme Cards in Settings */
+.setting-hotkey {
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--s9-fg);
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: 5px;
+  padding: 2px 7px;
+}
+
+.setting-hotkey.mod-active {
+  background-color: var(--s9-accent-wash-strong);
+  border-color: var(--s9-primary);
+  color: var(--s9-primary);
+}
+
+.community-item {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius);
+  transition: border-color var(--s9-fast) var(--s9-ease),
+              background-color var(--s9-fast) var(--s9-ease);
+}
+
+.community-item:hover {
+  border-color: var(--s9-line-strong);
+  background-color: var(--s9-elevated-bg);
+}
+
+.community-item.is-selected {
+  background-color: var(--s9-accent-wash);
+  border-color: var(--s9-accent-line);
+}
+
+.flair {
+  font-family: var(--font-monospace);
+  font-size: 10.5px;
+  font-weight: 500;
+  border-radius: 4px;
+  border: 1px solid var(--s9-line);
+  background-color: var(--s9-hover);
+  color: var(--s9-fg-muted);
+}
+
+.flair.mod-pop {
+  background-color: var(--s9-cta-bg);
+  border-color: var(--s9-cta-bg);
+  color: var(--s9-cta-fg);
+}
+
+/* Version History / Sync Diffs */
+.diff-added {
+  background-color: var(--s9-syn-diff-add-bg);
+  color: var(--s9-syn-string);
+}
+
+.diff-removed {
+  background-color: var(--s9-syn-diff-del-bg);
+  color: var(--s9-syn-deleted);
+}
+
+/* In-Note Find & Replace Bar (Ctrl+F / Ctrl+H) */
+.document-search-container {
+  background-color: var(--s9-sidebar-bg);
+  border-bottom: 1px solid var(--s9-line);
+  padding: 6px 12px;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.document-search,
+.document-replace {
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.document-search-input,
+.document-replace-input {
+  font-size: 13px;
+  border-radius: var(--s9-radius-sm);
+  min-width: 0;
+  flex: 1 1 120px;
+}
+
+.document-search-count {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--s9-fg-label);
+}
+
+.document-search-button,
+.document-search-close-button {
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  font-size: 12px;
+  padding: 3px 8px;
+}
+
+.document-search-button:hover,
+.document-search-close-button:hover {
+  background-color: var(--s9-hover);
+  border-color: var(--s9-line);
+  color: var(--s9-fg);
+}
+
+.obsidian-search-match-highlight,
+.cm-s-obsidian .cm-searchMatch {
+  background-color: var(--text-highlight-bg);
+  border-radius: 2px;
+}
+
+.cm-s-obsidian .cm-searchMatch-selected {
+  background-color: var(--text-highlight-bg-active);
+  box-shadow: 0 0 0 1px var(--s9-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Command Palette & Quick Switcher (.prompt)
+   -------------------------------------------------------------------------- */
+.prompt {
+  background-color: var(--s9-popover-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--prompt-radius);
+  box-shadow: var(--shadow-l);
+  overflow: hidden;
+}
+
+.prompt-input-container {
+  border-bottom: 1px solid var(--s9-line);
+  background-color: var(--s9-canvas-bg);
+}
+
+input.prompt-input {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: 15px;
+  color: var(--s9-fg);
+  padding: 14px 18px;
+}
+
+input.prompt-input:focus {
+  box-shadow: none;
+  border: none;
+}
+
+.prompt-results {
+  padding: 8px;
+}
+
+.suggestion-item {
+  border-radius: 7px;
+  border: 1px solid transparent;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  color: var(--s9-fg-body);
+}
+
+.suggestion-item.is-selected {
+  background-color: var(--s9-nav-active-bg);
+  border-color: var(--s9-nav-active-border);
+  color: var(--s9-nav-active-fg);
+}
+
+.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .suggestion-item.is-selected .suggestion-note,
+.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .suggestion-item.is-selected .suggestion-aux {
+  color: rgba(251, 251, 252, 0.78);
+}
+
+.suggestion-hotkey {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  background-color: var(--s9-hover);
+  border: 1px solid var(--s9-line);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--s9-fg-label);
+}
+
+.suggestion-item.is-selected .suggestion-hotkey {
+  color: var(--s9-nav-active-fg);
+  border-color: var(--s9-nav-active-border);
+}
+
+.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .suggestion-item.is-selected .suggestion-hotkey {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--s9-nav-active-fg);
+}
+
+.prompt-instructions {
+  background-color: var(--s9-sidebar-bg);
+  border-top: 1px solid var(--s9-line);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--s9-fg-label);
+  padding: 8px 14px;
+}
+
+/* Inline Editor Autocomplete & Slash Command Popover ([[, #, /, properties) */
+.suggestion-container {
+  background-color: var(--s9-popover-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius);
+  box-shadow: var(--shadow-l);
+  overflow: hidden;
+}
+
+.suggestion-container .suggestion {
+  padding: 5px;
+}
+
+.suggestion-container .suggestion-item {
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.suggestion-highlight {
+  color: var(--s9-primary);
+  font-weight: 650;
+}
+
+.suggestion-prefix {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--s9-fg-label);
+  margin-inline-end: 4px;
+}
+
+.suggestion-note {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--s9-fg-label);
+}
+
+.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .suggestion-item.is-selected .suggestion-highlight {
+  color: var(--s9-cta-bg);
+}
+
+/* --------------------------------------------------------------------------
+   Context Menus, Popovers, Tooltips & Notices
+   -------------------------------------------------------------------------- */
+.menu {
+  background-color: var(--s9-popover-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius);
+  padding: 5px;
+  box-shadow: var(--shadow-l);
+}
+
+.menu-item {
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--s9-fg-body);
+  padding: 6px 10px;
+}
+
+.menu-item:hover,
+.menu-item.selected:not(.is-disabled):not(.is-label) {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+.menu-separator {
+  border-bottom: 1px solid var(--s9-line);
+  margin: 4px 0;
+}
+
+.popover.hover-popover {
+  background-color: var(--s9-canvas-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius-lg);
+  box-shadow: var(--shadow-l);
+}
+
+.popover.hover-popover .markdown-preview-view,
+.popover.hover-popover .markdown-embed-content {
+  --file-margins: 16px 20px;
+}
+
+.popover.hover-popover .markdown-preview-sizer {
+  padding: 16px 20px;
+}
+
+.popover.hover-popover .markdown-embed {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  padding: 0;
+}
+
+.tooltip {
+  background-color: var(--s9-elevated-bg);
+  color: var(--s9-fg);
+  border: 1px solid var(--s9-line-strong);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 5px 9px;
+  box-shadow: var(--shadow-s);
+}
+
+/* Support all 4 Obsidian tooltip arrow placements (bottom, top, left, right) */
+.tooltip .tooltip-arrow {
+  border-bottom-color: var(--s9-line-strong);
+}
+
+.tooltip.mod-top .tooltip-arrow {
+  border-bottom-color: transparent;
+  border-top-color: var(--s9-line-strong);
+}
+
+.tooltip.mod-left .tooltip-arrow {
+  border-bottom-color: transparent;
+  border-left-color: var(--s9-line-strong);
+}
+
+.tooltip.mod-right .tooltip-arrow {
+  border-bottom-color: transparent;
+  border-right-color: var(--s9-line-strong);
+}
+
+.notice {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-accent-line);
+  border-radius: var(--s9-radius);
+  color: var(--s9-fg);
+  font-size: 13px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-l);
+}
+
+/* Drag Ghost Chip (dragging tabs, files, folders or cards) */
+.drag-ghost {
+  background-color: var(--drag-ghost-background);
+  color: var(--drag-ghost-text-color);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius-sm);
+  box-shadow: var(--shadow-s);
+  font-family: var(--font-interface);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+/* Vault Switcher Modal Rows */
+.modal.mod-vault-switcher .vault-list-item {
+  border-radius: var(--s9-radius-sm);
+  border: 1px solid transparent;
+  color: var(--s9-fg-body);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease);
+}
+
+.modal.mod-vault-switcher .vault-list-item:hover {
+  background-color: var(--s9-hover);
+  border-color: var(--s9-line);
+  color: var(--s9-fg);
+}

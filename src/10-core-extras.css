@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Core Obsidian Views & Micro-Elements
+   Stacked Tabs, Window Frame, CM6 Gutters, <kbd>, <progress>, Mermaid & Math
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Stacked Tabs (Andy Matuschak Mode)
+   -------------------------------------------------------------------------- */
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header {
+  background-color: var(--s9-sidebar-bg);
+  border-inline-end: 1px solid var(--s9-line);
+  border-radius: 0;
+  width: var(--tab-stacked-header-width);
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header.is-active {
+  background-color: var(--s9-canvas-bg);
+  border-inline-end-color: var(--s9-line-strong);
+  box-shadow: inset 2px 0 0 var(--s9-primary);
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-inner-title {
+  font-family: var(--font-interface);
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  color: var(--s9-fg-muted);
+}
+
+.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--s9-fg);
+}
+
+/* --------------------------------------------------------------------------
+   Frameless Window Controls (Windows / Linux / macOS)
+   -------------------------------------------------------------------------- */
+.titlebar-button {
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.titlebar-button:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+.titlebar-button.mod-close:hover {
+  background-color: var(--background-modifier-error);
+  color: #fefcf9;
+}
+
+/* --------------------------------------------------------------------------
+   CodeMirror 6 Gutters, Line Numbers & Fold Indicators
+   -------------------------------------------------------------------------- */
+.cm-s-obsidian .cm-gutters {
+  background-color: transparent;
+  border-inline-end: none;
+  color: var(--s9-fg-faint);
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-s-obsidian .cm-gutterElement {
+  padding-inline-end: 12px;
+}
+
+.cm-s-obsidian .cm-activeLineGutter {
+  background-color: transparent;
+  color: var(--s9-primary);
+  font-weight: 550;
+}
+
+.cm-s-obsidian .cm-fold-indicator .collapse-indicator {
+  color: var(--s9-fg-faint);
+  transition: color var(--s9-fast) var(--s9-ease);
+}
+
+.cm-s-obsidian .cm-fold-indicator:hover .collapse-indicator {
+  color: var(--s9-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Keyboard Keycaps (<kbd>) & Progress Bars (<progress>)
+   -------------------------------------------------------------------------- */
+.markdown-rendered kbd,
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--s9-fg);
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+  min-width: 22px;
+  vertical-align: baseline;
+}
+
+.markdown-rendered progress,
+progress {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--s9-line);
+  background-color: var(--s9-hover);
+}
+
+.markdown-rendered progress::-webkit-progress-bar,
+progress::-webkit-progress-bar {
+  background-color: var(--s9-hover);
+  border-radius: 999px;
+}
+
+.markdown-rendered progress::-webkit-progress-value,
+progress::-webkit-progress-value {
+  background-color: var(--s9-cta-bg);
+  border-radius: 999px;
+}
+
+/* Audio Player */
+.markdown-rendered audio {
+  width: 100%;
+  border-radius: var(--s9-radius);
+  border: 1px solid var(--s9-line);
+}
+
+/* Native HTML <details> / <summary> Disclosures */
+.markdown-rendered details {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius);
+  padding: 10px 16px;
+  margin: 1.3em 0;
+}
+
+.markdown-rendered details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--s9-fg);
+  list-style-position: outside;
+  margin-inline-start: 14px;
+}
+
+.markdown-rendered details[open] > summary {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--s9-line-soft);
+}
+
+/* Live Preview Block IDs (^block-ref) */
+.cm-s-obsidian .cm-blockid {
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  color: var(--s9-fg-label);
+}
+
+/* --------------------------------------------------------------------------
+   Mermaid Diagrams - Signal9 Editorial Palette
+   -------------------------------------------------------------------------- */
+.markdown-rendered .mermaid {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius);
+  padding: 20px;
+  margin: 1.6em 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.markdown-rendered .mermaid svg {
+  max-width: 100%;
+  height: auto;
+  font-family: var(--font-interface);
+}
+
+.markdown-rendered .mermaid .node rect,
+.markdown-rendered .mermaid .node circle,
+.markdown-rendered .mermaid .node polygon,
+.markdown-rendered .mermaid .node path {
+  fill: var(--s9-sidebar-bg);
+  stroke: var(--s9-line-strong);
+  stroke-width: 1.2px;
+}
+
+.markdown-rendered .mermaid .cluster rect {
+  fill: var(--s9-accent-wash);
+  stroke: var(--s9-accent-line);
+  stroke-dasharray: 4 3;
+  rx: 8px;
+}
+
+.markdown-rendered .mermaid .nodeLabel,
+.markdown-rendered .mermaid .label {
+  color: var(--s9-fg);
+  fill: var(--s9-fg);
+  font-family: var(--font-interface);
+  font-size: 13px;
+}
+
+.markdown-rendered .mermaid .edgeLabel {
+  background-color: var(--s9-card-bg);
+  color: var(--s9-fg-muted);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+}
+
+.markdown-rendered .mermaid .flowchart-link,
+.markdown-rendered .mermaid .edge-pattern-solid {
+  stroke: var(--s9-fg-muted);
+}
+
+.markdown-rendered .mermaid .marker {
+  fill: var(--s9-primary);
+  stroke: var(--s9-primary);
+}
+
+/* --------------------------------------------------------------------------
+   MathJax / LaTeX Display & Inline Equations
+   -------------------------------------------------------------------------- */
+.markdown-rendered .math-block,
+.cm-s-obsidian .math-block {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line-soft);
+  border-radius: var(--s9-radius);
+  padding: 16px 20px;
+  margin: 1.4em 0;
+  overflow-x: auto;
+  color: var(--s9-fg);
+}
+
+.markdown-rendered mjx-container,
+.cm-s-obsidian mjx-container {
+  color: var(--s9-fg);
+}
+
+.markdown-rendered mjx-container[display='true'] {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Obsidian Core Web Viewer (1.8+)
+   Eliminates double header border seam & harmonizes address bar chrome
+   -------------------------------------------------------------------------- */
+.workspace-leaf-content[data-type='webviewer'] .view-header {
+  gap: 6px;
+}
+
+.workspace-leaf-content[data-type='webviewer'] .view-header-left,
+.workspace-leaf-content[data-type='webviewer'] .view-actions {
+  flex: 0 0 auto;
+}
+
+.workspace-leaf-content[data-type='webviewer'] .webviewer-content {
+  border-top: none;
+}
+
+.workspace-leaf-content[data-type='webviewer'] .webviewer-address-bar {
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg);
+}

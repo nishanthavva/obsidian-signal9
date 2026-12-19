@@ -1,0 +1,27 @@
+name: Signal9 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build theme.css from src modules
+        run: node scripts/build.mjs
+
+      - name: Verify committed theme.css matches src modules
+        run: git diff --exit-code theme.css
+
+      - name: Run integrity and Obsidian security policy checks
+        run: node scripts/check.mjs

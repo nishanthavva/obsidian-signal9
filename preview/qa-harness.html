@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal9 — A–Z Release QA Harness &amp; Live DOM Auditor</title>
+  <style>
+    /* =====================================================================
+       Obsidian Core app.css Baseline Simulation
+       Mirrors Obsidian's real default rules (including high-specificity CM6
+       inline code, clickable-icon padding, tab-header layout, tooltips) so
+       theme regressions surface immediately during browser QA.
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      --default-font: system-ui, sans-serif;
+      --font-monospace-default: ui-monospace, monospace;
+      --font-interface: var(--font-interface-theme, var(--default-font));
+      --font-text: var(--font-text-theme, var(--default-font));
+      --font-monospace: var(--font-monospace-theme, var(--font-monospace-default));
+      font-family: var(--font-interface);
+      font-size: var(--font-text-size, 16px);
+      background: var(--background-primary);
+      color: var(--text-normal);
+    }
+
+    /* Core Obsidian default rules that themes MUST cleanly override */
+    .clickable-icon {
+      padding: 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .cm-s-obsidian span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code) {
+      background-color: var(--code-background);
+      color: var(--code-normal);
+      font-family: var(--font-monospace);
+      font-size: var(--code-size);
+    }
+    .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+      background-color: var(--code-background);
+    }
+    /* Real Obsidian app.css rule that uses --nav-item-color-active WITHOUT a dark background */
+    .tree-item-self.search-result-file-title {
+      color: var(--nav-item-color-active);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    /* Real Obsidian app.css checkbox rules that themes MUST cleanly override */
+    input[type='checkbox'] {
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: var(--checkbox-radius);
+      border: 1px solid var(--checkbox-border-color);
+      flex-shrink: 0;
+      padding: 0;
+      margin: 0;
+      margin-inline-end: 6px;
+      width: var(--checkbox-size, 16px);
+      height: var(--checkbox-size, 16px);
+      position: relative;
+    }
+    input[type='checkbox']:checked {
+      background-color: var(--checkbox-color);
+      border: none;
+    }
+    input[type='checkbox']:checked::after {
+      content: '';
+      top: -1px;
+      left: -1px;
+      inset-inline-start: -1px;
+      position: absolute;
+      width: var(--checkbox-size, 16px);
+      height: var(--checkbox-size, 16px);
+      display: block;
+      background-color: var(--checkbox-marker-color);
+      -webkit-mask-position: 52% 52%;
+      -webkit-mask-size: 65%;
+      -webkit-mask-repeat: no-repeat;
+    }
+    .markdown-rendered .heading-collapse-indicator {
+      display: inline-flex;
+      margin-inline-start: -24px;
+      padding-inline-end: 6px;
+    }
+    .workspace-split.mod-left-split .workspace-tab-header-container,
+    .workspace-split.mod-right-split .workspace-tab-header-container {
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .workspace-tab-header-container-inner {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .workspace-tab-header {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .workspace-tab-header-inner {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+    }
+    .tooltip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tooltip .tooltip-arrow {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border: 5px solid transparent;
+    }
+    .tooltip:not(.mod-top):not(.mod-left):not(.mod-right) .tooltip-arrow {
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .tooltip.mod-top .tooltip-arrow {
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .tooltip.mod-left .tooltip-arrow {
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .tooltip.mod-right .tooltip-arrow {
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* =====================================================================
+       QA Harness Shell Chrome (scoped strictly to .qa-*)
+       ===================================================================== */
+    .qa-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 22px;
+      background-color: var(--s9-page-bg);
+      border-bottom: 1px solid var(--s9-line-strong);
+    }
+    .qa-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--s9-fg);
+    }
+    .qa-dot { width: 9px; height: 9px; border-radius: 50%; background: #f5c451; }
+    .qa-score {
+      font-family: var(--font-monospace);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--s9-line-strong);
+      background-color: var(--s9-card-bg);
+    }
+    .qa-score.is-pass {
+      color: var(--s9-mark-yes);
+      border-color: rgba(var(--color-green-rgb), 0.45);
+      background-color: rgba(var(--color-green-rgb), 0.10);
+    }
+    .qa-score.is-fail {
+      color: var(--s9-mark-no);
+      border-color: rgba(var(--color-red-rgb), 0.45);
+      background-color: rgba(var(--color-red-rgb), 0.10);
+    }
+    .qa-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .qa-controls button,
+    .qa-controls select {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+    .qa-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .qa-section {
+      border: 1px solid var(--s9-line);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: var(--s9-canvas-bg);
+    }
+    .qa-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background-color: var(--s9-sidebar-bg);
+      border-bottom: 1px solid var(--s9-line);
+      font-family: var(--font-monospace);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--s9-fg-label);
+    }
+    .qa-section-body {
+      padding: 22px 26px;
+    }
+    .qa-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .qa-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .qa-audit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      font-family: var(--font-monospace);
+      font-size: 12px;
+    }
+    .qa-audit-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background-color: var(--s9-card-bg);
+      border: 1px solid var(--s9-line-soft);
+    }
+    .qa-badge {
+      font-weight: 700;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .qa-badge.pass {
+      background-color: rgba(var(--color-green-rgb), 0.14);
+      color: var(--s9-mark-yes);
+    }
+    .qa-badge.fail {
+      background-color: rgba(var(--color-red-rgb), 0.16);
+      color: var(--s9-mark-no);
+    }
+    .qa-detail {
+      color: var(--s9-fg-label);
+      margin-left: auto;
+      font-size: 11px;
+    }
+
+    /* Mini simulated Obsidian Workspace Shell inside Section A */
+    .qa-ws-frame {
+      height: 330px;
+      display: flex;
+      border: 1px solid var(--s9-line);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .qa-ws-frame .workspace {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+    }
+    .qa-ws-frame .workspace-ribbon.mod-left {
+      width: var(--ribbon-width);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .qa-ws-frame .side-dock-actions,
+    .qa-ws-frame .side-dock-settings {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .qa-ws-frame .workspace-split.mod-left-split {
+      width: 230px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      border-right: 1px solid var(--divider-color);
+    }
+    .qa-ws-frame .workspace-split.mod-root {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .qa-ws-frame .workspace-split.mod-root > .workspace-tabs {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background-color: var(--s9-canvas-bg);
+    }
+    .qa-ws-frame .workspace-split.mod-right-split {
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      border-left: 1px solid var(--divider-color);
+    }
+    .qa-ws-frame .status-bar {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Graph simulation container */
+    .qa-graph-box {
+      position: relative;
+      height: 340px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--s9-line);
+    }
+    .qa-graph-box .view-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .qa-graph-box .graph-controls {
+      position: absolute;
+      overflow-y: auto;
+    }
+    .qa-graph-box .graph-controls.is-close {
+      inset-inline-start: 14px;
+      inset-inline-end: auto;
+    }
+    .qa-graph-swatch-row {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: var(--s9-graph-hud-bg);
+      border: 1px solid var(--s9-line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-monospace);
+      font-size: 11px;
+    }
+    .qa-g-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--s9-fg-muted);
+    }
+    .qa-g-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    /* Readable column box for testing tables/headings/code/extensions */
+    .qa-col-720 {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .qa-el-table {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .qa-sub-label {
+      font-family: var(--font-monospace);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--s9-fg-label);
+      margin: 0 0 10px;
+    }
+    .callout-title { display: flex; align-items: center; }
+    .metadata-property {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+    }
+    .metadata-property-key-input { width: 100%; }
+    .task-list-item {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-left: -1.4em;
+    }
+    @media (max-width: 860px) {
+      .qa-grid-2, .qa-grid-3, .qa-audit-list { grid-template-columns: 1fr; }
+      .qa-ws-frame .workspace-split.mod-left-split,
+      .qa-ws-frame .workspace-split.mod-right-split { display: none; }
+      .qa-section-body { padding: 16px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../theme.css" />
+</head>
+<body class="theme-dark">
+  <!-- Sticky QA Control & Audit Score Bar -->
+  <header class="qa-bar">
+    <div class="qa-brand">
+      <span class="qa-dot"></span>
+      <span>Signal9 A–Z Release QA Harness</span>
+      <span id="qa-score" class="qa-score">Running audit...</span>
+    </div>
+    <div class="qa-controls">
+      <button id="btn-mode" type="button" class="mod-cta">Switch to Light Mode</button>
+      <select id="sel-accent" class="dropdown" aria-label="Accent Preset">
+        <option value="s9-accent-default">Accent: Amber Gold</option>
+        <option value="s9-accent-sage">Accent: Terminal Sage</option>
+        <option value="s9-accent-slate">Accent: Ice Slate</option>
+        <option value="s9-accent-rose">Accent: Editorial Rose</option>
+        <option value="s9-accent-terracotta">Accent: Warm Terracotta</option>
+        <option value="s9-accent-lavender">Accent: Muted Lavender</option>
+      </select>
+      <button id="btn-float-ws" type="button">Floating WS</button>
+      <button id="btn-ribbon" type="button">Auto Ribbon</button>
+      <button id="btn-status" type="button">Status Pill</button>
+      <button id="btn-folders" type="button">Colored Folders</button>
+      <button id="btn-phone" type="button">Phone Mode</button>
+      <button id="btn-rerun" type="button">Re-Run Audit</button>
+    </div>
+  </header>
+
+  <main class="qa-main">
+    <!-- 0. LIVE AUTOMATED DOM AUDIT REPORT -->
+    <section class="qa-section" id="sec-audit">
+      <div class="qa-section-head">
+        <span>0. Live Computed DOM &amp; Geometry Assertions (25 Checks)</span>
+        <span id="qa-env-summary"></span>
+      </div>
+      <div class="qa-section-body">
+        <div id="qa-audit-list" class="qa-audit-list"></div>
+      </div>
+    </section>
+
+    <!-- A. WORKSPACE CHROME, RIBBON, SIDEBAR TABS (SEARCH HOVER FIX), FILE EXPLORER, OUTLINE, STATUS BAR -->
+    <section class="qa-section" id="sec-workspace">
+      <div class="qa-section-head"><span>A. Workspace Chrome · Ribbon · Sidebar Tabs (Search/Files) · File Explorer · Outline · Status</span></div>
+      <div class="qa-section-body">
+        <div class="qa-ws-frame">
+          <div class="workspace">
+            <div class="workspace-ribbon mod-left" id="qa-ribbon">
+              <div class="side-dock-actions">
+                <div class="clickable-icon" id="qa-ribbon-search" title="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+                <div class="clickable-icon" title="Graph View"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg></div>
+                <div class="clickable-icon" title="Canvas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+              </div>
+              <div class="side-dock-settings">
+                <div class="clickable-icon" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg></div>
+              </div>
+            </div>
+
+            <div class="workspace-split mod-left-split">
+              <div class="workspace-tab-header-container">
+                <div class="workspace-tab-header-container-inner">
+                  <div class="workspace-tab-header is-active" id="qa-sidebar-tab-files" aria-label="Files">
+                    <div class="workspace-tab-header-inner">
+                      <span class="workspace-tab-header-inner-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/></svg></span>
+                    </div>
+                  </div>
+                  <div class="workspace-tab-header" id="qa-sidebar-tab-search" aria-label="Search">
+                    <div class="workspace-tab-header-inner">
+                      <span class="workspace-tab-header-inner-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+                    </div>
+                  </div>
+                  <div class="workspace-tab-header" aria-label="Bookmarks">
+                    <div class="workspace-tab-header-inner">
+                      <span class="workspace-tab-header-inner-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="workspace-leaf-content" data-type="file-explorer">
+                <div class="nav-files-container">
+                  <div>
+                    <div class="nav-folder">
+                      <div class="nav-folder-title"><span>00 Home</span></div>
+                      <div class="nav-folder-children">
+                        <div class="nav-file-title is-active" id="qa-active-file-row" style="display:flex;align-items:center;justify-content:space-between;"><span>Signal9 Handbook</span><span class="nav-file-tag" id="qa-active-file-tag">CANVAS</span></div>
+                      </div>
+                    </div>
+                    <div class="nav-folder">
+                      <div class="nav-folder-title"><span>01 Guides</span></div>
+                      <div class="nav-folder-children">
+                        <div class="nav-file-title"><span>Local-First Sync Engine</span></div>
+                        <div class="nav-file-title"><span>API Caching Handbook</span></div>
+                      </div>
+                    </div>
+                    <div class="nav-folder">
+                      <div class="nav-folder-title"><span>02 Architecture</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-split mod-root">
+              <div class="workspace-tabs">
+                <div class="workspace-tab-header-container">
+                  <div class="workspace-tab-header-container-inner">
+                    <div class="workspace-tab-header is-active">
+                      <div class="workspace-tab-header-inner"><span class="workspace-tab-header-inner-title">Local-First Sync Engine.md</span></div>
+                    </div>
+                    <div class="workspace-tab-header">
+                      <div class="workspace-tab-header-inner"><span class="workspace-tab-header-inner-title">API Caching.md</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-header" style="display:flex;align-items:center;justify-content:space-between;">
+                  <div class="view-header-title-container" style="display:flex;align-items:center;">
+                    <span class="view-header-breadcrumb">01 Guides</span>
+                    <span class="view-header-breadcrumb-separator">/</span>
+                    <span class="view-header-title">Local-First Sync Engine</span>
+                  </div>
+                  <div class="view-actions" style="display:flex;gap:4px;">
+                    <button class="clickable-icon" type="button" title="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+                    <button class="clickable-icon" type="button" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button>
+                  </div>
+                </div>
+                <div class="document-search-container" style="display:flex;align-items:center;">
+                  <input type="text" class="document-search-input" value="fetch(url)" style="padding:4px 8px;" />
+                  <span class="document-search-count" style="white-space:nowrap;">1 / 3</span>
+                  <button class="document-search-button" type="button">Prev</button>
+                  <button class="document-search-button" type="button">Next</button>
+                  <button class="document-search-close-button" type="button">×</button>
+                </div>
+                <div style="padding:18px 22px 40px;">
+                  <div class="inline-title" style="font-size:1.7rem;margin-bottom:0.4em;">Local-First Sync Engine</div>
+                  <p style="margin:0;font-size:14.5px;color:var(--s9-fg-body);">Workspace chrome test: verify hover states on Ribbon Search, Sidebar Tabs (Files/Search/Bookmarks), Main Tabs, and Find Bar.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-split mod-right-split">
+              <div class="workspace-leaf-content" data-type="outline">
+                <div class="outline">
+                  <div class="tree-item-self"><span>1. Setup</span></div>
+                  <div class="tree-item-self is-active"><span>2. Promise States</span></div>
+                  <div class="tree-item-self"><span>3. Exercise</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="status-bar">
+            <div class="status-bar-item mod-clickable">3 backlinks</div>
+            <div class="status-bar-item">412 words</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. LIVE PREVIEW (CM6) VS READING VIEW: CODE BLOCKS (3 DOTS + FLAIR), INLINE CODE, HEADINGS & TABLES -->
+    <section class="qa-section" id="sec-editor">
+      <div class="qa-section-head"><span>B. Reading View &amp; Live Preview Parity · Code Headers · Inline Code · Headings · 2-Col Tables</span></div>
+      <div class="qa-section-body">
+        <div class="qa-col-720">
+          <!-- Headings with Border bars & hidden collapse chevron SVG -->
+          <div class="markdown-rendered" id="qa-headings-rv">
+            <h1 id="qa-h1"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg class="svg-icon right-triangle" width="12" height="12" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>Heading Level 1 with <code>sync.toml</code></h1>
+            <h2 id="qa-h2"><span class="heading-collapse-indicator collapse-indicator collapse-icon is-collapsed"><svg class="svg-icon right-triangle" width="12" height="12" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>Collapsed H2 Section (Accent H2 Label)</h2>
+            <h3>Heading Level 3 Rhythm</h3>
+            <h6>Uppercase Tracked Monospace Eyebrow</h6>
+          </div>
+
+          <div class="qa-grid-2" style="margin-top:20px;">
+            <!-- Reading View Inline Code & Code Block -->
+            <div class="markdown-rendered">
+              <div class="qa-sub-label">Reading View (HTML)</div>
+              <ol>
+                <li>Log the result of <code id="qa-rv-inline-code">fetch(url)</code> without awaiting it.</li>
+                <li>Await the fetch and call <code>response.json()</code> cleanly.</li>
+              </ol>
+              <pre id="qa-rv-pre"><button class="copy-code-button" type="button">Copy</button><code><span class="token keyword">async function</span> <span class="token function">getSuggestion</span>() {
+  <span class="token keyword">const</span> res = <span class="token keyword">await</span> <span class="token function">fetch</span>(<span class="token string">'/api'</span>);
+  <span class="token keyword">return</span> res.<span class="token function">json</span>();
+}</code></pre>
+            </div>
+
+            <!-- Live Preview (CM6) Inline Code & 3-Dot Code Block + Centered Flair -->
+            <div class="markdown-source-view mod-cm6 is-live-preview cm-s-obsidian">
+              <div class="qa-sub-label">Live Preview (CM6 Simulation)</div>
+              <div class="cm-line" style="margin-bottom:14px;line-height:1.68;">
+                <span class="cm-formatting-list-ol">1. </span>Log the result of <span class="cm-inline-code" id="qa-lp-inline-code">fetch(url)</span> without awaiting it.
+              </div>
+              <div class="HyperMD-codeblock HyperMD-codeblock-begin cm-line" id="qa-lp-code-begin">
+                <span class="code-block-flair" id="qa-lp-flair">JavaScript</span>
+              </div>
+              <div class="HyperMD-codeblock cm-line"><span class="cm-keyword">(async</span> () <span class="cm-operator">=&gt;</span> {</div>
+              <div class="HyperMD-codeblock cm-line">  <span class="cm-keyword">const</span> order = [];</div>
+              <div class="HyperMD-codeblock cm-line">  <span class="cm-keyword">const</span> p = <span class="cm-keyword">new</span> <span class="cm-type">Promise</span>((resolve) <span class="cm-operator">=&gt;</span> {</div>
+              <div class="HyperMD-codeblock HyperMD-codeblock-end cm-line">    order.<span class="cm-property">push</span>(<span class="cm-string">"executor"</span>);</div>
+            </div>
+          </div>
+
+          <!-- 2-Column Long-Prose Table Overflow Regression Test -->
+          <div class="markdown-rendered" style="margin-top:24px;">
+            <div class="qa-sub-label">2-Column Table Wrapping Check (Must NOT Overflow Horizontally)</div>
+            <div class="qa-el-table" id="qa-table-wrap">
+              <table id="qa-two-col-table">
+                <thead>
+                  <tr><th>State</th><th>Example</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Pending</td><td>You are still waiting for the decision.</td></tr>
+                  <tr><td>Fulfilled</td><td>The employer tells you either the offer or the decision to pass. In both cases the promised result is delivered.</td></tr>
+                  <tr><td>Rejected</td><td>The expected process fails. In code, a fetch can reject when it cannot complete the request.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Properties Card (Borderless Stepper Buttons Guardrail) -->
+          <div style="margin-top:24px;">
+            <div class="qa-sub-label">Properties Card (Borderless Inputs &amp; Plugin Stepper Buttons)</div>
+            <div class="metadata-container">
+              <div class="metadata-properties-heading"><div class="metadata-properties-title">Properties</div></div>
+              <div class="metadata-properties">
+                <div class="metadata-property">
+                  <div class="metadata-property-key"><input type="text" class="metadata-property-key-input" value="year" /></div>
+                  <div class="metadata-property-value">
+                    <button type="button" id="qa-prop-stepper">+</button>
+                    <button type="button">−</button>
+                    <input type="number" class="metadata-input-number" value="2026" />
+                  </div>
+                </div>
+                <div class="metadata-property">
+                  <div class="metadata-property-key"><input type="text" class="metadata-property-key-input" value="published" /></div>
+                  <div class="metadata-property-value">
+                    <input type="checkbox" class="metadata-input-checkbox" id="qa-prop-checkbox" checked />
+                  </div>
+                </div>
+                <div class="metadata-property" data-property-key="tags">
+                  <div class="metadata-property-key"><input type="text" class="metadata-property-key-input" value="tags" /></div>
+                  <div class="metadata-property-value">
+                    <div class="multi-select-container">
+                      <span class="multi-select-pill">signal9-theme</span>
+                      <span class="multi-select-pill">qa-verified</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="metadata-add-button" type="button">+ Add property</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. EDITORIAL EXTENSIONS (MULTI-COLUMN, TABS, TIMELINE, INFOBOX, KANBAN, SEMANTIC TAGS, OUTLINER, CHECKBOXES) -->
+    <section class="qa-section" id="sec-extensions">
+      <div class="qa-section-head"><span>C. Editorial Extensions · Multi-Column · Tabs · Timeline · Infobox · Kanban · Tags · Outliner</span></div>
+      <div class="qa-section-body">
+        <div class="qa-col-720 markdown-preview-view markdown-rendered">
+          <!-- Task Checkboxes & Alternate Matrix (Live Preview 18px + Reading View) -->
+          <div class="qa-sub-label">Task Checkboxes &amp; Alternate Matrix (Obsidian app.css Parity at 18px)</div>
+          <div class="markdown-source-view mod-cm6 is-live-preview cm-s-obsidian" style="--font-text-size: 18px; font-size: 18px; margin-bottom: 18px;">
+            <div class="cm-line HyperMD-task-line" data-task="x" style="text-decoration: line-through; margin-bottom: 8px;">
+              <input type="checkbox" class="task-list-item-checkbox" id="qa-task-checked" data-task="x" checked />
+              <span>Verify storage migration snapshot &amp; archive quarterly checklist (completed wrapped task)</span>
+            </div>
+            <div class="cm-line HyperMD-task-line" data-task=" " style="margin-bottom: 8px;">
+              <input type="checkbox" class="task-list-item-checkbox" id="qa-task-unchecked" data-task=" " />
+              <span>Expense tracking update — open task with crisp high-contrast unchecked border</span>
+            </div>
+            <div class="cm-line HyperMD-task-line" data-task="/" style="margin-bottom: 8px;">
+              <input type="checkbox" class="task-list-item-checkbox" data-task="/" checked />
+              <span>In-progress milestone review</span>
+            </div>
+            <div class="cm-line HyperMD-task-line" data-task="!" style="margin-bottom: 8px;">
+              <input type="checkbox" class="task-list-item-checkbox" data-task="!" checked />
+              <span>Important security audit item</span>
+            </div>
+            <div class="cm-line HyperMD-task-line" data-task="*" style="margin-bottom: 8px;">
+              <input type="checkbox" class="task-list-item-checkbox" data-task="*" checked />
+              <span>Starred architectural reference</span>
+            </div>
+            <div class="cm-line HyperMD-task-line" data-task=">" style="margin-bottom: 8px;">
+              <input type="checkbox" class="task-list-item-checkbox" data-task=">" checked />
+              <span>Forwarded to next milestone</span>
+            </div>
+            <div class="cm-line HyperMD-task-line" data-task="<" style="margin-bottom: 8px;">
+              <input type="checkbox" class="task-list-item-checkbox" data-task="<" checked />
+              <span>Scheduled for next sprint</span>
+            </div>
+            <div class="cm-line HyperMD-task-line" data-task="?" style="margin-bottom: 8px;">
+              <input type="checkbox" class="task-list-item-checkbox" data-task="?" checked />
+              <span>Open design question</span>
+            </div>
+            <div class="cm-line HyperMD-task-line" data-task="-" style="margin-bottom: 4px;">
+              <input type="checkbox" class="task-list-item-checkbox" data-task="-" checked />
+              <span>Cancelled legacy polling transport</span>
+            </div>
+          </div>
+
+          <!-- Semantic Tags -->
+          <div class="qa-sub-label">Semantic Status &amp; Prefix Tags</div>
+          <p style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <a class="tag" id="qa-tag-done" href="#status/done">#status/done</a>
+            <a class="tag" href="#status/in-progress">#status/in-progress</a>
+            <a class="tag" id="qa-tag-high" href="#priority/high">#priority/high</a>
+            <a class="tag" href="#type/rfc">#type/rfc</a>
+            <a class="tag" href="#type/idea">#type/idea</a>
+            <a class="tag" href="#priority/low">#priority/low</a>
+            <a class="tag" href="#regular">#regular</a>
+          </p>
+
+          <!-- Multi-column callout -->
+          <div class="qa-sub-label">Multi-Column Callout Grid ([!multi-column])</div>
+          <div class="callout" data-callout="multi-column">
+            <div class="callout-title">multi-column</div>
+            <div class="callout-content">
+              <div class="callout" data-callout="note" id="qa-mc-1"><div class="callout-title">Column 1</div><div class="callout-content"><p>Token elevation &amp; crisp hairlines.</p></div></div>
+              <div class="callout" data-callout="tip" id="qa-mc-2"><div class="callout-title">Column 2</div><div class="callout-content"><p>Offline embedded variable fonts.</p></div></div>
+              <div class="callout" data-callout="success" id="qa-mc-3"><div class="callout-title">Column 3</div><div class="callout-content"><p>Zero !important escalations.</p></div></div>
+            </div>
+          </div>
+
+          <!-- Interactive Tabbed Callout -->
+          <div class="qa-sub-label">Interactive Tabbed Callout ([!tabs] — Click Tab Titles)</div>
+          <div class="callout" data-callout="tabs" id="qa-tabs">
+            <div class="callout-title">tabs</div>
+            <div class="callout-content">
+              <div class="callout is-collapsible" data-callout="tab">
+                <div class="callout-title" id="qa-tab-1">TypeScript</div>
+                <div class="callout-content"><p><code>const res = await fetch('/api');</code></p></div>
+              </div>
+              <div class="callout is-collapsible is-collapsed" data-callout="tab">
+                <div class="callout-title" id="qa-tab-2">Python</div>
+                <div class="callout-content" style="display:none;"><p><code>res = httpx.get('/api')</code></p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Infobox + Prose -->
+          <div class="qa-sub-label">Wikipedia Spec Infobox ([!infobox])</div>
+          <div style="overflow:hidden;margin-bottom:18px;">
+            <div class="callout" data-callout="infobox">
+              <div class="callout-title">Signal9 Theme</div>
+              <div class="callout-content">
+                <table>
+                  <thead><tr><th>Field</th><th>Value</th></tr></thead>
+                  <tbody>
+                    <tr><td>Modes</td><td>Dark &amp; Light</td></tr>
+                    <tr><td>Fonts</td><td>4 WOFF2</td></tr>
+                    <tr><td>Policy</td><td>Zero Network</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p>The floating <code>[!infobox]</code> card presents dense structured specs cleanly beside opening prose without interrupting flow, and stacks cleanly on narrow panes.</p>
+          </div>
+
+          <!-- Timeline & Kanban -->
+          <div class="qa-grid-2">
+            <div>
+              <div class="qa-sub-label">Vertical Timeline ([!timeline])</div>
+              <div class="callout" data-callout="timeline">
+                <div class="callout-title">Release History</div>
+                <div class="callout-content">
+                  <ul>
+                    <li><strong>2026-12-18 · v1.1.0</strong> — Live Preview 3-dot code headers &amp; A–Z QA suite.</li>
+                    <li><strong>2026-12-12 · v1.0.0</strong> — Initial Signal9 dual-mode release.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="qa-sub-label">Callout Micro-Modifiers (|clean |no-icon |compact)</div>
+              <div class="callout" data-callout="note" data-callout-metadata="clean no-icon compact">
+                <div class="callout-title"><span class="callout-icon">✦</span><span>Clean Compact Callout</span></div>
+                <div class="callout-content"><p>Neutral surface, stripped icon, compact vertical padding.</p></div>
+              </div>
+              <div class="qa-sub-label" style="margin-top:16px;">Alternate Checkboxes</div>
+              <ul style="margin:0;">
+                <li class="task-list-item is-checked" data-task="x"><input type="checkbox" class="task-list-item-checkbox" data-task="x" checked /><span>Completed</span></li>
+                <li class="task-list-item" data-task="/"><input type="checkbox" class="task-list-item-checkbox" data-task="/" checked /><span>In Progress</span></li>
+                <li class="task-list-item" data-task="!"><input type="checkbox" class="task-list-item-checkbox" data-task="!" checked /><span>Important</span></li>
+                <li class="task-list-item" data-task="*"><input type="checkbox" class="task-list-item-checkbox" data-task="*" checked /><span>Starred</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pure-CSS Kanban Board -->
+          <div class="qa-sub-label" style="margin-top:18px;">Pure-CSS Kanban Board ([!board])</div>
+          <div class="callout" data-callout="board">
+            <div class="callout-title">board</div>
+            <div class="callout-content">
+              <ul>
+                <li>Backlog<ul><li>Capture 16:9 store screenshots</li></ul></li>
+                <li>In Progress<ul><li>Verify A–Z QA harness checks</li></ul></li>
+                <li>Shipped<ul><li>15 built-in Signal9 extensions</li></ul></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. OVERLAYS, MODALS, COMMAND PALETTE, CONTEXT MENU, TOOLTIPS (ALL 4 ARROWS), NOTICE & CONTROLS -->
+    <section class="qa-section" id="sec-overlays">
+      <div class="qa-section-head"><span>D. Overlays · Command Palette · Context Menu · Tooltips (4 Arrows) · Notice · Form Controls</span></div>
+      <div class="qa-section-body">
+        <div class="qa-grid-2">
+          <!-- Command Palette -->
+          <div>
+            <div class="qa-sub-label">Command Palette (.prompt)</div>
+            <div class="prompt">
+              <div class="prompt-input-container">
+                <input type="text" class="prompt-input" value="Toggle dark mode" style="width:100%;" />
+              </div>
+              <div class="prompt-results">
+                <div class="suggestion-item is-selected" id="qa-cmd-selected" style="display:flex;justify-content:space-between;align-items:center;">
+                  <span>Toggle Dark / Light Mode</span>
+                  <span class="suggestion-hotkey" id="qa-cmd-hotkey">Ctrl + D</span>
+                </div>
+                <div class="suggestion-item" style="display:flex;justify-content:space-between;align-items:center;">
+                  <span>Open Graph View</span>
+                  <span class="suggestion-hotkey">Ctrl + G</span>
+                </div>
+              </div>
+              <div class="prompt-instructions">↑↓ to navigate · ↵ to run · esc to dismiss</div>
+            </div>
+          </div>
+
+          <!-- Context Menu + Notice + Tooltips -->
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <div class="qa-sub-label">Context Menu (.menu)</div>
+              <div class="menu" style="max-width:240px;">
+                <div class="menu-item selected">Open in new tab</div>
+                <div class="menu-item">Open to the right</div>
+                <div class="menu-separator"></div>
+                <div class="menu-item">Rename file...</div>
+              </div>
+            </div>
+            <div>
+              <div class="qa-sub-label">All 4 Tooltip Arrow Placements</div>
+              <div style="display:flex;flex-wrap:wrap;gap:28px;padding:14px 8px;">
+                <div class="tooltip" id="qa-tt-bottom">Bottom<div class="tooltip-arrow"></div></div>
+                <div class="tooltip mod-top" id="qa-tt-top">Top<div class="tooltip-arrow"></div></div>
+                <div class="tooltip mod-left" id="qa-tt-left">Left<div class="tooltip-arrow"></div></div>
+                <div class="tooltip mod-right" id="qa-tt-right">Right<div class="tooltip-arrow"></div></div>
+              </div>
+            </div>
+            <div class="notice">Signal9 A–Z audit ready · Zero external requests detected.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="button" class="mod-cta" style="padding:6px 14px;">Primary CTA</button>
+              <button type="button" style="padding:6px 14px;">Secondary</button>
+              <button type="button" class="mod-warning" style="padding:6px 14px;">Destructive</button>
+              <button type="button" disabled style="padding:6px 14px;">Disabled</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Backlinks / Linked Mentions & Search Results (Guards Light Mode White-on-White Regression) -->
+        <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--s9-line-soft);">
+          <div class="qa-sub-label">Linked Mentions / Backlinks &amp; Search Results (app.css --nav-item-color-active Contract)</div>
+          <div class="embedded-backlinks">
+            <div class="backlink-pane">
+              <div class="tree-item-self mod-collapsible" id="qa-backlink-section-hdr">Linked mentions</div>
+              <div class="tree-item-self mod-collapsible search-result-file-title" id="qa-backlink-title">
+                <span class="tree-item-icon collapse-icon">▾</span>
+                <span class="tree-item-inner">Advanced JavaScript - 05.11 Promises</span>
+              </div>
+              <div class="search-result-file-matches">
+                <div class="search-result-file-match">- <span class="search-result-file-matched-text">[[Advanced JavaScript - 05.11 Promises]]</span> — Promise executors run immediately</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;">
+                <span id="qa-raw-nav-active-probe" style="color:var(--nav-item-color-active);font-size:12px;">Raw --nav-item-color-active probe</span>
+                <span class="drag-ghost" id="qa-drag-ghost" style="padding:4px 10px;">Dragging: Architecture.md</span>
+              </div>
+              <div class="markdown-rendered" style="margin-top:10px;">
+                <details id="qa-details" open>
+                  <summary>Native HTML &lt;details&gt; Disclosure</summary>
+                  <p style="margin:0;font-size:13.5px;">Styled cleanly as a framed Signal9 surface in both Dark and Light modes.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. SPATIAL VIEWS: GRAPH VIEW DOT GRID + FLOATING HUD + WEBGL COLOR BRIDGE -->
+    <section class="qa-section" id="sec-spatial">
+      <div class="qa-section-head"><span>E. Spatial Views · Graph View Coordinate Dot Grid · WebGL Palette Bridge · Floating HUD</span></div>
+      <div class="qa-section-body">
+        <div class="qa-graph-box workspace-leaf-content" data-type="graph" id="qa-graph-leaf">
+          <div class="view-content" id="qa-graph-canvas">
+            <!-- Collapsed HUD pill on left -->
+            <div class="graph-controls is-close">
+              <div class="graph-controls-button mod-open" title="Open settings">⚙</div>
+              <div class="graph-controls-button mod-reset" title="Reset">↺</div>
+            </div>
+            <!-- Expanded Floating HUD on right -->
+            <div class="graph-controls">
+              <div class="graph-control-section">
+                <div class="tree-item-self"><span class="tree-item-inner">Filters</span></div>
+                <div class="graph-control-content">
+                  <div class="search-input-container"><input type="search" placeholder="Search files..." style="width:100%;padding:0 8px;" /></div>
+                </div>
+              </div>
+              <div class="graph-control-section">
+                <div class="tree-item-self"><span class="tree-item-inner">Groups</span></div>
+                <div class="graph-control-content">
+                  <div class="graph-color-groups-container">
+                    <div class="graph-color-group">
+                      <div class="search-input-container"><input type="search" value='path:"00 Home"' style="width:100%;padding:0 6px;" /></div>
+                      <input type="color" value="#f5c451" />
+                      <div class="clickable-icon">×</div>
+                    </div>
+                  </div>
+                  <div class="graph-color-button-container"><button type="button">New group</button></div>
+                </div>
+              </div>
+            </div>
+            <!-- WebGL Color Bridge Live Swatches -->
+            <div class="qa-graph-swatch-row">
+              <span class="qa-g-item"><span class="qa-g-dot graph-view color-fill"></span>Node</span>
+              <span class="qa-g-item"><span class="qa-g-dot graph-view color-fill-focused"></span>Focused</span>
+              <span class="qa-g-item"><span class="qa-g-dot graph-view color-fill-tag"></span>Tag</span>
+              <span class="qa-g-item"><span class="qa-g-dot graph-view color-fill-attachment"></span>Attachment</span>
+              <span class="qa-g-item"><span class="qa-g-dot graph-view color-arrow" id="qa-graph-arrow"></span>Arrow</span>
+              <span class="qa-g-item"><span class="qa-g-dot graph-view color-line-highlight"></span>Link Hover</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const body = document.body;
+
+    // Interactive Tabbed Callout Demo toggle
+    document.querySelectorAll('#qa-tabs .callout[data-callout="tab"] > .callout-title').forEach((title) => {
+      title.addEventListener('click', () => {
+        const card = title.parentElement;
+        const content = card.querySelector(':scope > .callout-content');
+        const collapsed = card.classList.toggle('is-collapsed');
+        content.style.display = collapsed ? 'none' : '';
+      });
+    });
+
+    // Interactive Sidebar Tabs click toggle
+    document.querySelectorAll('.workspace-split.mod-left-split .workspace-tab-header').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.workspace-split.mod-left-split .workspace-tab-header').forEach((t) => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        runAudit();
+      });
+    });
+
+    function runAudit() {
+      const checks = [];
+      const add = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail });
+
+      // 1. 2-Column table does not overflow horizontally
+      const tbl = document.getElementById('qa-two-col-table');
+      const wrap = document.getElementById('qa-table-wrap');
+      add('2-Col Table No Horizontal Overflow', tbl.scrollWidth <= wrap.clientWidth + 1, `${tbl.scrollWidth}px <= ${wrap.clientWidth}px`);
+
+      // 2. Heading collapse chevron SVG is hidden
+      const h1Svg = document.querySelector('#qa-h1 .heading-collapse-indicator svg');
+      const h1SvgCs = getComputedStyle(h1Svg);
+      add('Heading Collapse Chevron Hidden', h1SvgCs.opacity === '0' && h1SvgCs.visibility === 'hidden', `opacity=${h1SvgCs.opacity}, vis=${h1SvgCs.visibility}`);
+
+      // 3. Reading View inline code has visible solid border & non-transparent fill (0.75px accounts for 125%/150% DPI rounding)
+      const rvCode = getComputedStyle(document.getElementById('qa-rv-inline-code'));
+      add('Reading View Inline Code Framed', rvCode.borderTopStyle === 'solid' && parseFloat(rvCode.borderTopWidth) >= 0.75 && rvCode.backgroundColor !== 'rgba(0, 0, 0, 0)', `border=${rvCode.borderTopWidth}, bg=${rvCode.backgroundColor}`);
+
+      // 4. Live Preview inline code beats app.css & has visible solid border
+      const lpCode = getComputedStyle(document.getElementById('qa-lp-inline-code'));
+      add('Live Preview Inline Code Framed', lpCode.borderTopStyle === 'solid' && parseFloat(lpCode.borderTopWidth) >= 0.75 && lpCode.backgroundColor !== 'rgba(0, 0, 0, 0)', `border=${lpCode.borderTopWidth}, bg=${lpCode.backgroundColor}`);
+
+      // 5. Reading View fenced code block font size (>= 14px desktop, >= 13px phone)
+      const rvPre = getComputedStyle(document.getElementById('qa-rv-pre'));
+      const minCodePx = body.classList.contains('is-phone') ? 13 : 14;
+      add(`Reading View Code Font Size >= ${minCodePx}px`, parseFloat(rvPre.fontSize) >= minCodePx, `${parseFloat(rvPre.fontSize).toFixed(1)}px`);
+
+      // 6. Live Preview code block header shows 3-dot radial-gradient
+      const lpBegin = document.getElementById('qa-lp-code-begin');
+      const lpBeginCs = getComputedStyle(lpBegin);
+      add('Live Preview 3-Dot Code Header', lpBeginCs.backgroundImage.includes('radial-gradient'), lpBeginCs.backgroundImage.includes('radial-gradient') ? '3 radial dots' : 'missing');
+
+      // 7. Live Preview language flair vertically centered within +-2px
+      const flair = document.getElementById('qa-lp-flair');
+      const bRect = lpBegin.getBoundingClientRect();
+      const fRect = flair.getBoundingClientRect();
+      const bMid = bRect.top + bRect.height / 2;
+      const fMid = fRect.top + fRect.height / 2;
+      const delta = Math.abs(bMid - fMid);
+      add('Live Preview Language Flair Centered', delta <= 2.2, `Δ=${delta.toFixed(1)}px`);
+
+      // 8. Sidebar Tab Header outer wrapper has 0 margin/padding & transparent bg (no double-box bug)
+      const sTab = getComputedStyle(document.getElementById('qa-sidebar-tab-search'));
+      add('Sidebar Tab Outer No Double-Box', parseFloat(sTab.paddingTop) === 0 && parseFloat(sTab.marginTop) === 0 && sTab.backgroundColor === 'rgba(0, 0, 0, 0)', `pad=${sTab.paddingTop}, bg=${sTab.backgroundColor}`);
+
+      // 9. Sidebar Tab Inner Pill is centered 30x30 (when sidebar visible on desktop)
+      const sTabInner = document.querySelector('#qa-sidebar-tab-files .workspace-tab-header-inner').getBoundingClientRect();
+      const sidebarHidden = window.innerWidth <= 860;
+      add('Sidebar Tab Inner Pill 30x30', sidebarHidden || (Math.round(sTabInner.width) === 30 && Math.round(sTabInner.height) === 30), sidebarHidden ? 'hidden <=860px' : `${Math.round(sTabInner.width)}x${Math.round(sTabInner.height)}`);
+
+      // 10. Ribbon Search icon has 0px padding & 30x30 centered box
+      const rBtn = document.getElementById('qa-ribbon-search');
+      const rCs = getComputedStyle(rBtn);
+      const rRect = rBtn.getBoundingClientRect();
+      add('Ribbon Icon Centered 30x30 (0 Pad)', parseFloat(rCs.paddingLeft) === 0 && Math.round(rRect.width) === 30 && Math.round(rRect.height) === 30, `pad=${rCs.paddingLeft}, ${Math.round(rRect.width)}x${Math.round(rRect.height)}`);
+
+      // 11. Properties stepper button stays borderless & key label never squishes
+      const pStep = getComputedStyle(document.getElementById('qa-prop-stepper'));
+      const pKeyWidth = document.querySelector('.metadata-property-key').getBoundingClientRect().width;
+      add('Properties Stepper & Key Width', parseFloat(pStep.borderTopWidth) === 0 && pStep.backgroundColor === 'rgba(0, 0, 0, 0)' && pKeyWidth >= 85, `border=${pStep.borderTopWidth}, key=${Math.round(pKeyWidth)}px`);
+
+      // 12. Graph View dot-grid active & color-arrow defined
+      const gBg = getComputedStyle(document.getElementById('qa-graph-canvas')).backgroundImage;
+      const gArrow = getComputedStyle(document.getElementById('qa-graph-arrow')).color;
+      add('Graph View Dot-Grid & Arrow Color', gBg.includes('radial-gradient') && gArrow !== '', `arrow=${gArrow}`);
+
+      // 13. Multi-column callout lays out side-by-side on desktop (and stacks to 1-col on <=640px / .is-phone)
+      const mc1 = document.getElementById('qa-mc-1').getBoundingClientRect();
+      const mc2 = document.getElementById('qa-mc-2').getBoundingClientRect();
+      const isNarrow = window.innerWidth <= 640 || body.classList.contains('is-phone');
+      const mcOk = isNarrow ? Math.abs(mc2.left - mc1.left) <= 2 && mc2.top > mc1.top : mc2.left > mc1.left + 40;
+      add(isNarrow ? 'Multi-Column Stacks on Phone' : 'Multi-Column Side-by-Side Layout', mcOk, `x1=${Math.round(mc1.left)}, x2=${Math.round(mc2.left)}`);
+
+      // 14. Tabbed callout arranges tab titles horizontally
+      const t1 = document.getElementById('qa-tab-1').getBoundingClientRect();
+      const t2 = document.getElementById('qa-tab-2').getBoundingClientRect();
+      add('Tabbed Callout Horizontal Strip', t2.left > t1.left + 20 && Math.abs(t2.top - t1.top) <= 4, `Δy=${Math.abs(t2.top - t1.top).toFixed(1)}px`);
+
+      // 15. Semantic tag pills have distinct semantic colors
+      const td = getComputedStyle(document.getElementById('qa-tag-done')).color;
+      const th = getComputedStyle(document.getElementById('qa-tag-high')).color;
+      add('Semantic Tag Colors Distinct', td !== th, `done=${td}`);
+
+      // 16. All 4 Tooltip arrows styled on correct edges
+      const ttB = getComputedStyle(document.querySelector('#qa-tt-bottom .tooltip-arrow')).borderBottomColor;
+      const ttT = getComputedStyle(document.querySelector('#qa-tt-top .tooltip-arrow')).borderTopColor;
+      const ttL = getComputedStyle(document.querySelector('#qa-tt-left .tooltip-arrow')).borderLeftColor;
+      const ttR = getComputedStyle(document.querySelector('#qa-tt-right .tooltip-arrow')).borderRightColor;
+      const allArrows = [ttB, ttT, ttL, ttR].every((c) => c !== 'rgba(0, 0, 0, 0)');
+      add('All 4 Tooltip Arrows Styled', allArrows, allArrows ? '4/4 edges' : 'missing edge');
+
+      // 17. Command Palette selected row has distinct bg & text color
+      const cmd = getComputedStyle(document.getElementById('qa-cmd-selected'));
+      add('Command Palette Selection Styled', cmd.backgroundColor !== 'rgba(0, 0, 0, 0)' && cmd.color !== cmd.backgroundColor, `fg=${cmd.color}`);
+
+      // 18. Command Palette selected hotkey contrast (alpha-composited over popover surface)
+      const cmdHk = getComputedStyle(document.getElementById('qa-cmd-hotkey'));
+      const popBg = getComputedStyle(document.querySelector('.prompt')).backgroundColor;
+      const parseRgba = (str) => {
+        const m = (str.match(/[\d.]+/g) || [0, 0, 0, 1]).map(Number);
+        return [m[0] ?? 0, m[1] ?? 0, m[2] ?? 0, m.length >= 4 ? m[3] : 1];
+      };
+      const blend = (fg, bg) => [
+        fg[0] * fg[3] + bg[0] * (1 - fg[3]),
+        fg[1] * fg[3] + bg[1] * (1 - fg[3]),
+        fg[2] * fg[3] + bg[2] * (1 - fg[3]),
+        1,
+      ];
+      const lum = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      const baseRgb = parseRgba(popBg);
+      const rowBg = blend(parseRgba(cmd.backgroundColor), baseRgb);
+      const hkBg = blend(parseRgba(cmdHk.backgroundColor), rowBg);
+      const hkFg = blend(parseRgba(cmdHk.color), hkBg);
+      const hkDelta = Math.abs(lum(hkFg) - lum(hkBg));
+      add('Command Palette Selected Hotkey Legible', hkDelta >= 75, `ΔL=${Math.round(hkDelta)}, hk=${cmdHk.color}`);
+
+      // 19. Canvas surface matches mode spec (#0b0b0b dark / #fbfbfc light)
+      const canvasBg = getComputedStyle(body).backgroundColor;
+      const isDark = body.classList.contains('theme-dark');
+      const expected = isDark ? 'rgb(11, 11, 11)' : 'rgb(251, 251, 252)';
+      add('Mode Canvas Surface Exact', canvasBg === expected, canvasBg);
+
+      // 20. Linked Mentions / Search Result file title contrast on canvas (guards Light Mode white-on-white bug)
+      const blTitleCs = getComputedStyle(document.getElementById('qa-backlink-title'));
+      const canvasRgba = parseRgba(canvasBg);
+      const blFg = blend(parseRgba(blTitleCs.color), canvasRgba);
+      const blDelta = Math.abs(lum(blFg) - lum(canvasRgba));
+      add('Linked Mentions File Title Legible', blDelta >= 120, `ΔL=${Math.round(blDelta)}, fg=${blTitleCs.color}`);
+
+      // 21. Raw Obsidian --nav-item-color-active contract safe on bare canvas
+      const probeCs = getComputedStyle(document.getElementById('qa-raw-nav-active-probe'));
+      const probeFg = blend(parseRgba(probeCs.color), canvasRgba);
+      const probeDelta = Math.abs(lum(probeFg) - lum(canvasRgba));
+      add('Raw --nav-item-color-active Legible', probeDelta >= 120, `ΔL=${Math.round(probeDelta)}, fg=${probeCs.color}`);
+
+      // 22. Active File Extension Badge (.nav-file-tag) legible on solid-ink active pill
+      const afRowCs = getComputedStyle(document.getElementById('qa-active-file-row'));
+      const afTagCs = getComputedStyle(document.getElementById('qa-active-file-tag'));
+      const afRowBg = blend(parseRgba(afRowCs.backgroundColor), canvasRgba);
+      const afTagBg = blend(parseRgba(afTagCs.backgroundColor), afRowBg);
+      const afTagFg = blend(parseRgba(afTagCs.color), afTagBg);
+      const afDelta = Math.abs(lum(afTagFg) - lum(afTagBg));
+      add('Active File .nav-file-tag Legible', afDelta >= 95, `ΔL=${Math.round(afDelta)}`);
+
+      // 23. Backlinks collapsible file title stays crisp DM Sans (not shrunk to 11px uppercase eyebrow)
+      add('Backlinks File Title Not Shrunk', parseFloat(blTitleCs.fontSize) >= 13 && blTitleCs.textTransform === 'none', `size=${blTitleCs.fontSize}, case=${blTitleCs.textTransform}`);
+
+      // 24. Drag Ghost chip contrast legible in Dark & Light modes
+      const dgCs = getComputedStyle(document.getElementById('qa-drag-ghost'));
+      const dgBg = blend(parseRgba(dgCs.backgroundColor), canvasRgba);
+      const dgFg = blend(parseRgba(dgCs.color), dgBg);
+      const dgDelta = Math.abs(lum(dgFg) - lum(dgBg));
+      add('Drag Ghost Chip Contrast', dgDelta >= 120, `ΔL=${Math.round(dgDelta)}`);
+
+      // 25. Native HTML <details> framed & Light Mode heading bar monochrome stepped
+      const detCs = getComputedStyle(document.getElementById('qa-details'));
+      const h1BarCol = getComputedStyle(document.getElementById('qa-h1'), '::before').borderRightColor;
+      const h1BarOk = isDark ? h1BarCol !== 'rgba(0, 0, 0, 0)' : h1BarCol === 'rgb(20, 22, 26)';
+      add('Details Framed & Heading Bar Tone', detCs.borderTopStyle === 'solid' && h1BarOk, `h1Bar=${h1BarCol}`);
+
+      // 26. Task & Properties Checkbox ::after dead-center (overrides app.css top:-1px / width:var(--checkbox-size))
+      const cbTask = document.getElementById('qa-task-checked');
+      const cbTaskBox = getComputedStyle(cbTask);
+      const cbTaskAfter = getComputedStyle(cbTask, '::after');
+      const cbInnerW = parseFloat(cbTaskBox.width) - parseFloat(cbTaskBox.borderLeftWidth) - parseFloat(cbTaskBox.borderRightWidth);
+      const cbAfterW = parseFloat(cbTaskAfter.width);
+      const cbProp = document.getElementById('qa-prop-checkbox');
+      const cbPropAfter = getComputedStyle(cbProp, '::after');
+      const cbCentered =
+        parseFloat(cbTaskAfter.top) === 0 &&
+        parseFloat(cbTaskAfter.left) === 0 &&
+        Math.abs(cbAfterW - cbInnerW) <= 1.2 &&
+        parseFloat(cbPropAfter.top) === 0 &&
+        parseFloat(cbPropAfter.left) === 0;
+      add('Checkbox Checkmark Dead-Center (18px)', cbCentered, `inner=${cbInnerW.toFixed(1)}px, after=${cbAfterW.toFixed(1)}px, pos=(${cbTaskAfter.left},${cbTaskAfter.top})`);
+
+      // 27. Unchecked Checkbox Border Contrast (>= 3:1 WCAG 1.4.11 non-text UI)
+      const cbUn = getComputedStyle(document.getElementById('qa-task-unchecked'));
+      const cbBorderRgba = blend(parseRgba(cbUn.borderTopColor), canvasRgba);
+      const relLum = ([r, g, b]) => {
+        const ch = [r, g, b].map((v) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+      };
+      const l1 = relLum(cbBorderRgba);
+      const l2 = relLum(canvasRgba);
+      const cbRatio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      add('Unchecked Checkbox Border >= 3:1 WCAG', cbRatio >= 3.0, `ratio=${cbRatio.toFixed(2)}:1`);
+
+      const passed = checks.filter((c) => c.ok).length;
+      const scoreEl = document.getElementById('qa-score');
+      scoreEl.textContent = `${passed} / ${checks.length} PASS`;
+      scoreEl.className = `qa-score ${passed === checks.length ? 'is-pass' : 'is-fail'}`;
+      document.getElementById('qa-env-summary').textContent = `${isDark ? 'DARK' : 'LIGHT'} · ${document.getElementById('sel-accent').value}`;
+
+      const listEl = document.getElementById('qa-audit-list');
+      listEl.innerHTML = checks
+        .map(
+          (c) =>
+            `<div class="qa-audit-row"><span class="qa-badge ${c.ok ? 'pass' : 'fail'}">${c.ok ? 'PASS' : 'FAIL'}</span><span>${c.name}</span><span class="qa-detail">${c.detail}</span></div>`
+        )
+        .join('');
+    }
+
+    // Controls
+    document.getElementById('btn-mode').addEventListener('click', (e) => {
+      const dark = body.classList.contains('theme-dark');
+      body.classList.toggle('theme-dark', !dark);
+      body.classList.toggle('theme-light', dark);
+      e.target.textContent = dark ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+      requestAnimationFrame(runAudit);
+    });
+
+    const accentClasses = ['s9-accent-default', 's9-accent-sage', 's9-accent-slate', 's9-accent-rose', 's9-accent-terracotta', 's9-accent-lavender'];
+    document.getElementById('sel-accent').addEventListener('change', (e) => {
+      accentClasses.forEach((cls) => body.classList.remove(cls));
+      body.classList.add(e.target.value);
+      requestAnimationFrame(runAudit);
+    });
+
+    [
+      ['btn-float-ws', 's9-floating-workspace'],
+      ['btn-ribbon', 's9-auto-hide-ribbon'],
+      ['btn-status', 's9-floating-status'],
+      ['btn-folders', 's9-colored-folders'],
+    ].forEach(([id, cls]) => {
+      document.getElementById(id).addEventListener('click', () => {
+        body.classList.toggle(cls);
+        requestAnimationFrame(runAudit);
+      });
+    });
+
+    document.getElementById('btn-phone').addEventListener('click', () => {
+      const next = !body.classList.contains('is-phone');
+      body.classList.toggle('is-mobile', next);
+      body.classList.toggle('is-phone', next);
+      requestAnimationFrame(runAudit);
+    });
+
+    document.getElementById('btn-rerun').addEventListener('click', runAudit);
+    window.addEventListener('load', () => setTimeout(runAudit, 120));
+    window.addEventListener('resize', () => requestAnimationFrame(runAudit));
+  </script>
+</body>
+</html>

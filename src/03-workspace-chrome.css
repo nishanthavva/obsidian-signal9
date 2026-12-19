@@ -1,0 +1,425 @@
+/* ==========================================================================
+   Workspace Chrome
+   Ribbon, Titlebar, Tabs, View Header, Status Bar, Dividers & Scrollbars
+   ========================================================================== */
+
+/* Main Workspace Frame */
+.workspace,
+.app-container {
+  background-color: var(--s9-page-bg);
+}
+
+/* Left Ribbon */
+.workspace-ribbon.mod-left {
+  background-color: var(--s9-page-bg);
+  border-inline-end: 1px solid var(--s9-line);
+  padding-top: 8px;
+}
+
+.workspace-ribbon.mod-left.is-collapsed {
+  border-inline-end-color: var(--s9-line);
+}
+
+.side-dock-actions .clickable-icon,
+.side-dock-settings .clickable-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.side-dock-actions .clickable-icon:hover,
+.side-dock-settings .clickable-icon:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+/* Vault Profile Switcher (Bottom Left Sidebar) */
+.workspace-sidedock-vault-profile {
+  background-color: var(--s9-sidebar-bg);
+  border-top: 1px solid var(--s9-line);
+  padding: 8px 10px;
+}
+
+.workspace-drawer-vault-switcher,
+.workspace-sidedock-vault-profile .workspace-drawer-vault-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--s9-fg);
+}
+
+/* Titlebar & Tab Header Container */
+.titlebar,
+.workspace-tab-header-container {
+  background-color: var(--s9-page-bg);
+  border-bottom: 1px solid var(--s9-line);
+}
+
+.workspace-split.mod-left-split .workspace-tab-header-container,
+.workspace-split.mod-right-split .workspace-tab-header-container {
+  background-color: var(--s9-sidebar-bg);
+  border-bottom: 1px solid var(--s9-line);
+}
+
+/* Clean Flat Pill Tabs (no curved trapezoid ears) */
+.workspace .mod-root .workspace-tab-header-container-inner {
+  gap: 4px;
+  padding: 4px 8px;
+  margin: 0;
+}
+
+.workspace .mod-root .workspace-tab-header {
+  background-color: transparent;
+  border-radius: var(--tab-radius);
+  padding: 0;
+  border: 1px solid transparent;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.workspace .mod-root .workspace-tab-header::before,
+.workspace .mod-root .workspace-tab-header::after {
+  display: none;
+}
+
+.workspace .mod-root .workspace-tab-header-inner {
+  padding: 0 10px;
+  gap: 6px;
+}
+
+.workspace .mod-root .workspace-tab-header-inner::after {
+  display: none;
+}
+
+.workspace .mod-root .workspace-tab-header:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+.workspace .mod-root .workspace-tab-header.is-active {
+  background-color: var(--s9-card-bg);
+  border-color: var(--s9-line);
+  color: var(--s9-fg);
+  box-shadow: none;
+}
+
+.theme-dark .workspace .mod-root .workspace-tab-header.is-active {
+  background-color: var(--s9-elevated-bg);
+  border-color: var(--s9-line-strong);
+}
+
+.workspace .mod-root .workspace-tab-header-inner-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+.workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+
+/* Tab Close Buttons & Pinned / Linked Status Icons */
+.workspace .mod-root .workspace-tab-header-inner-close-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--s9-radius-xs);
+  color: var(--s9-fg-label);
+  opacity: 0.65;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease),
+              opacity var(--s9-fast) var(--s9-ease);
+}
+
+.workspace .mod-root .workspace-tab-header:hover .workspace-tab-header-inner-close-button,
+.workspace .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+  opacity: 1;
+}
+
+.workspace .mod-root .workspace-tab-header-inner-close-button:hover {
+  background-color: var(--s9-hover-strong);
+  color: var(--s9-fg);
+}
+
+.workspace-tab-header-status-icon {
+  color: var(--s9-primary);
+  opacity: 0.9;
+}
+
+/* Sidebar Tab Header Icons - single clean centered pill (no double-box hover) */
+.workspace-split.mod-left-split .workspace-tab-header-container-inner,
+.workspace-split.mod-right-split .workspace-tab-header-container-inner {
+  gap: 2px;
+  padding: 0 6px;
+  align-items: center;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header,
+.workspace-split.mod-right-split .workspace-tab-header {
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header::before,
+.workspace-split.mod-left-split .workspace-tab-header::after,
+.workspace-split.mod-right-split .workspace-tab-header::before,
+.workspace-split.mod-right-split .workspace-tab-header::after {
+  display: none;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header-inner,
+.workspace-split.mod-right-split .workspace-tab-header-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0;
+  border-radius: var(--s9-radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.workspace-split.mod-left-split .workspace-tab-header-inner::after,
+.workspace-split.mod-right-split .workspace-tab-header-inner::after {
+  display: none;
+}
+
+.workspace-split.mod-left-split .workspace-tab-header:hover .workspace-tab-header-inner,
+.workspace-split.mod-right-split .workspace-tab-header:hover .workspace-tab-header-inner {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+.workspace-split.mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner,
+.workspace-split.mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--s9-hover-strong);
+  border-color: var(--s9-line);
+  color: var(--s9-fg);
+}
+
+.theme-dark .workspace-split.mod-left-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.theme-dark .workspace-split.mod-right-split .workspace-tab-header.is-active .workspace-tab-header-inner-icon {
+  color: var(--s9-primary);
+}
+
+/* View Header (Sticky Editorial Note Bar) */
+.view-header {
+  background-color: var(--s9-canvas-bg);
+  border-bottom: 1px solid var(--s9-line-soft);
+  height: var(--header-height);
+  padding: 0 14px;
+}
+
+.workspace-leaf.mod-active .view-header {
+  background-color: var(--s9-canvas-bg);
+  border-bottom-color: var(--s9-line);
+}
+
+.view-header-title-container {
+  gap: 6px;
+}
+
+.view-header-breadcrumb {
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  color: var(--s9-fg-label);
+  border-radius: var(--s9-radius-xs);
+  padding: 2px 5px;
+}
+
+.view-header-breadcrumb:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+.view-header-breadcrumb-separator {
+  color: var(--s9-fg-faint);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+}
+
+.view-header-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--s9-fg);
+  letter-spacing: -0.01em;
+}
+
+/* Action Icons - crisp borderless square icon buttons */
+.clickable-icon,
+button.clickable-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease);
+}
+
+.clickable-icon:hover,
+button.clickable-icon:hover {
+  background-color: var(--s9-hover);
+  border: none;
+  box-shadow: none;
+  color: var(--s9-fg);
+}
+
+.clickable-icon.is-active,
+button.clickable-icon.is-active,
+.clickable-icon.has-active-menu,
+button.clickable-icon.has-active-menu {
+  background-color: var(--s9-accent-wash);
+  border: none;
+  box-shadow: none;
+  color: var(--s9-primary);
+}
+
+.clickable-icon:active,
+button.clickable-icon:active {
+  background-color: var(--s9-hover-strong);
+}
+
+.clickable-icon.is-disabled,
+button.clickable-icon:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.view-header-nav-buttons {
+  gap: 2px;
+}
+
+/* Split Resize Handles (Crisp 1px hairlines) */
+.workspace-leaf-resize-handle {
+  border-color: var(--s9-line);
+  transition: border-color var(--s9-fast) var(--s9-ease),
+              background-color var(--s9-fast) var(--s9-ease);
+}
+
+.workspace-leaf-resize-handle:hover,
+.workspace-leaf-resize-handle:active {
+  border-color: var(--s9-accent-line);
+  background-color: var(--s9-accent-line);
+}
+
+/* Status Bar - Monospace Telemetry Strip */
+.status-bar {
+  background-color: var(--s9-page-bg);
+  border-top: 1px solid var(--s9-line);
+  border-inline-start: 1px solid var(--s9-line);
+  border-start-start-radius: var(--status-bar-radius);
+  padding: 3px 10px;
+  gap: 6px;
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--s9-fg-label);
+}
+
+.status-bar-item {
+  border-radius: var(--s9-radius-xs);
+  padding: 1px 6px;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.status-bar-item.mod-clickable:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+/* Minimal Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-bg);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-active-thumb-bg);
+}
+
+/* Empty Tab State */
+.empty-state {
+  background-color: var(--s9-canvas-bg);
+}
+
+.empty-state-title {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--s9-fg);
+}
+
+.empty-state-action {
+  color: var(--s9-primary);
+  font-weight: 500;
+  border-radius: var(--s9-radius-sm);
+  padding: 4px 10px;
+}
+
+.empty-state-action:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+/* --------------------------------------------------------------------------
+   OS Window Frame, Frameless, Popout & Translucent Window Support
+   -------------------------------------------------------------------------- */
+.is-translucent:not(.is-fullscreen) {
+  background-color: var(--workspace-background-translucent);
+}
+
+.is-translucent:not(.is-fullscreen) .app-container,
+.is-translucent:not(.is-fullscreen) .workspace,
+.is-translucent:not(.is-fullscreen) .titlebar,
+.is-translucent:not(.is-fullscreen) .workspace-ribbon.mod-left,
+.is-translucent:not(.is-fullscreen) .workspace-split.mod-left-split,
+.is-translucent:not(.is-fullscreen) .workspace-split.mod-right-split,
+.is-translucent:not(.is-fullscreen) .workspace-split.mod-left-split .workspace-leaf-content,
+.is-translucent:not(.is-fullscreen) .workspace-split.mod-right-split .workspace-leaf-content,
+.is-translucent:not(.is-fullscreen) .workspace-tab-header-container {
+  background-color: transparent;
+}
+
+.is-hidden-frameless.mod-macos .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-inline-start: 72px;
+}
+
+.is-hidden-frameless.mod-macos.is-fullscreen .workspace-tabs.mod-top-left-space .workspace-tab-header-container {
+  padding-inline-start: 0;
+}
+
+.is-popout-window .workspace-tab-header-container {
+  background-color: var(--s9-page-bg);
+}

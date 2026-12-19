@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal9 — Theme Screenshot Page</title>
+  <style>
+    /* Minimal Obsidian app.css layout skeleton so ../theme.css renders faithfully */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    body {
+      --default-font: system-ui, sans-serif;
+      --font-monospace-default: ui-monospace, monospace;
+      --font-interface: var(--font-interface-theme, var(--default-font));
+      --font-text: var(--font-text-theme, var(--default-font));
+      --font-monospace: var(--font-monospace-theme, var(--font-monospace-default));
+      font-family: var(--font-interface);
+      font-size: var(--font-text-size, 16px);
+      background: var(--background-secondary-alt);
+      color: var(--text-normal);
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Top Tab Bar */
+    .workspace-tab-header-container {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px 0 52px;
+      flex-shrink: 0;
+      background: var(--s9-page-bg);
+      border-bottom: 1px solid var(--s9-line);
+    }
+    .workspace-tab-header-container-inner {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .workspace-tab-header {
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      padding: 0 12px;
+      border-radius: var(--tab-radius, 7px);
+      font-size: 12.5px;
+      color: var(--s9-fg-muted);
+      border: 1px solid transparent;
+    }
+    .workspace-tab-header.is-active {
+      background: var(--s9-canvas-bg);
+      color: var(--s9-fg);
+      border-color: var(--s9-line);
+      font-weight: 550;
+    }
+    .workspace-tab-header-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 3-Column Obsidian Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+    .workspace-ribbon.mod-left {
+      width: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0 12px;
+      flex-shrink: 0;
+    }
+    .side-dock-actions,
+    .side-dock-settings {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .clickable-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: var(--icon-color);
+      padding: 0;
+    }
+    .clickable-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .workspace-split.mod-left-split {
+      width: 248px;
+      border-right: 1px solid var(--divider-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+    .workspace-split.mod-root {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--background-primary);
+    }
+    .view-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .view-header-nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-right: 8px;
+    }
+    .view-header-title-container {
+      display: flex;
+      align-items: center;
+    }
+    .view-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .markdown-preview-view {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 48px 80px;
+    }
+    .markdown-preview-sizer {
+      max-width: var(--file-line-width, 720px);
+      margin: 0 auto;
+    }
+    .workspace-split.mod-right-split {
+      width: 244px;
+      border-left: 1px solid var(--divider-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+    .pane-eyebrow {
+      font-family: var(--font-monospace);
+      font-size: 10.5px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--s9-fg-label);
+      padding: 14px 14px 6px;
+    }
+    .nav-folder-title,
+    .nav-file-title,
+    .tree-item-self {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .metadata-property {
+      display: grid;
+      grid-template-columns: 136px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .metadata-property-key {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .metadata-property-key-input {
+      width: 100%;
+    }
+    .metadata-property-value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .callout-title {
+      display: flex;
+      align-items: center;
+    }
+    .task-list-item {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-left: -1.4em;
+    }
+    .status-bar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      z-index: 20;
+    }
+
+    /* Discreet Screenshot Control Dock (press H or click Hide for clean captures) */
+    .shot-dock {
+      position: fixed;
+      left: 56px;
+      bottom: 14px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: var(--s9-bg-elevated);
+      border: 1px solid var(--s9-border-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      font-family: var(--font-interface);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    body.shot-clean .shot-dock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+    .shot-dock button,
+    .shot-dock select {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--s9-border);
+      background: var(--s9-bg-card);
+      color: var(--s9-fg);
+    }
+    .shot-dock button.is-active {
+      border-color: var(--s9-primary);
+      color: var(--s9-primary);
+    }
+    .shot-dock button.shot-primary {
+      background: var(--s9-primary-btn-bg, #f5c451);
+      color: #14161a;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .shot-restore-zone {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 28px;
+      height: 28px;
+      z-index: 99;
+      cursor: pointer;
+    }
+  </style>
+  <link rel="stylesheet" href="../theme.css" />
+</head>
+<body class="theme-dark">
+  <div class="app-container">
+    <!-- Top Tab Bar -->
+    <div class="workspace-tab-header-container">
+      <div class="workspace-tab-header-container-inner">
+        <div class="workspace-tab-header is-active">
+          <div class="workspace-tab-header-inner">
+            <span class="workspace-tab-header-inner-title">Local-First Sync Engine.md</span>
+          </div>
+        </div>
+        <div class="workspace-tab-header">
+          <div class="workspace-tab-header-inner">
+            <span class="workspace-tab-header-inner-title">API Caching Handbook.md</span>
+          </div>
+        </div>
+        <div class="workspace-tab-header">
+          <div class="workspace-tab-header-inner">
+            <span class="workspace-tab-header-inner-title">System Architecture.canvas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Column Obsidian Workspace -->
+    <div class="workspace">
+      <!-- Left Ribbon -->
+      <div class="workspace-ribbon mod-left">
+        <div class="side-dock-actions">
+          <button class="clickable-icon" type="button" title="Quick Switcher">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button class="clickable-icon" type="button" title="Graph View">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 13.2 7.6 4.5M15.8 6.3 8.2 10.8"/></svg>
+          </button>
+          <button class="clickable-icon" type="button" title="New Canvas">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          </button>
+          <button class="clickable-icon" type="button" title="Daily Note">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </button>
+          <button class="clickable-icon" type="button" title="Command Palette">
+            <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </button>
+        </div>
+        <div class="side-dock-settings">
+          <button class="clickable-icon" type="button" title="Settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Left File Explorer -->
+      <aside class="workspace-split mod-left-split">
+        <div class="workspace-leaf-content" data-type="file-explorer">
+          <div class="pane-eyebrow">Explorer</div>
+          <div class="nav-files-container">
+            <div>
+              <div class="nav-folder">
+                <div class="nav-folder-title"><span>00 Index</span><span class="tree-item-flair">2</span></div>
+                <div class="nav-folder-children">
+                  <div class="nav-file-title"><span>Workspace Home</span></div>
+                  <div class="nav-file-title"><span>Reading Queue</span></div>
+                </div>
+              </div>
+              <div class="nav-folder">
+                <div class="nav-folder-title"><span>01 Engineering</span><span class="tree-item-flair">5</span></div>
+                <div class="nav-folder-children">
+                  <div class="nav-file-title is-active"><span>Local-First Sync Engine</span></div>
+                  <div class="nav-file-title"><span>API Caching Handbook</span></div>
+                  <div class="nav-file-title"><span>Schema Migrations</span></div>
+                  <div class="nav-file-title"><span>System Architecture</span><span class="nav-file-tag">CANVAS</span></div>
+                  <div class="nav-file-title"><span>Observability Notes</span></div>
+                </div>
+              </div>
+              <div class="nav-folder">
+                <div class="nav-folder-title"><span>02 Projects</span><span class="tree-item-flair">3</span></div>
+                <div class="nav-folder-children">
+                  <div class="nav-file-title"><span>Q2 Milestone Plan</span></div>
+                  <div class="nav-file-title"><span>Release Checklist</span></div>
+                  <div class="nav-file-title"><span>Performance Benchmarks</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Reading Pane -->
+      <main class="workspace-split mod-root">
+        <div class="workspace-leaf mod-active" style="display:flex;flex-direction:column;height:100%;">
+          <div class="view-header">
+            <div style="display:flex;align-items:center;">
+              <div class="view-header-nav-buttons">
+                <button class="clickable-icon" type="button" title="Navigate back">
+                  <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="clickable-icon" type="button" title="Navigate forward">
+                  <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div class="view-header-title-container">
+                <span class="view-header-breadcrumb">01 Engineering</span>
+                <span class="view-header-breadcrumb-separator">/</span>
+                <span class="view-header-title">Local-First Sync Engine</span>
+              </div>
+            </div>
+            <div class="view-actions">
+              <button class="clickable-icon" type="button" title="Reading View">
+                <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </button>
+              <button class="clickable-icon" type="button" title="More Options">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="markdown-preview-view markdown-rendered">
+            <div class="markdown-preview-sizer">
+              <!-- Compact Properties Card -->
+              <div class="metadata-container">
+                <div class="metadata-properties-heading">
+                  <div class="metadata-properties-title">Properties</div>
+                </div>
+                <div class="metadata-properties">
+                  <div class="metadata-property">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">◷</span>
+                      <input type="text" class="metadata-property-key-input" value="date" readonly />
+                    </div>
+                    <div class="metadata-property-value">
+                      <input type="date" class="metadata-input-date" value="2026-04-12" />
+                    </div>
+                  </div>
+                  <div class="metadata-property">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">☑</span>
+                      <input type="text" class="metadata-property-key-input" value="published" readonly />
+                    </div>
+                    <div class="metadata-property-value">
+                      <input type="checkbox" class="metadata-input-checkbox" checked />
+                    </div>
+                  </div>
+                  <div class="metadata-property" data-property-key="category">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">≡</span>
+                      <input type="text" class="metadata-property-key-input" value="category" readonly />
+                    </div>
+                    <div class="metadata-property-value">
+                      <div class="multi-select-container">
+                        <span class="multi-select-pill">architecture</span>
+                        <span class="multi-select-pill">field-notes</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="metadata-property" data-property-key="tags">
+                    <div class="metadata-property-key">
+                      <span class="metadata-property-icon">#</span>
+                      <input type="text" class="metadata-property-key-input" value="tags" readonly />
+                    </div>
+                    <div class="metadata-property-value">
+                      <div class="multi-select-container">
+                        <span class="multi-select-pill">status/done</span>
+                        <span class="multi-select-pill">type/rfc</span>
+                        <span class="multi-select-pill">local-first</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inline-title">Designing Local-First Sync Engines</div>
+              <h6>Field Notes · Distributed Architecture</h6>
+
+              <p>
+                Modern workspace tools feel instantaneous when reads and writes resolve against local storage
+                (<code>vault.db</code>) in under a millisecond. By reconciling deltas asynchronously over
+                <a class="internal-link" href="#">Sync Protocol</a> and documenting invariants in
+                <a class="internal-link" href="#">Conflict Resolution</a>, apps stay responsive offline.
+                See also <a class="external-link" href="https://www.sqlite.org/wal.html">SQLite WAL Mode</a>
+                or draft <a class="internal-link is-unresolved" href="#">Storage Benchmarks</a>.
+              </p>
+
+              <p>
+                <a class="tag" href="#status/done">#status/done</a>
+                <a class="tag" href="#type/rfc">#type/rfc</a>
+                <a class="tag" href="#">#local-first</a>
+                <a class="tag" href="#">#sync-engine</a>
+              </p>
+
+              <blockquote>
+                <p>“Simplicity is a prerequisite for reliability. Software that works cleanly on a single machine before touching the network degrades gracefully when the network disappears.”</p>
+                <footer>— Systems Engineering Notebook · Editorial Pull-Quote</footer>
+              </blockquote>
+
+              <hr />
+
+              <h2>1. Reconciling State with <code>mergeSnapshot()</code></h2>
+              <h3>Deterministic Clock Ordering</h3>
+              <h4>Hybrid Logical Comparison</h4>
+
+              <p>
+                Every client records local mutations to an append-only journal using <mark>idempotent deltas</mark>
+                before syncing batched frames in the background:
+              </p>
+
+              <pre><button class="copy-code-button" type="button">Copy</button><code><span class="token keyword">export interface</span> <span class="token class-name">SyncRecord</span> {
+  <span class="token keyword">readonly</span> id: <span class="token builtin">string</span>;
+  revision: <span class="token builtin">number</span>;
+  updatedAt: <span class="token builtin">number</span>;
+}
+
+<span class="token comment">// Merge an incoming remote record deterministically</span>
+<span class="token keyword">export function</span> <span class="token function">mergeSnapshot</span>(local: <span class="token class-name">SyncRecord</span>, remote: <span class="token class-name">SyncRecord</span>): <span class="token class-name">SyncRecord</span> {
+  <span class="token keyword">const</span> isNewer = remote.revision &gt; local.revision
+    || (remote.revision === local.revision &amp;&amp; remote.updatedAt &gt; local.updatedAt);
+  <span class="token keyword">return</span> isNewer ? { ...remote } : { ...local };
+}</code></pre>
+
+              <h2>2. Comparing Synchronization Strategies</h2>
+
+              <table>
+                <thead>
+                  <tr>
+                    <th>Strategy</th>
+                    <th>Local Latency</th>
+                    <th>Conflict Handling</th>
+                    <th>Best Fit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Last-Write-Wins (<code>LWW</code>)</td>
+                    <td><code>&lt; 2 ms</code></td>
+                    <td>Timestamp tie-breaker</td>
+                    <td>Settings &amp; bookmarks</td>
+                  </tr>
+                  <tr>
+                    <td>Operational Transform (<code>OT</code>)</td>
+                    <td><code>20–80 ms</code></td>
+                    <td>Central transform server</td>
+                    <td>Live co-editing docs</td>
+                  </tr>
+                  <tr>
+                    <td>State-Based CRDT</td>
+                    <td><code>&lt; 5 ms</code></td>
+                    <td>Commutative lattice merge</td>
+                    <td>Offline-first notes</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="callout" data-callout="note">
+                <div class="callout-title">
+                  <span class="callout-icon">✦</span>
+                  <span>Design Principle · Local Latency Budget</span>
+                </div>
+                <div class="callout-content">
+                  <p>Keep interactive writes strictly synchronous against <code>SQLite</code> or <code>IndexedDB</code>. Network retries belong in a background worker so typing never stalls.</p>
+                </div>
+              </div>
+
+              <div class="callout" data-callout="tip">
+                <div class="callout-title">
+                  <span class="callout-icon">✓</span>
+                  <span>Deterministic Compaction</span>
+                </div>
+                <div class="callout-content">
+                  <p>Compact historical journal entries once every active replica acknowledges the current checkpoint vector.</p>
+                </div>
+              </div>
+
+              <h3>Release Readiness Checklist</h3>
+              <ul>
+                <li class="task-list-item is-checked" data-task="x"><input type="checkbox" class="task-list-item-checkbox" data-task="x" checked /> <span>Verify append-only WAL compaction under <code>10,000</code> queued mutations</span></li>
+                <li class="task-list-item is-checked" data-task="x"><input type="checkbox" class="task-list-item-checkbox" data-task="x" checked /> <span>Benchmark cold-start hydration time below <code>45 ms</code></span></li>
+                <li class="task-list-item" data-task="/"><input type="checkbox" class="task-list-item-checkbox" data-task="/" checked /> <span>Draft migration guide for schema <code>v2.4</code> snapshots</span></li>
+                <li class="task-list-item" data-task=" "><input type="checkbox" class="task-list-item-checkbox" /> <span>Run multi-device airplane-mode reconnect soak test</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Outline & Calendar Pane -->
+      <aside class="workspace-split mod-right-split">
+        <div class="workspace-leaf-content" data-type="outline">
+          <div class="pane-eyebrow">On this page</div>
+          <div class="outline">
+            <div class="tree-item-self"><span>Designing Local-First Sync Engines</span></div>
+            <div class="tree-item-self is-active"><span>1. Reconciling State with mergeSnapshot()</span></div>
+            <div class="tree-item-self"><span>Deterministic Clock Ordering</span></div>
+            <div class="tree-item-self"><span>2. Comparing Synchronization Strategies</span></div>
+            <div class="tree-item-self"><span>Release Readiness Checklist</span></div>
+          </div>
+
+          <div class="pane-eyebrow">Calendar</div>
+          <div id="calendar-container">
+            <div class="nav">
+              <div class="title"><span class="month">April</span><span class="year">2026</span></div>
+              <div class="right-nav">
+                <button class="arrow" type="button" title="Previous">‹</button>
+                <button class="reset-button" type="button" title="Today">●</button>
+                <button class="arrow" type="button" title="Next">›</button>
+              </div>
+            </div>
+            <table class="calendar" style="width:100%;text-align:center;">
+              <thead>
+                <tr><th>W</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="week-num">15</td><td class="day">6</td><td class="day">7</td><td class="day">8</td><td class="day">9</td><td class="day">10</td><td class="day">11</td><td class="day active today">12</td></tr>
+                <tr><td class="week-num">16</td><td class="day">13</td><td class="day">14</td><td class="day">15</td><td class="day">16</td><td class="day">17</td><td class="day">18</td><td class="day">19</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <div class="status-bar">
+      <div class="status-bar-item mod-clickable">4 backlinks</div>
+      <div class="status-bar-item">486 words</div>
+      <div class="status-bar-item">UTF-8</div>
+    </div>
+  </div>
+
+  <!-- Discreet Screenshot Controls (Press H or click "Hide Controls" for spotless screenshots) -->
+  <div class="shot-dock" id="shot-dock" aria-label="Screenshot controls">
+    <button type="button" id="btn-mode" class="shot-primary">Light Mode (T)</button>
+    <select id="sel-accent" aria-label="Accent preset">
+      <option value="">Amber Gold</option>
+      <option value="s9-accent-sage">Terminal Sage</option>
+      <option value="s9-accent-slate">Ice Slate</option>
+      <option value="s9-accent-rose">Editorial Rose</option>
+      <option value="s9-accent-terracotta">Warm Terracotta</option>
+      <option value="s9-accent-lavender">Muted Lavender</option>
+    </select>
+    <button type="button" id="btn-float">Floating (F)</button>
+    <button type="button" id="btn-folders">Folders (C)</button>
+    <button type="button" id="btn-hide" title="Hide this toolbar for clean screenshots (press H to toggle)">Hide Controls (H)</button>
+  </div>
+  <div class="shot-restore-zone" id="shot-restore" title="Click or press H to show screenshot controls"></div>
+
+  <script>
+    const body = document.body;
+    const btnMode = document.getElementById('btn-mode');
+    const selAccent = document.getElementById('sel-accent');
+    const btnFloat = document.getElementById('btn-float');
+    const btnFolders = document.getElementById('btn-folders');
+    const btnHide = document.getElementById('btn-hide');
+    const restoreZone = document.getElementById('shot-restore');
+
+    const accentClasses = [
+      's9-accent-sage',
+      's9-accent-slate',
+      's9-accent-rose',
+      's9-accent-terracotta',
+      's9-accent-lavender',
+    ];
+
+    function toggleMode() {
+      const isDark = body.classList.contains('theme-dark');
+      body.classList.toggle('theme-dark', !isDark);
+      body.classList.toggle('theme-light', isDark);
+      btnMode.textContent = isDark ? 'Dark Mode (T)' : 'Light Mode (T)';
+    }
+
+    function toggleFloat() {
+      const active = body.classList.toggle('s9-floating-workspace');
+      btnFloat.classList.toggle('is-active', active);
+    }
+
+    function toggleFolders() {
+      const active = body.classList.toggle('s9-colored-folders');
+      btnFolders.classList.toggle('is-active', active);
+    }
+
+    function toggleClean() {
+      body.classList.toggle('shot-clean');
+    }
+
+    btnMode.addEventListener('click', toggleMode);
+    btnFloat.addEventListener('click', toggleFloat);
+    btnFolders.addEventListener('click', toggleFolders);
+    btnHide.addEventListener('click', toggleClean);
+    restoreZone.addEventListener('click', () => body.classList.remove('shot-clean'));
+
+    selAccent.addEventListener('change', () => {
+      accentClasses.forEach((c) => body.classList.remove(c));
+      if (selAccent.value) body.classList.add(selAccent.value);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.matches('input, textarea, select')) return;
+      const key = e.key.toLowerCase();
+      if (key === 't') toggleMode();
+      else if (key === 'f') toggleFloat();
+      else if (key === 'c') toggleFolders();
+      else if (key === 'h') toggleClean();
+    });
+  </script>
+</body>
+</html>

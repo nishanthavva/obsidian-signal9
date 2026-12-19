@@ -1,0 +1,353 @@
+/* ==========================================================================
+   Typography & Reading Rhythm
+   DM Sans display/prose, JetBrains Mono metadata/code, Source Serif 4 quotes
+   ========================================================================== */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reading View Selection - high-contrast editorial inversion */
+.markdown-rendered ::selection,
+.markdown-preview-view ::selection {
+  background-color: var(--s9-primary);
+  color: var(--s9-primary-fg);
+}
+
+/* Inline Title (Editorial Article H1) */
+.inline-title {
+  font-family: var(--font-text);
+  font-size: var(--inline-title-size);
+  font-weight: var(--inline-title-weight);
+  line-height: var(--inline-title-line-height);
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  color: var(--inline-title-color);
+  margin-bottom: var(--inline-title-margin-bottom);
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--s9-line-soft);
+}
+
+/* Headings - Reading View & Live Preview (Border-Inspired Signal9 Hierarchy) */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  text-wrap: balance;
+}
+
+.markdown-rendered h1,
+.HyperMD-header-1,
+.cm-header-1 {
+  font-family: var(--font-text);
+  font-size: var(--h1-size);
+  font-weight: var(--h1-weight);
+  line-height: var(--h1-line-height);
+  letter-spacing: -0.03em;
+  color: var(--h1-color);
+}
+
+.markdown-rendered h2,
+.HyperMD-header-2,
+.cm-header-2 {
+  font-family: var(--font-text);
+  font-size: var(--h2-size);
+  font-weight: var(--h2-weight);
+  line-height: var(--h2-line-height);
+  letter-spacing: -0.026em;
+  color: var(--h2-color);
+}
+
+.markdown-rendered h3,
+.HyperMD-header-3,
+.cm-header-3 {
+  font-family: var(--font-text);
+  font-size: var(--h3-size);
+  font-weight: var(--h3-weight);
+  line-height: var(--h3-line-height);
+  letter-spacing: -0.02em;
+  color: var(--h3-color);
+}
+
+.markdown-rendered h4,
+.HyperMD-header-4,
+.cm-header-4 {
+  font-family: var(--font-text);
+  font-size: var(--h4-size);
+  font-weight: var(--h4-weight);
+  line-height: var(--h4-line-height);
+  letter-spacing: -0.014em;
+  color: var(--h4-color);
+}
+
+.markdown-rendered h5,
+.HyperMD-header-5,
+.cm-header-5 {
+  font-family: var(--font-text);
+  font-size: var(--h5-size);
+  font-weight: var(--h5-weight);
+  line-height: var(--h5-line-height);
+  letter-spacing: -0.008em;
+  color: var(--h5-color);
+}
+
+/* H6 - Monospace Editorial Eyebrow (uppercase tracked label) */
+.markdown-rendered h6,
+.HyperMD-header-6,
+.cm-header-6 {
+  font-family: var(--font-monospace);
+  font-size: var(--h6-size);
+  font-weight: var(--h6-weight);
+  line-height: var(--h6-line-height);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--h6-color);
+}
+
+/* Border-Theme Structural Indicators:
+   - overflow: hidden locks the inline-block baseline to its bottom edge (CSS 2.1 §10.8.1)
+     so the colored bar aligns exactly with the text baseline & DM Sans cap height
+   - Subtle monospace H1-H6 level label fades in to the left of the bar on hover */
+body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6)::before {
+  display: inline-block;
+  box-sizing: border-box;
+  overflow: hidden;
+  vertical-align: -1px;
+  width: 28px;
+  margin-inline-start: -25px;
+  padding-inline-end: 7px;
+  margin-inline-end: 9px;
+  text-align: end;
+  font-family: var(--font-monospace);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: transparent;
+  border-inline-end: 3px solid transparent;
+  user-select: none;
+  pointer-events: none;
+  transition: color var(--s9-fast) var(--s9-ease);
+}
+
+body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6):hover::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):hover::before {
+  color: var(--s9-fg-muted);
+}
+
+/* Hide heading collapse chevron arrows (matching Border theme) while keeping
+   the H1-H6 label area clickable to fold/unfold sections */
+body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6) .heading-collapse-indicator {
+  position: absolute;
+  inset-inline-start: -28px;
+  top: 0;
+  bottom: 0;
+  width: 32px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6) .heading-collapse-indicator svg,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header .cm-fold-indicator svg,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header .collapse-indicator svg {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Keep the H1-H6 level label visible in focal accent when a heading is collapsed */
+body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6):has(.heading-collapse-indicator.is-collapsed)::before,
+body:not(.s9-headings-no-bars) .markdown-rendered :is(h1, h2, h3, h4, h5, h6).is-collapsed::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):has(.cm-fold-indicator.is-collapsed)::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6):has(.collapse-indicator.is-collapsed)::before {
+  color: var(--s9-primary);
+}
+
+body:not(.s9-headings-no-bars) .markdown-rendered h1::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-1::before {
+  content: 'H1';
+  height: calc(var(--h1-size) * 0.74);
+  line-height: calc(var(--h1-size) * 0.74);
+  border-inline-end-color: var(--s9-h1);
+}
+
+body:not(.s9-headings-no-bars) .markdown-rendered h2::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-2::before {
+  content: 'H2';
+  height: calc(var(--h2-size) * 0.74);
+  line-height: calc(var(--h2-size) * 0.74);
+  border-inline-end-color: var(--s9-h2);
+}
+
+body:not(.s9-headings-no-bars) .markdown-rendered h3::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-3::before {
+  content: 'H3';
+  height: calc(var(--h3-size) * 0.74);
+  line-height: calc(var(--h3-size) * 0.74);
+  border-inline-end-color: var(--s9-h3);
+}
+
+body:not(.s9-headings-no-bars) .markdown-rendered h4::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-4::before {
+  content: 'H4';
+  height: calc(var(--h4-size) * 0.76);
+  line-height: calc(var(--h4-size) * 0.76);
+  border-inline-end-color: var(--s9-h4);
+}
+
+body:not(.s9-headings-no-bars) .markdown-rendered h5::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-5::before {
+  content: 'H5';
+  height: calc(var(--h5-size) * 0.78);
+  line-height: calc(var(--h5-size) * 0.78);
+  border-inline-end-color: var(--s9-h5);
+}
+
+body:not(.s9-headings-no-bars) .markdown-rendered h6::before,
+body:not(.s9-headings-no-bars) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-header-6::before {
+  content: 'H6';
+  height: calc(var(--h6-size) * 0.85);
+  line-height: calc(var(--h6-size) * 0.85);
+  border-inline-end-color: var(--s9-h6);
+}
+
+/* Heading Vertical Rhythm */
+.markdown-rendered h1 {
+  margin-top: 2.1em;
+  margin-bottom: 0.6em;
+}
+
+.markdown-rendered h2 {
+  margin-top: 2em;
+  margin-bottom: 0.55em;
+}
+
+.markdown-rendered h3 {
+  margin-top: 1.7em;
+  margin-bottom: 0.45em;
+}
+
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  margin-top: 1.4em;
+  margin-bottom: 0.35em;
+}
+
+.markdown-rendered h1:first-child,
+.markdown-rendered h2:first-child {
+  margin-top: 0.3em;
+}
+
+/* Prose Paragraphs & Emphasis */
+.markdown-rendered p {
+  color: var(--s9-fg-body);
+  line-height: var(--line-height-normal);
+  text-wrap: pretty;
+  margin-top: 0;
+  margin-bottom: 1.15em;
+}
+
+.markdown-rendered strong,
+.cm-strong {
+  color: var(--bold-color);
+  font-weight: 650;
+}
+
+.markdown-rendered em,
+.cm-em {
+  color: var(--italic-color);
+}
+
+.markdown-rendered mark,
+.cm-highlight {
+  background-color: var(--text-highlight-bg);
+  color: var(--s9-fg);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+
+.markdown-rendered del,
+.cm-strikethrough {
+  color: var(--s9-fg-muted);
+  text-decoration-color: var(--s9-fg-faint);
+}
+
+/* Editorial Links */
+.markdown-rendered a,
+.markdown-rendered .internal-link,
+.markdown-rendered .external-link,
+.cm-s-obsidian .cm-hmd-internal-link,
+.cm-s-obsidian .cm-link,
+.cm-s-obsidian .cm-url {
+  color: var(--link-color);
+  font-weight: 500;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color var(--s9-fast) var(--s9-ease),
+              text-decoration-color var(--s9-fast) var(--s9-ease),
+              opacity var(--s9-fast) var(--s9-ease);
+}
+
+.theme-dark .markdown-rendered a,
+.theme-dark .cm-s-obsidian .cm-hmd-internal-link,
+.theme-dark .cm-s-obsidian .cm-link {
+  text-decoration: none;
+}
+
+.theme-dark .markdown-rendered a:hover,
+.theme-dark .cm-s-obsidian .cm-hmd-internal-link:hover,
+.theme-dark .cm-s-obsidian .cm-link:hover {
+  color: var(--link-color-hover);
+  text-decoration: none;
+}
+
+.theme-light .markdown-rendered a,
+.theme-light .cm-s-obsidian .cm-hmd-internal-link,
+.theme-light .cm-s-obsidian .cm-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 22, 26, 0.32);
+}
+
+.theme-light .markdown-rendered a:hover,
+.theme-light .cm-s-obsidian .cm-hmd-internal-link:hover,
+.theme-light .cm-s-obsidian .cm-link:hover {
+  color: var(--s9-fg);
+  text-decoration-color: var(--s9-fg);
+}
+
+/* Unresolved internal links */
+.markdown-rendered a.is-unresolved,
+.cm-s-obsidian .cm-hmd-internal-link.is-unresolved {
+  color: var(--link-unresolved-color);
+  opacity: 0.72;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--s9-line-strong);
+}
+
+.markdown-rendered a.is-unresolved:hover {
+  opacity: 1;
+}
+
+/* Subtle external link indicator */
+.markdown-rendered .external-link {
+  background-image: none;
+  padding-inline-end: 0;
+}
+
+.markdown-rendered .external-link::after {
+  content: '↗';
+  display: inline-block;
+  margin-inline-start: 3px;
+  font-family: var(--font-monospace);
+  font-size: 0.78em;
+  opacity: 0.6;
+  transition: transform var(--s9-fast) var(--s9-ease), opacity var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-rendered .external-link:hover::after {
+  opacity: 1;
+  transform: translate(1px, -1px);
+}

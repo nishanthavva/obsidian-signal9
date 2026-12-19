@@ -1,0 +1,924 @@
+/* ==========================================================================
+   Tables, Callouts, Properties (Frontmatter) & Bases/Dataview
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Rounded Bordered Card Tables (editorial card tables)
+   Corner cells carry border-radius so tables never need overflow: hidden
+   (preserving wide-table horizontal scroll and sticky table headers).
+   -------------------------------------------------------------------------- */
+.markdown-rendered .el-table {
+  overflow-x: auto;
+}
+
+.markdown-rendered table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--table-background);
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--s9-radius-lg);
+  margin: 1.6em 0;
+  font-size: var(--table-text-size);
+  line-height: var(--table-line-height);
+}
+
+.markdown-rendered thead tr {
+  background-color: var(--table-header-background);
+}
+
+.markdown-rendered th {
+  font-size: var(--table-header-size);
+  font-weight: var(--table-header-weight);
+  color: var(--s9-fg);
+  text-align: start;
+  padding: 11px 16px;
+  border: none;
+  border-bottom: 1px solid var(--table-header-border-color);
+  letter-spacing: -0.005em;
+  white-space: var(--table-white-space);
+  overflow-wrap: break-word;
+}
+
+.markdown-rendered thead tr:first-child th:first-child {
+  border-start-start-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.markdown-rendered thead tr:first-child th:last-child {
+  border-start-end-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.markdown-rendered td {
+  padding: 11px 16px;
+  color: var(--s9-fg-body);
+  border: none;
+  border-bottom: 1px solid var(--s9-line-soft);
+  vertical-align: top;
+  white-space: var(--table-white-space);
+  overflow-wrap: break-word;
+}
+
+.markdown-rendered tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-rendered tbody tr:last-child td:first-child {
+  border-end-start-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.markdown-rendered tbody tr:last-child td:last-child {
+  border-end-end-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.markdown-rendered tbody tr {
+  transition: background-color var(--s9-fast) var(--s9-ease);
+}
+
+.markdown-rendered tbody tr:hover {
+  background-color: var(--table-row-background-hover);
+}
+
+/* Live Preview Table Widget */
+.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--s9-radius-lg);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--table-background);
+  border: 1px solid var(--table-border-color);
+  border-radius: var(--s9-radius-lg);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget th {
+  background-color: var(--table-header-background);
+  color: var(--s9-fg);
+  font-weight: 600;
+  border: none;
+  border-bottom: 1px solid var(--table-header-border-color);
+  padding: 10px 14px;
+  white-space: var(--table-white-space);
+  overflow-wrap: break-word;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget thead tr:first-child th:first-child {
+  border-start-start-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget thead tr:first-child th:last-child {
+  border-start-end-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget td {
+  border: none;
+  border-bottom: 1px solid var(--s9-line-soft);
+  padding: 10px 14px;
+  white-space: var(--table-white-space);
+  overflow-wrap: break-word;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget tbody tr:last-child td:first-child {
+  border-end-start-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget tbody tr:last-child td:last-child {
+  border-end-end-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--s9-fg-faint);
+  border-radius: var(--s9-radius-xs);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn:hover,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-primary);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-drag-handle,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-drag-handle {
+  color: var(--s9-fg-faint);
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-drag-handle:hover,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-drag-handle:hover {
+  color: var(--s9-fg);
+}
+
+/* --------------------------------------------------------------------------
+   Editorial Callouts (1px tinted hairline + ambient wash + rounded corners)
+   -------------------------------------------------------------------------- */
+.callout {
+  --callout-color: var(--color-yellow-rgb);
+  background-color: rgba(var(--callout-color), 0.055);
+  border: 1px solid rgba(var(--callout-color), 0.28);
+  border-radius: var(--callout-radius);
+  padding: 16px 20px;
+  margin: 1.65em 0;
+  box-shadow: none;
+}
+
+.callout-title {
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  color: rgb(var(--callout-color));
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.callout-icon svg {
+  width: 16px;
+  height: 16px;
+  color: rgb(var(--callout-color));
+}
+
+.callout-fold {
+  color: var(--s9-fg-muted);
+  display: inline-flex;
+  align-items: center;
+  transition: transform var(--s9-fast) var(--s9-ease), color var(--s9-fast) var(--s9-ease);
+}
+
+.callout.is-collapsible .callout-title {
+  cursor: pointer;
+}
+
+.callout.is-collapsible .callout-title:hover .callout-fold {
+  color: rgb(var(--callout-color));
+}
+
+.callout-content {
+  padding: 8px 0 0;
+  color: var(--s9-fg-body);
+  font-size: 0.96em;
+}
+
+.callout-content:empty {
+  display: none;
+}
+
+.callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Nested Callouts - softer framing & tighter rhythm */
+.callout .callout {
+  margin: 0.9em 0 0.4em;
+  padding: 12px 16px;
+  border-radius: var(--s9-radius);
+}
+
+/* Semantic Callout Color Mappings */
+.callout[data-callout='note'] {
+  --callout-color: var(--color-yellow-rgb);
+}
+
+.callout[data-callout='info'],
+.callout[data-callout='todo'] {
+  --callout-color: var(--color-blue-rgb);
+}
+
+.callout[data-callout='abstract'],
+.callout[data-callout='summary'],
+.callout[data-callout='tldr'],
+.callout[data-callout='tip'],
+.callout[data-callout='hint'],
+.callout[data-callout='important'] {
+  --callout-color: var(--color-cyan-rgb);
+}
+
+.callout[data-callout='success'],
+.callout[data-callout='check'],
+.callout[data-callout='done'] {
+  --callout-color: var(--color-green-rgb);
+}
+
+.callout[data-callout='question'],
+.callout[data-callout='help'],
+.callout[data-callout='faq'],
+.callout[data-callout='warning'],
+.callout[data-callout='caution'],
+.callout[data-callout='attention'] {
+  --callout-color: var(--color-orange-rgb);
+}
+
+.callout[data-callout='failure'],
+.callout[data-callout='fail'],
+.callout[data-callout='missing'],
+.callout[data-callout='danger'],
+.callout[data-callout='error'],
+.callout[data-callout='bug'] {
+  --callout-color: var(--color-red-rgb);
+}
+
+.callout[data-callout='example'] {
+  --callout-color: var(--color-purple-rgb);
+}
+
+.callout[data-callout='quote'],
+.callout[data-callout='cite'] {
+  background-color: var(--s9-card-bg);
+  border-color: var(--s9-line);
+}
+
+.callout[data-callout='quote'] .callout-title,
+.callout[data-callout='cite'] .callout-title {
+  color: var(--s9-fg);
+}
+
+.callout[data-callout='quote'] .callout-icon svg,
+.callout[data-callout='cite'] .callout-icon svg {
+  color: var(--s9-fg-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Obsidian Properties (Editorial Spec-Sheet Card & Sidebar)
+   Full-bleed header band, single crisp hairline rows, clear key/value hierarchy,
+   semantic tag vs list pills, and optically aligned plugin controls.
+   -------------------------------------------------------------------------- */
+.metadata-container {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-lg);
+  padding: 0;
+  margin-bottom: 28px;
+  font-size: 14.5px;
+  overflow: visible;
+}
+
+/* Header Band - matches Signal9 editorial table & code block headers */
+.metadata-properties-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  margin: 0;
+  background-color: var(--table-header-background);
+  border-bottom: 1px solid var(--s9-line);
+  border-radius: calc(var(--s9-radius-lg) - 1px) calc(var(--s9-radius-lg) - 1px) 0 0;
+  transition: background-color var(--s9-fast) var(--s9-ease);
+}
+
+.metadata-properties-heading:hover {
+  background-color: var(--table-header-background-hover);
+}
+
+.metadata-container.is-collapsed .metadata-properties-heading {
+  border-bottom: none;
+  border-radius: calc(var(--s9-radius-lg) - 1px);
+}
+
+.metadata-properties-title {
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--s9-fg-label);
+}
+
+.metadata-content {
+  padding: 0;
+}
+
+.metadata-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Edge-to-edge spec-sheet rows with ONE crisp hairline between rows */
+.metadata-property {
+  display: flex;
+  align-items: stretch;
+  min-height: 40px;
+  border: none;
+  border-radius: 0;
+  padding: 5px 18px;
+  margin: 0;
+  background-color: transparent;
+  box-shadow: none;
+  transition: background-color var(--s9-fast) var(--s9-ease);
+}
+
+.metadata-property + .metadata-property {
+  border-top: 1px solid var(--s9-line-soft);
+}
+
+.metadata-property:hover {
+  background-color: var(--table-row-background-hover);
+}
+
+.metadata-property:focus-within {
+  background-color: var(--s9-hover);
+  box-shadow: var(--metadata-property-box-shadow-focus);
+}
+
+/* Strip Obsidian's partial value-column bottom border so dividers never double up */
+.metadata-property-key,
+.metadata-property-value {
+  border-bottom: none;
+}
+
+.metadata-property-icon {
+  color: var(--s9-fg-label);
+  opacity: 0.65;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  transition: color var(--s9-fast) var(--s9-ease), opacity var(--s9-fast) var(--s9-ease);
+}
+
+.metadata-property:hover .metadata-property-icon,
+.metadata-property:focus-within .metadata-property-icon {
+  color: var(--s9-fg-muted);
+  opacity: 1;
+}
+
+/* Key Column - clean DM Sans label (monospace reserved for data/tags) */
+.metadata-property-key {
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--metadata-label-width);
+  min-width: 0;
+  min-height: var(--metadata-input-height);
+  gap: 9px;
+  font-family: var(--font-interface);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--s9-fg-muted);
+  border: none;
+  background-color: transparent;
+  padding-inline-end: 18px;
+  align-self: flex-start;
+}
+
+.metadata-property-key:hover {
+  background-color: transparent;
+}
+
+/* Value Column - optically centered baseline & comfortable spacing */
+.metadata-property-value {
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--s9-fg);
+  font-family: var(--font-interface);
+  font-size: 14.5px;
+  min-height: var(--metadata-input-height);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+  background-color: transparent;
+  border: none;
+}
+
+.metadata-property-value input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* All inline inputs inside Properties stay completely borderless */
+.metadata-property-key-input,
+.metadata-container input[type='text'],
+.metadata-container input[type='number'],
+.metadata-container input[type='date'],
+.metadata-container input[type='datetime-local'],
+.metadata-container textarea,
+.metadata-input-text,
+.metadata-input-number,
+.metadata-input-longtext {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--s9-radius-xs);
+  padding: 4px 6px;
+  min-height: 28px;
+  height: auto;
+  line-height: 1.48;
+  color: var(--s9-fg);
+}
+
+.metadata-property-key-input {
+  font-family: var(--font-interface);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--s9-fg-muted);
+  padding: 4px 2px;
+}
+
+.metadata-property:hover .metadata-property-key-input {
+  color: var(--s9-fg-body);
+}
+
+.metadata-property-key-input:focus {
+  color: var(--s9-fg);
+  background-color: var(--s9-hover);
+  box-shadow: none;
+  border: none;
+}
+
+.metadata-container input:focus,
+.metadata-container textarea:focus,
+.metadata-input-longtext:focus {
+  background-color: var(--s9-hover);
+  border: none;
+  box-shadow: inset 0 0 0 1px var(--s9-line-strong);
+}
+
+/* Accessible placeholder contrast (WCAG AA on dark/light card surfaces) */
+.metadata-container input::placeholder,
+.metadata-input-longtext:empty::before {
+  color: var(--s9-fg-label);
+}
+
+/* Data-typed values (numbers, dates, timestamps) use tabular JetBrains Mono */
+.metadata-input-number,
+.metadata-input-date,
+.metadata-input-datetime {
+  font-family: var(--font-monospace);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--s9-fg-body);
+}
+
+/* Quiet, optically aligned plugin buttons (+/- steppers, Metadata Menu field icons,
+   time pickers) so they never compete visually with property values */
+.metadata-container button:not(.mod-cta):not(.mod-warning):not(.metadata-add-button),
+.metadata-property > [class*='metadata-menu'],
+.metadata-property-value > [class*='metadata-menu'],
+.metadata-property .metadata-menu-field-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--s9-radius-xs);
+  color: var(--s9-fg-label);
+  opacity: 0.55;
+  font-size: 12px;
+  padding: 2px 5px;
+  min-height: 0;
+  height: auto;
+  line-height: 1.1;
+  transition: opacity var(--s9-fast) var(--s9-ease),
+              background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.metadata-property:hover button:not(.mod-cta):not(.mod-warning):not(.metadata-add-button),
+.metadata-property:hover > [class*='metadata-menu'],
+.metadata-property:hover .metadata-menu-field-button {
+  opacity: 0.85;
+}
+
+.metadata-container button:not(.mod-cta):not(.mod-warning):not(.metadata-add-button):hover,
+.metadata-property > [class*='metadata-menu']:hover,
+.metadata-property-value > [class*='metadata-menu']:hover,
+.metadata-property .metadata-menu-field-button:hover {
+  opacity: 1;
+  background-color: var(--s9-hover-strong);
+  color: var(--s9-primary);
+  box-shadow: none;
+}
+
+/* Checkbox Properties - unified Signal9 checkbox geometry & centered glyph */
+input[type='checkbox'].metadata-input-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  min-height: 17px;
+  padding: 0;
+  border-radius: var(--checkbox-radius);
+  border: 1.5px solid var(--checkbox-border-color);
+  background-color: var(--s9-checkbox-bg);
+  overflow: hidden;
+  cursor: pointer;
+  margin: 0 6px;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease),
+              transform 110ms var(--s9-ease);
+}
+
+input[type='checkbox'].metadata-input-checkbox:hover {
+  border-color: var(--checkbox-border-color-hover);
+  background-color: var(--s9-checkbox-hover-bg);
+}
+
+input[type='checkbox'].metadata-input-checkbox:active {
+  transform: scale(0.92);
+}
+
+input[type='checkbox'].metadata-input-checkbox:checked {
+  background-color: var(--checkbox-color);
+  border: 1.5px solid var(--checkbox-color);
+  box-shadow: none;
+}
+
+input[type='checkbox'].metadata-input-checkbox:checked:hover {
+  background-color: var(--checkbox-color-hover);
+  border-color: var(--checkbox-color-hover);
+}
+
+input[type='checkbox'].metadata-input-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: block;
+  transform: none;
+  pointer-events: none;
+  background-color: var(--checkbox-marker-color);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.3L6.4 11.5L12.8 4.7'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.3L6.4 11.5L12.8 4.7'/%3E%3C/svg%3E");
+  -webkit-mask-size: 76% 76%;
+  mask-size: 76% 76%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center center;
+  mask-position: center center;
+}
+
+/* Internal Links inside Properties */
+.metadata-link-inner {
+  color: var(--link-color);
+  font-weight: 500;
+  border-radius: var(--s9-radius-xs);
+  padding: 2px 5px;
+}
+
+.metadata-link-inner:hover {
+  color: var(--link-color-hover);
+  background-color: var(--s9-accent-wash);
+}
+
+/* Multi-select List Pills (authors, topics, categories) - crisp neutral chips */
+.multi-select-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+}
+
+.multi-select-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-interface);
+  font-size: 13px;
+  font-weight: 500;
+  background-color: var(--s9-elevated-bg);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: 6px;
+  color: var(--s9-fg);
+  padding: 3px 10px;
+  line-height: 1.45;
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              border-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.multi-select-pill:hover {
+  background-color: var(--s9-hover-strong);
+  border-color: var(--s9-fg-label);
+  color: var(--s9-fg);
+}
+
+/* Semantic Tag Pills inside Properties - monospace command chips with warm focal tint */
+.metadata-property[data-property-key='tags'] .multi-select-pill {
+  font-family: var(--font-monospace);
+  font-size: 12.5px;
+  font-weight: 500;
+  background-color: var(--s9-accent-wash);
+  border-color: var(--s9-accent-line);
+  color: var(--s9-primary);
+  border-radius: 5px;
+  padding: 3px 9px;
+}
+
+.metadata-property[data-property-key='tags'] .multi-select-pill:hover {
+  background-color: var(--s9-accent-wash-strong);
+  border-color: var(--s9-primary);
+  color: var(--s9-primary-hover);
+}
+
+.multi-select-pill-remove-button {
+  color: var(--s9-fg-label);
+  opacity: 0.45;
+  border-radius: 3px;
+  transition: opacity var(--s9-fast) var(--s9-ease), color var(--s9-fast) var(--s9-ease);
+}
+
+.multi-select-pill:hover .multi-select-pill-remove-button {
+  opacity: 0.9;
+}
+
+.multi-select-pill-remove-button:hover {
+  opacity: 1;
+  color: var(--s9-mark-no);
+  background-color: transparent;
+}
+
+.multi-select-input {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--s9-fg);
+  font-size: 12.5px;
+}
+
+.metadata-property-warning-icon {
+  color: var(--s9-mark-gold);
+}
+
+.metadata-error-container {
+  background-color: rgba(var(--color-red-rgb), 0.08);
+  border: 1px solid rgba(var(--color-red-rgb), 0.3);
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-mark-no);
+  padding: 8px 12px;
+  margin: 8px 16px;
+  font-size: 12.5px;
+}
+
+/* Anchored Footer Action Strip */
+.metadata-add-button {
+  width: 100%;
+  justify-content: flex-start;
+  font-family: var(--font-monospace);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--s9-fg-label);
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid var(--s9-line-soft);
+  box-shadow: none;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 0 0 calc(var(--s9-radius-lg) - 1px) calc(var(--s9-radius-lg) - 1px);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.metadata-add-button:hover {
+  background-color: var(--table-row-background-hover);
+  color: var(--s9-fg);
+}
+
+/* Flush borderless Properties inside Sidebars (File Properties / All Properties) */
+.workspace-leaf-content[data-type='file-properties'] .metadata-container,
+.workspace-split.mod-left-split .metadata-container,
+.workspace-split.mod-right-split .metadata-container {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+.workspace-leaf-content[data-type='file-properties'] .metadata-properties-heading,
+.workspace-split.mod-left-split .metadata-properties-heading,
+.workspace-split.mod-right-split .metadata-properties-heading {
+  background-color: transparent;
+  border-radius: 0;
+  padding: 8px 12px;
+}
+
+.workspace-leaf-content[data-type='file-properties'] .metadata-property,
+.workspace-split.mod-left-split .metadata-property,
+.workspace-split.mod-right-split .metadata-property {
+  padding: 3px 12px;
+}
+
+.workspace-leaf-content[data-type='file-properties'] .metadata-add-button,
+.workspace-split.mod-left-split .metadata-add-button,
+.workspace-split.mod-right-split .metadata-add-button {
+  padding: 8px 12px;
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Obsidian Bases Core Plugin (Table View, Cards View, Toolbar & Embeds)
+   -------------------------------------------------------------------------- */
+.bases-view {
+  font-family: var(--font-text);
+  color: var(--s9-fg-body);
+}
+
+.bases-header {
+  background-color: var(--s9-sidebar-bg);
+  border-bottom: 1px solid var(--s9-line);
+  min-height: var(--bases-header-height);
+  gap: 6px;
+}
+
+.bases-toolbar {
+  gap: 4px;
+}
+
+.bases-toolbar-item .text-icon-button {
+  background-color: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  font-size: 12.5px;
+  padding: 3px 8px;
+}
+
+.bases-toolbar-item .text-icon-button:hover {
+  background-color: var(--s9-hover);
+  border-color: var(--s9-line);
+  color: var(--s9-fg);
+}
+
+.bases-toolbar-item .text-icon-button.mod-active {
+  background-color: var(--s9-accent-wash);
+  border-color: var(--s9-accent-line);
+  color: var(--s9-primary);
+}
+
+.bases-search-input {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg);
+  font-size: 12.5px;
+}
+
+.bases-table-container {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--bases-table-border-color);
+  border-radius: var(--bases-table-container-border-radius);
+}
+
+.bases-thead,
+.bases-table-header {
+  background-color: var(--bases-table-header-background);
+  color: var(--bases-table-header-color);
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  font-weight: var(--bases-table-header-weight);
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--bases-table-border-color);
+}
+
+.bases-tr {
+  border-bottom: 1px solid var(--s9-line-soft);
+  transition: background-color var(--s9-fast) var(--s9-ease);
+}
+
+.bases-tr:hover {
+  background-color: var(--table-row-background-hover);
+}
+
+.bases-td,
+.bases-table-cell {
+  border-inline-end: 1px solid var(--s9-line-soft);
+  color: var(--s9-fg-body);
+}
+
+.bases-cards-container {
+  gap: 12px;
+}
+
+.bases-cards-item {
+  background-color: var(--bases-cards-background);
+  border: 1px solid var(--bases-cards-border-color);
+  border-radius: var(--s9-radius);
+  box-shadow: var(--bases-cards-shadow);
+  transition: border-color var(--s9-fast) var(--s9-ease);
+}
+
+.bases-cards-item:hover {
+  border-color: var(--s9-line-strong);
+}
+
+.bases-cards-label {
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  color: var(--s9-fg-label);
+}
+
+.bases-embed,
+.internal-embed.bases-embed {
+  width: var(--bases-embed-width);
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--bases-embed-border-color);
+  border-radius: var(--bases-embed-border-radius);
+  overflow: hidden;
+  margin: 1.4em 0;
+}
+
+/* Extended Bases 1.9+/1.10+ Elements (Groups, Column Resizers & List Views) */
+.bases-group-heading,
+.bases-table-group-header {
+  background-color: var(--bases-table-group-background);
+  border-bottom: 1px solid var(--s9-line);
+  font-family: var(--font-monospace);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--s9-fg);
+}
+
+.bases-group-value {
+  color: var(--s9-primary);
+}
+
+.bases-table-header-resizer:hover,
+.bases-table-header-resizer.is-resizing {
+  background-color: var(--s9-accent-line);
+}
+
+.bases-list-container {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-lg);
+  padding: 8px 12px;
+}
+
+.dataview.table-view-table {
+  font-family: var(--font-text);
+}
