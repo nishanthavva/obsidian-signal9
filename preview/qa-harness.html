@@ -51,6 +51,35 @@
       padding: 4px 8px;
       cursor: pointer;
     }
+    /* Real Obsidian app.css tree-item rules for Bookmarks / nested sidebars */
+    .workspace-leaf-content[data-type='bookmarks'] .view-content {
+      padding: 8px 12px;
+    }
+    .workspace-leaf-content[data-type='bookmarks'] .tree-item-self {
+      display: flex;
+      align-items: baseline;
+      position: relative;
+      padding: var(--nav-item-padding);
+      color: var(--nav-item-color);
+      font-size: var(--nav-item-size);
+      line-height: 1.4;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .workspace-leaf-content[data-type='bookmarks'] .tree-item-icon {
+      position: absolute;
+      margin-inline-start: -19px;
+      width: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--nav-collapse-icon-color);
+    }
+    .workspace-leaf-content[data-type='bookmarks'] .tree-item-children {
+      margin-inline-start: 12px;
+      padding-inline-start: 4px;
+      border-inline-start: var(--nav-indentation-guide-width, 1px) solid var(--nav-indentation-guide-color);
+    }
     /* Real Obsidian app.css checkbox rules that themes MUST cleanly override */
     input[type='checkbox'] {
       -webkit-appearance: none;
@@ -576,6 +605,30 @@
                   <div class="tree-item-self"><span>3. Exercise</span></div>
                 </div>
               </div>
+              <div class="workspace-leaf-content" data-type="bookmarks" style="border-top:1px solid var(--s9-line-soft);">
+                <div class="view-content">
+                  <div class="tree-item bookmark">
+                    <div class="tree-item-self is-clickable">
+                      <div class="tree-item-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                      <div class="tree-item-inner">32.09 Courses</div>
+                    </div>
+                  </div>
+                  <div class="tree-item bookmark is-group">
+                    <div class="tree-item-self is-clickable mod-collapsible">
+                      <div class="tree-item-icon collapse-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                      <div class="tree-item-inner">Deutsch A1</div>
+                    </div>
+                    <div class="tree-item-children" id="qa-bookmark-children">
+                      <div class="tree-item bookmark">
+                        <div class="tree-item-self is-clickable" id="qa-bookmark-child-row">
+                          <div class="tree-item-icon" id="qa-bookmark-child-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                          <div class="tree-item-inner">Deutsch A1</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="status-bar">
@@ -962,6 +1015,43 @@
             </div>
           </div>
         </div>
+
+        <!-- Obsidian Canvas Card Fixture (Guards .markdown-embed margin/bg/scrollbar leakage) -->
+        <div class="canvas-wrapper" style="margin-top:18px;padding:24px;border-radius:10px;border:1px solid var(--s9-line);display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;">
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+            <div class="canvas-menu" style="display:inline-flex;align-items:center;">
+              <button type="button" class="clickable-icon" title="Remove">✕</button>
+              <button type="button" class="clickable-icon is-active" title="Color">◉</button>
+              <button type="button" class="clickable-icon" title="Edit">✎</button>
+            </div>
+            <div class="canvas-node is-focused" style="width:280px;height:140px;">
+              <div class="canvas-node-container" style="height:100%;overflow:hidden;">
+                <div class="canvas-node-content markdown-embed" id="qa-canvas-embed" style="height:100%;">
+                  <div class="markdown-embed-content" id="qa-canvas-embed-content">
+                    <div class="markdown-source-view mod-cm6 is-live-preview cm-s-obsidian" id="qa-canvas-cm6" style="height:100%;">
+                      <div class="cm-editor" style="height:100%;">
+                        <div class="cm-scroller" style="height:100%;overflow:auto;">
+                          <div class="cm-content"><div class="cm-line">Focused Canvas card (zero inner box)</div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="canvas-node is-themed mod-canvas-color-4" style="--canvas-color:var(--canvas-color-4);width:240px;height:140px;margin-top:38px;">
+            <div class="canvas-node-container" style="height:100%;overflow:hidden;">
+              <div class="canvas-node-content markdown-embed" style="height:100%;">
+                <div class="markdown-embed-content">
+                  <div class="markdown-preview-view markdown-rendered" style="height:100%;overflow:auto;">
+                    <div class="markdown-preview-sizer markdown-preview-section"><p style="margin:0;">Semantic tinted Canvas card</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -1178,6 +1268,23 @@
       const l2 = relLum(canvasRgba);
       const cbRatio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       add('Unchecked Checkbox Border >= 3:1 WCAG', cbRatio >= 3.0, `ratio=${cbRatio.toFixed(2)}:1`);
+
+      // 28. Bookmarks nested child icon clears .tree-item-children guide line (Desktop & Mobile)
+      const bmChildrenRect = document.getElementById('qa-bookmark-children').getBoundingClientRect();
+      const bmIconRect = document.getElementById('qa-bookmark-child-icon').getBoundingClientRect();
+      const bmClearance = bmIconRect.left - (bmChildrenRect.left + 1);
+      add('Bookmarks Child Icon Clears Tree Guide', bmClearance >= 4, `clearance=${bmClearance.toFixed(1)}px`);
+
+      // 29. Canvas card strips .markdown-embed margin/border & keeps inner CM6 editor transparent
+      const cvEmbed = getComputedStyle(document.getElementById('qa-canvas-embed'));
+      const cvContent = getComputedStyle(document.getElementById('qa-canvas-embed-content'));
+      const cvCm6 = getComputedStyle(document.getElementById('qa-canvas-cm6'));
+      const cvClean =
+        parseFloat(cvEmbed.marginTop) === 0 &&
+        parseFloat(cvEmbed.borderTopWidth) === 0 &&
+        parseFloat(cvContent.paddingTop) === 0 &&
+        cvCm6.backgroundColor === 'rgba(0, 0, 0, 0)';
+      add('Canvas Card Seamless (No Embed Leak)', cvClean, `m=${cvEmbed.marginTop}, bg=${cvCm6.backgroundColor}`);
 
       const passed = checks.filter((c) => c.ok).length;
       const scoreEl = document.getElementById('qa-score');

@@ -143,6 +143,10 @@ assert(
   'Guardrail: Zero `width: max-content` rules (prevents 2-column tables from overflowing with horizontal scroll)'
 );
 assert(
+  !/\.cm-table-widget\s+\.table-wrapper\s*\{[^}]*overflow-x\s*:\s*auto/i.test(withoutComments),
+  'Guardrail: No `overflow-x: auto` on `.cm-table-widget .table-wrapper` (prevents phantom H/V scrollbars around add-col/add-row buttons)'
+);
+assert(
   !/\.HyperMD-codeblock-begin[^}]*display:\s*(?:flex|grid)\b/i.test(withoutComments),
   'Guardrail: No `display: flex/grid` on CM6 `.HyperMD-codeblock-begin` (preserves CodeMirror caret geometry)'
 );
@@ -266,6 +270,26 @@ assert(
   /input\[type='checkbox'\]\.task-list-item-checkbox:checked::after\s*\{[^}]*width:\s*100%[^}]*height:\s*100%/i.test(withoutComments) &&
     /input\[type='checkbox'\]\.metadata-input-checkbox:checked::after\s*\{[^}]*width:\s*100%[^}]*height:\s*100%/i.test(withoutComments),
   'Checkbox Centering Guardrail: Task & Properties :checked::after explicitly enforce 100% width/height (prevents app.css corner offset)'
+);
+
+// Guardrail: --nav-item-padding must preserve Obsidian's >= 24px start gutter for .tree-item-icon / .collapse-icon
+const navPadMatch = withoutComments.match(/--nav-item-padding\s*:\s*([^;]+);/);
+const navPadParts = navPadMatch ? navPadMatch[1].trim().split(/\s+/) : [];
+const navStartPx = navPadParts.length === 4 ? parseFloat(navPadParts[3]) : 0;
+assert(
+  navStartPx >= 24,
+  `Tree Indentation Guardrail: --nav-item-padding start gutter is >= 24px (${navPadMatch ? navPadMatch[1].trim() : 'missing'}) so Bookmarks & tree icons never overlap guide lines`
+);
+
+// Guardrail: Canvas & Bases cards must never inherit embed margins/borders or opaque inner editor fill
+assert(
+  css.includes('.markdown-embed:not(.canvas-node-content)') &&
+    css.includes('.canvas-node .canvas-node-content:is(.markdown-embed') &&
+    css.includes('.bases-embed .bases-table-container') &&
+    css.includes('--canvas-color-1:') &&
+    css.includes('--canvas-color-6:') &&
+    css.includes('.canvas-menu'),
+  'Canvas & Bases Integrity Guardrail: Embeds isolated from Canvas/Bases, --canvas-color-1..6 & .canvas-menu styled'
 );
 
 // 7. Top-10 Theme Benchmark Audit Guardrails

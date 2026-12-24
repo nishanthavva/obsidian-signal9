@@ -62,7 +62,7 @@ body {
   --tab-height: 36px;
   --tab-stacked-header-width: 38px;
   --ribbon-width: 44px;
-  --nav-item-padding: 5px 10px 5px 12px;
+  --nav-item-padding: 5px 10px 5px 24px;
   --nav-item-size: 13px;
   --nav-item-weight: 450;
   --nav-item-weight-hover: 500;
@@ -310,6 +310,15 @@ body {
   --workspace-background-translucent: rgba(11, 11, 11, 0.74);
   --mobile-sidebar-background: var(--s9-sidebar-bg);
   --canvas-background: var(--s9-canvas-bg);
+  --canvas-dot-pattern: rgba(244, 243, 241, 0.09);
+  --canvas-card-label-color: var(--s9-fg-label);
+  --canvas-color: 120, 117, 110;
+  --canvas-color-1: var(--color-red-rgb);
+  --canvas-color-2: var(--color-orange-rgb);
+  --canvas-color-3: var(--color-yellow-rgb);
+  --canvas-color-4: var(--color-green-rgb);
+  --canvas-color-5: var(--color-cyan-rgb);
+  --canvas-color-6: var(--color-purple-rgb);
   --search-result-background: var(--s9-card-bg);
   --toggle-thumb-color: #ffffff;
 
@@ -653,7 +662,16 @@ body {
   --caret-color: var(--s9-primary);
   --workspace-background-translucent: rgba(245, 246, 248, 0.78);
   --mobile-sidebar-background: var(--s9-sidebar-bg);
-  --canvas-background: var(--s9-canvas-bg);
+  --canvas-background: var(--s9-sidebar-bg);
+  --canvas-dot-pattern: rgba(20, 22, 26, 0.14);
+  --canvas-card-label-color: var(--s9-fg-label);
+  --canvas-color: 148, 155, 168;
+  --canvas-color-1: var(--color-red-rgb);
+  --canvas-color-2: var(--color-orange-rgb);
+  --canvas-color-3: var(--color-yellow-rgb);
+  --canvas-color-4: var(--color-green-rgb);
+  --canvas-color-5: var(--color-cyan-rgb);
+  --canvas-color-6: var(--color-purple-rgb);
   --search-result-background: var(--s9-card-bg);
   --toggle-thumb-color: #ffffff;
 

@@ -469,8 +469,9 @@ input[type='checkbox'].task-list-item-checkbox:checked::after {
 }
 
 /* Markdown Note, Heading & Block Embeds
-   Shared Signal9 card architecture: full 1px hairline frame + tonal header band */
-.markdown-embed,
+   Shared Signal9 card architecture: full 1px hairline frame + tonal header band
+   Excludes .canvas-node-content so Obsidian Canvas cards never inherit embed margins/borders */
+.markdown-embed:not(.canvas-node-content),
 .internal-embed.markdown-embed {
   position: relative;
   background-color: var(--embed-background);
@@ -482,7 +483,7 @@ input[type='checkbox'].task-list-item-checkbox:checked::after {
   transition: border-color var(--s9-fast) var(--s9-ease);
 }
 
-.markdown-embed:hover,
+.markdown-embed:not(.canvas-node-content):hover,
 .internal-embed.markdown-embed:hover {
   border-color: var(--s9-line-strong);
 }
@@ -524,7 +525,8 @@ input[type='checkbox'].task-list-item-checkbox:checked::after {
   padding: 16px 18px;
 }
 
-.markdown-embed-content .markdown-preview-view {
+.markdown-embed-content .markdown-preview-view,
+.markdown-embed-content .markdown-source-view.mod-cm6 {
   padding: 0;
   background-color: transparent;
 }
@@ -607,8 +609,8 @@ input[type='checkbox'].task-list-item-checkbox:checked::after {
 }
 
 /* Non-Markdown Attachment / File Embeds */
-.file-embed,
-.internal-embed.file-embed {
+.file-embed:not(.canvas-node-content),
+.internal-embed.file-embed:not(.canvas-node-content) {
   position: relative;
   display: flex;
   align-items: center;
@@ -623,8 +625,8 @@ input[type='checkbox'].task-list-item-checkbox:checked::after {
               background-color var(--s9-fast) var(--s9-ease);
 }
 
-.file-embed:hover,
-.internal-embed.file-embed:hover {
+.file-embed:not(.canvas-node-content):hover,
+.internal-embed.file-embed:not(.canvas-node-content):hover {
   border-color: var(--s9-line-strong);
   background-color: var(--s9-elevated-bg);
 }
@@ -640,8 +642,8 @@ input[type='checkbox'].task-list-item-checkbox:checked::after {
 }
 
 /* PDF, Canvas, Audio & Video Embeds */
-.internal-embed.pdf-embed,
-.internal-embed.canvas-embed {
+.internal-embed.pdf-embed:not(.canvas-node-content),
+.internal-embed.canvas-embed:not(.canvas-node-content) {
   background-color: var(--s9-card-bg);
   border: 1px solid var(--s9-line);
   border-radius: var(--s9-radius);

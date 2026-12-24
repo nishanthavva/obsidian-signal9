@@ -60,7 +60,7 @@ body.s9-use-obsidian-accent {
 }
 
 /* Seamless / Borderless Embeds (blends transclusions cleanly into parent note) */
-body.s9-seamless-embeds .markdown-embed,
+body.s9-seamless-embeds .markdown-embed:not(.canvas-node-content),
 body.s9-seamless-embeds .internal-embed.markdown-embed {
   background-color: transparent;
   border: none;
@@ -68,13 +68,13 @@ body.s9-seamless-embeds .internal-embed.markdown-embed {
   border-radius: 0;
 }
 
-body.s9-seamless-embeds .markdown-embed-title {
+body.s9-seamless-embeds .markdown-embed:not(.canvas-node-content) > .markdown-embed-title {
   background-color: transparent;
   border-bottom: none;
   padding: 0 32px 6px 16px;
 }
 
-body.s9-seamless-embeds .markdown-embed-content {
+body.s9-seamless-embeds .markdown-embed:not(.canvas-node-content) > .markdown-embed-content {
   padding: 4px 0 4px 16px;
 }
 

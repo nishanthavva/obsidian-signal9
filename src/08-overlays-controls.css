@@ -8,7 +8,7 @@
    Uses Obsidian's native box-shadow contract so icon/inline/plugin buttons
    never inherit unwanted borders.
    -------------------------------------------------------------------------- */
-button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.mod-plain):not(.mod-muted)) {
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.canvas-control-item):not(.canvas-card-menu-button):not(.mod-plain):not(.mod-muted)) {
   font-family: var(--font-interface);
   font-size: 13px;
   font-weight: 550;
@@ -25,12 +25,12 @@ button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button
               transform var(--s9-fast) var(--s9-ease);
 }
 
-button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.mod-plain):not(.mod-muted)):hover {
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.canvas-control-item):not(.canvas-card-menu-button):not(.mod-plain):not(.mod-muted)):hover {
   background-color: var(--s9-hover-strong);
   box-shadow: var(--input-shadow-hover), var(--shadow-s);
 }
 
-button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.mod-plain):not(.mod-muted)):active {
+button:where(:not(.clickable-icon):not(.copy-code-button):not(.edit-block-button):not(.metadata-add-button):not(.search-input-clear-button):not(.document-search-button):not(.table-col-btn):not(.table-row-btn):not(.modal-close-button):not(.canvas-control-item):not(.canvas-card-menu-button):not(.mod-plain):not(.mod-muted)):active {
   background-color: var(--s9-hover);
   transform: translateY(0.5px);
 }
@@ -534,21 +534,38 @@ input.prompt-input:focus {
   box-shadow: var(--shadow-l);
 }
 
-.popover.hover-popover .markdown-preview-view,
-.popover.hover-popover .markdown-embed-content {
-  --file-margins: 16px 20px;
-}
-
-.popover.hover-popover .markdown-preview-sizer {
-  padding: 16px 20px;
-}
-
-.popover.hover-popover .markdown-embed {
+.popover.hover-popover .markdown-embed,
+.popover.hover-popover .markdown-embed:hover {
   margin: 0;
   border: none;
   border-radius: 0;
   background-color: transparent;
   padding: 0;
+}
+
+.popover.hover-popover .markdown-embed-content {
+  max-height: none;
+  padding: 0;
+}
+
+.popover.hover-popover .markdown-preview-view,
+.popover.hover-popover .markdown-source-view.mod-cm6 {
+  --file-margins: 14px 18px;
+  background-color: transparent;
+}
+
+.popover.hover-popover .markdown-preview-view {
+  padding: var(--file-margins);
+}
+
+.popover.hover-popover .markdown-preview-sizer {
+  min-height: 0;
+  padding: 0;
+}
+
+.popover.hover-popover .markdown-source-view.mod-cm6 .cm-scroller {
+  padding: var(--file-margins);
+  background-color: transparent;
 }
 
 .tooltip {

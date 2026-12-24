@@ -349,7 +349,8 @@ body:not(.is-grabbing) .workspace-leaf-content[data-type='outline'] .tree-item-s
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--s9-fg-label);
-  padding: 6px 8px;
+  padding-block: 6px;
+  padding-inline-end: 8px;
 }
 
 /* Search Input Clear & Filter Decorators + Empty States + All Properties Sidebar */
@@ -390,7 +391,8 @@ body:not(.is-grabbing) .workspace-leaf-content[data-type='outline'] .tree-item-s
   border-radius: 6px;
   font-size: 13px;
   color: var(--s9-fg-body);
-  padding: 4px 8px;
+  padding-block: 4px;
+  padding-inline-end: 8px;
 }
 
 .workspace-leaf-content[data-type='all-properties'] .tree-item-self:hover {
@@ -401,7 +403,8 @@ body:not(.is-grabbing) .workspace-leaf-content[data-type='outline'] .tree-item-s
 /* Tag Pane - Command Pill Badges */
 .tag-pane-tag {
   border-radius: 6px;
-  padding: 4px 8px;
+  padding-block: 4px;
+  padding-inline-end: 8px;
 }
 
 .tag-pane-tag-text {

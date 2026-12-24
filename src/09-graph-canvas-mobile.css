@@ -285,63 +285,185 @@ body.s9-graph-no-grid .workspace-leaf-content[data-type='localgraph'] .view-cont
 
 /* --------------------------------------------------------------------------
    Obsidian Canvas
+   Seamless card surfaces (zero .markdown-embed leakage or spurious scrollbars),
+   crisp single-stroke focus rings, opaque semantic color tints, neutral default
+   edges, flush heading bars & frosted HUD controls.
    -------------------------------------------------------------------------- */
 .canvas-wrapper {
-  background-color: var(--s9-canvas-bg);
-  --canvas-dot-pattern: var(--s9-line-strong);
-  --canvas-color: var(--color-yellow-rgb);
+  background-color: var(--canvas-background);
 }
 
+/* Strip embed card frames/margins/750px clips that leak into any Canvas card type */
+.canvas-node .canvas-node-content:is(.markdown-embed, .file-embed, .pdf-embed, .canvas-embed, .bases-embed, .media-embed),
+.canvas-node .canvas-node-content:is(.markdown-embed, .file-embed, .pdf-embed, .canvas-embed, .bases-embed, .media-embed):hover {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.canvas-node .canvas-node-content.markdown-embed > .markdown-embed-content {
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Unified transparent editor/preview surface with matching 12px 16px rhythm
+   so switching between Reading View and Live Preview never jumps or shows
+   a dark inner rectangle or phantom empty-card scrollbar */
+.canvas-node-content .markdown-preview-view,
+.canvas-node-content .markdown-source-view.mod-cm6 {
+  --file-margins: 12px 16px;
+  background-color: transparent;
+}
+
+.canvas-node-content .markdown-preview-view {
+  padding: var(--file-margins);
+  scrollbar-width: thin;
+}
+
+.canvas-node-content .markdown-source-view.mod-cm6 {
+  padding: 0;
+}
+
+.canvas-node-content .cm-editor,
+.canvas-node-content .view-content {
+  background-color: transparent;
+}
+
+.canvas-node-content .markdown-source-view.mod-cm6 .cm-scroller {
+  padding: var(--file-margins);
+  background-color: transparent;
+  scrollbar-width: thin;
+}
+
+.canvas-node-content .markdown-source-view.mod-cm6 .cm-sizer,
+.canvas-node-content .markdown-preview-sizer {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.canvas-node-content .markdown-source-view.mod-cm6 .cm-content {
+  padding-bottom: 0;
+}
+
+/* Keep Signal9 heading bars flush inside narrow containers (Canvas cards, Embeds, Popovers, Callouts) */
+body:not(.s9-headings-no-bars) :is(.canvas-node-content, .markdown-embed, .popover.hover-popover) .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+body:not(.s9-headings-no-bars) .markdown-rendered .callout :is(h1, h2, h3, h4, h5, h6)::before,
+body:not(.s9-headings-no-bars) :is(.canvas-node-content, .markdown-embed, .popover.hover-popover) .markdown-source-view.mod-cm6.is-live-preview :is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6)::before {
+  content: '';
+  width: 3px;
+  margin-inline-start: 0;
+  padding-inline-end: 0;
+  margin-inline-end: 8px;
+}
+
+body:not(.s9-headings-no-bars) :is(.canvas-node-content, .markdown-embed, .popover.hover-popover) .markdown-rendered :is(h1, h2, h3, h4, h5, h6) .heading-collapse-indicator,
+body:not(.s9-headings-no-bars) .markdown-rendered .callout :is(h1, h2, h3, h4, h5, h6) .heading-collapse-indicator {
+  inset-inline-start: -14px;
+  width: 24px;
+}
+
+/* Full-bleed media & webpage cards without redundant inner borders */
+.canvas-node-content.media-embed img,
+.canvas-node-content.media-embed video,
+.canvas-node-content.media-embed audio {
+  border: none;
+  border-radius: 0;
+}
+
+.canvas-node-placeholder {
+  color: var(--s9-fg-muted);
+  font-weight: 550;
+}
+
+/* Card Container & Crisp Single-Stroke Focus / Selection Ring */
 .canvas-node-container {
   background-color: var(--s9-card-bg);
   border: 1px solid var(--s9-line-strong);
   border-radius: var(--s9-radius);
   box-shadow: var(--shadow-s);
-  transition: border-color var(--s9-fast) var(--s9-ease);
+  transition: border-color var(--s9-fast) var(--s9-ease),
+              box-shadow var(--s9-fast) var(--s9-ease);
 }
 
-/* Preserve user-assigned Canvas card & group colors */
+.canvas-node:not(.is-focused):not(.is-selected):hover .canvas-node-container {
+  border-color: var(--s9-fg-faint);
+}
+
+/* Preserve user-assigned preset (1-6) & custom hex (.is-themed) card colors
+   with an opaque base so background dots/edges never bleed through cards */
+.canvas-node.is-themed .canvas-node-container,
 .canvas-node.mod-canvas-color-1 .canvas-node-container,
 .canvas-node.mod-canvas-color-2 .canvas-node-container,
 .canvas-node.mod-canvas-color-3 .canvas-node-container,
 .canvas-node.mod-canvas-color-4 .canvas-node-container,
 .canvas-node.mod-canvas-color-5 .canvas-node-container,
 .canvas-node.mod-canvas-color-6 .canvas-node-container {
+  background-color: var(--s9-card-bg);
+  background-image: linear-gradient(rgba(var(--canvas-color), 0.08), rgba(var(--canvas-color), 0.08));
   border-color: rgba(var(--canvas-color), 0.55);
-  background-color: rgba(var(--canvas-color), 0.06);
 }
 
+/* Uncolored focused/selected node: crisp solid 2px focal ring (1px border + 1px solid spread) */
 .canvas-node.is-focused .canvas-node-container,
 .canvas-node.is-selected .canvas-node-container {
   border-color: var(--s9-primary);
-  box-shadow: 0 0 0 2px var(--s9-ring);
+  box-shadow: 0 0 0 1px var(--s9-primary), var(--shadow-l);
 }
 
-/* Tighter comfortable margins inside Canvas note cards */
-.canvas-node-content .markdown-preview-view,
-.canvas-node-content .markdown-source-view.mod-cm6 {
-  --file-margins: 14px 18px;
+/* Colored focused/selected node: preserve its semantic color on focus/selection */
+.canvas-node.is-themed.is-focused .canvas-node-container,
+.canvas-node.is-themed.is-selected .canvas-node-container,
+.canvas-node[class*='mod-canvas-color-'].is-focused .canvas-node-container,
+.canvas-node[class*='mod-canvas-color-'].is-selected .canvas-node-container {
+  border-color: rgb(var(--canvas-color));
+  box-shadow: 0 0 0 1px rgb(var(--canvas-color)), var(--shadow-l);
 }
 
+/* Canvas Node & Group Labels */
 .canvas-node-label {
   font-family: var(--font-monospace);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 550;
   letter-spacing: 0.04em;
   color: var(--s9-fg-label);
 }
 
+/* Canvas Groups - quiet neutral container by default, semantic wash when colored */
 .canvas-node-group .canvas-node-container {
-  background-color: var(--s9-accent-wash);
+  background-color: rgba(var(--mono-rgb-100), 0.025);
+  background-image: none;
   border-style: dashed;
   border-color: var(--s9-line-strong);
+  border-radius: var(--s9-radius-lg);
+  box-shadow: none;
 }
 
+.canvas-node-group.is-themed .canvas-node-container,
 .canvas-node-group[class*='mod-canvas-color-'] .canvas-node-container {
-  background-color: rgba(var(--canvas-color), 0.07);
+  background-color: rgba(var(--canvas-color), 0.06);
+  background-image: none;
   border-color: rgba(var(--canvas-color), 0.45);
 }
 
+.canvas-node-group .canvas-node-label {
+  background-color: var(--s9-card-bg);
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-xs);
+  padding: 2px 8px;
+  color: var(--s9-fg-body);
+}
+
+.canvas-node-group.is-themed .canvas-node-label,
+.canvas-node-group[class*='mod-canvas-color-'] .canvas-node-label {
+  border-color: rgba(var(--canvas-color), 0.42);
+}
+
+/* Canvas Edges, Edge Labels & Drag Selection Marquee */
 .canvas-path-label {
   background-color: var(--s9-popover-bg);
   border: 1px solid var(--s9-line-strong);
@@ -350,6 +472,73 @@ body.s9-graph-no-grid .workspace-leaf-content[data-type='localgraph'] .view-cont
   font-family: var(--font-monospace);
   font-size: 11.5px;
   padding: 2px 7px;
+  box-shadow: var(--shadow-s);
+}
+
+.canvas-path-label.is-focused,
+.canvas-path-label:focus-within {
+  border-color: var(--s9-primary);
+  box-shadow: 0 0 0 1px var(--s9-primary);
+}
+
+.canvas-node-label input,
+.canvas-node-label input:focus,
+.canvas-path-label textarea,
+.canvas-path-label textarea:focus {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.canvas-selection {
+  background-color: var(--s9-accent-wash);
+  border: 1px solid var(--s9-primary);
+  border-radius: var(--s9-radius-xs);
+}
+
+/* Floating Canvas HUD: Top Selection Toolbar (.canvas-menu), Zoom Controls & Bottom Card Dock */
+.canvas-menu,
+.canvas-submenu {
+  background-color: var(--s9-graph-hud-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--s9-line-strong);
+  border-radius: var(--s9-radius);
+  box-shadow: var(--shadow-l);
+  padding: 3px;
+  gap: 2px;
+}
+
+.canvas-menu .clickable-icon,
+.canvas-submenu .clickable-icon {
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.canvas-menu .clickable-icon:hover,
+.canvas-submenu .clickable-icon:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+.canvas-menu .clickable-icon.is-active,
+.canvas-submenu .clickable-icon.is-active {
+  background-color: var(--s9-accent-wash);
+  color: var(--s9-primary);
+}
+
+.canvas-color-picker-item {
+  border-radius: 50%;
+  border: 1px solid var(--s9-line-strong);
+  transition: transform var(--s9-fast) var(--s9-ease),
+              box-shadow var(--s9-fast) var(--s9-ease);
+}
+
+.canvas-color-picker-item:hover {
+  transform: scale(1.1);
 }
 
 .canvas-controls {
@@ -357,17 +546,66 @@ body.s9-graph-no-grid .workspace-leaf-content[data-type='localgraph'] .view-cont
 }
 
 .canvas-control-group {
-  background-color: var(--s9-popover-bg);
+  background-color: var(--s9-graph-hud-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--s9-line-strong);
   border-radius: var(--s9-radius);
   box-shadow: var(--shadow-s);
+  overflow: hidden;
+}
+
+.canvas-control-item {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--s9-line-soft);
+  box-shadow: none;
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.canvas-control-item:last-child {
+  border-bottom: none;
+}
+
+.canvas-control-item:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
 }
 
 .canvas-card-menu {
-  background-color: var(--s9-popover-bg);
+  background-color: var(--s9-graph-hud-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--s9-line-strong);
   border-radius: var(--s9-radius);
   box-shadow: var(--shadow-l);
+  padding: 4px;
+  gap: 2px;
+}
+
+.canvas-card-menu-button {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: var(--s9-radius-sm);
+  color: var(--s9-fg-muted);
+  transition: background-color var(--s9-fast) var(--s9-ease),
+              color var(--s9-fast) var(--s9-ease);
+}
+
+.canvas-card-menu-button:hover {
+  background-color: var(--s9-hover);
+  color: var(--s9-fg);
+}
+
+/* Embedded Canvas inside Markdown Notes (![[Map.canvas]]) */
+.canvas-embed,
+.internal-embed.canvas-embed {
+  border: 1px solid var(--s9-line);
+  border-radius: var(--s9-radius-lg);
+  overflow: hidden;
 }
 
 /* --------------------------------------------------------------------------
@@ -444,8 +682,23 @@ body.s9-graph-no-grid .workspace-leaf-content[data-type='localgraph'] .view-cont
 
 .is-mobile .nav-folder-title,
 .is-mobile .nav-file-title {
-  padding: 8px 12px;
+  padding-block: 8px;
+  padding-inline-end: 12px;
   min-height: 38px;
+  font-size: 14px;
+}
+
+.is-mobile .workspace-leaf-content[data-type='bookmarks'] .tree-item-self,
+.is-mobile .bookmarks-pane .tree-item-self,
+.is-mobile .tag-pane-tag,
+.is-mobile .workspace-leaf-content[data-type='all-properties'] .tree-item-self {
+  padding-block: 8px;
+  padding-inline-end: 12px;
+  font-size: 14px;
+}
+
+.is-mobile .workspace-leaf-content[data-type='outline'] .tree-item-self {
+  padding-block: 8px;
   font-size: 14px;
 }
 
@@ -508,12 +761,19 @@ body.s9-graph-no-grid .workspace-leaf-content[data-type='localgraph'] .view-cont
   padding: 10px 14px;
 }
 
-/* Keep Graph HUD safely inside phone/tablet viewports */
+/* Keep Graph HUD & Canvas Controls touch-friendly inside phone/tablet viewports */
 .is-mobile .graph-controls:not(.is-close) {
   top: 10px;
   inset-inline-end: 10px;
   width: min(268px, calc(100vw - 24px));
   max-height: 62vh;
+}
+
+.is-mobile .canvas-control-item,
+.is-mobile .canvas-card-menu-button,
+.is-mobile .canvas-menu .clickable-icon {
+  min-width: 36px;
+  min-height: 36px;
 }
 
 /* Phone-Specific Ergonomics (<= 640px / .is-phone) */
@@ -578,21 +838,29 @@ body.s9-graph-no-grid .workspace-leaf-content[data-type='localgraph'] .view-cont
   padding: 8px 12px;
 }
 
-.is-phone .markdown-embed,
+.is-phone .markdown-embed:not(.canvas-node-content),
 .is-phone .internal-embed.markdown-embed {
   padding: 0;
   margin: 1.2em 0;
 }
 
-.is-phone .markdown-embed-title {
+.is-phone .markdown-embed:not(.canvas-node-content) > .markdown-embed-title {
   padding: 8px 36px 8px 12px;
 }
 
-.is-phone .markdown-embed-content {
+.is-phone .markdown-embed:not(.canvas-node-content) > .markdown-embed-content {
   padding: 12px 14px;
 }
 
 /* Compact Tables, Code Blocks, Callouts & Extensions on Phones */
+.is-phone .markdown-source-view.mod-cm6 .cm-table-widget {
+  margin-inline: 0;
+  padding-inline-start: 0;
+  padding-inline-end: 24px;
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
 .is-phone .markdown-rendered th,
 .is-phone .markdown-rendered td,
 .is-phone .markdown-source-view.mod-cm6 .cm-table-widget th,
@@ -645,6 +913,14 @@ body.s9-graph-no-grid .workspace-leaf-content[data-type='localgraph'] .view-cont
     margin-inline-start: 0;
     padding-inline-end: 0;
     margin-inline-end: 9px;
+  }
+
+  .markdown-source-view.mod-cm6 .cm-table-widget {
+    margin-inline: 0;
+    padding-inline-start: 0;
+    padding-inline-end: 24px;
+    padding-top: 16px;
+    padding-bottom: 24px;
   }
 
   .markdown-rendered th,

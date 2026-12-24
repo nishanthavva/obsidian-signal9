@@ -927,6 +927,8 @@ body:not(.s9-disable-image-zoom) .markdown-rendered img:not(.emoji):active {
   line-height: 1.42;
 }
 
+.table-sticky .markdown-rendered .el-table,
+.markdown-preview-view.table-sticky .el-table,
 .table-sticky .markdown-rendered table,
 .markdown-preview-view.table-sticky table {
   overflow: visible;

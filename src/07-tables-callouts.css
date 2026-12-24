@@ -8,11 +8,16 @@
    (preserving wide-table horizontal scroll and sticky table headers).
    -------------------------------------------------------------------------- */
 .markdown-rendered .el-table {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  margin: 1.6em 0;
 }
 
 .markdown-rendered table {
   width: 100%;
+  box-sizing: border-box;
   border-collapse: separate;
   border-spacing: 0;
   background-color: var(--table-background);
@@ -21,6 +26,10 @@
   margin: 1.6em 0;
   font-size: var(--table-text-size);
   line-height: var(--table-line-height);
+}
+
+.markdown-rendered .el-table > table {
+  margin: 0;
 }
 
 .markdown-rendered thead tr {
@@ -78,16 +87,45 @@
   background-color: var(--table-row-background-hover);
 }
 
-/* Live Preview Table Widget */
-.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
-  width: 100%;
-  max-width: 100%;
+/* Live Preview Table Widget
+   Keep overflow: visible on .table-wrapper so Obsidian's out-of-box .table-col-btn,
+   .table-row-btn & drag handles never trigger phantom H/V scrollbars; let the outer
+   .cm-table-widget own horizontal scrolling inside its reserved button gutter. */
+.markdown-source-view.mod-cm6 .cm-table-widget {
   overflow-x: auto;
+  overflow-y: hidden;
+  margin-block: 1.4em;
+  padding-top: 16px;
+  padding-bottom: 24px;
+  padding-inline: 24px;
+  margin-inline: -24px;
+}
+
+.markdown-source-view.mod-cm6 .cm-embed-block.cm-table-widget:hover {
+  box-shadow: none;
+}
+
+:is(.canvas-node-content, .callout, .markdown-embed, .popover.hover-popover) .markdown-source-view.mod-cm6 .cm-table-widget {
+  margin-inline: 0;
+  padding-inline-start: 0;
+  padding-inline-end: 24px;
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+  box-sizing: border-box;
+  min-width: 100%;
+  width: fit-content;
+  max-width: none;
+  overflow: visible;
   border-radius: var(--s9-radius-lg);
 }
 
 .markdown-source-view.mod-cm6 .cm-table-widget table {
   width: 100%;
+  margin: 0;
+  box-sizing: border-box;
   border-collapse: separate;
   border-spacing: 0;
   background-color: var(--table-background);
@@ -881,14 +919,58 @@ input[type='checkbox'].metadata-input-checkbox:checked::after {
   color: var(--s9-fg-label);
 }
 
-.bases-embed,
-.internal-embed.bases-embed {
+.bases-cards-item img,
+.bases-cards-cover img {
+  border: none;
+  border-radius: 0;
+}
+
+/* Keep inline cell & card property editors flat inside Bases (no double input boxes) */
+.bases-td input,
+.bases-td textarea,
+.bases-table-cell input,
+.bases-table-cell textarea,
+.bases-cards-property input,
+.bases-cards-property textarea {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.bases-td input:focus,
+.bases-td textarea:focus,
+.bases-table-cell input:focus,
+.bases-table-cell textarea:focus,
+.bases-cards-property input:focus,
+.bases-cards-property textarea:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.bases-embed:not(.canvas-node-content),
+.internal-embed.bases-embed:not(.canvas-node-content) {
   width: var(--bases-embed-width);
   background-color: var(--s9-card-bg);
   border: 1px solid var(--bases-embed-border-color);
   border-radius: var(--bases-embed-border-radius);
   overflow: hidden;
   margin: 1.4em 0;
+}
+
+/* Avoid double border when a Bases table renders inside an embedded Bases frame or Canvas card */
+.bases-embed .bases-table-container,
+.canvas-node-content .bases-table-container {
+  border: none;
+  border-radius: 0;
+}
+
+.canvas-node-content .bases-embed,
+.canvas-node-content.bases-embed {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
 }
 
 /* Extended Bases 1.9+/1.10+ Elements (Groups, Column Resizers & List Views) */
