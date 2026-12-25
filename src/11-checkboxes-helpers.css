@@ -275,6 +275,7 @@ body.print,
   --s9-syn-operator: #a57700;
   --s9-syn-number: #6d3f9c;
   --s9-syn-constant: #6d3f9c;
+  --s9-code-block-white-space: pre-wrap;
   background-color: #ffffff;
   color: #14161a;
 }
@@ -317,6 +318,7 @@ body.print,
     --s9-syn-operator: #a57700;
     --s9-syn-number: #6d3f9c;
     --s9-syn-constant: #6d3f9c;
+    --s9-code-block-white-space: pre-wrap;
     background-color: #ffffff;
     color: #14161a;
   }

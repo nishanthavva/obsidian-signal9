@@ -42,7 +42,7 @@
 .markdown-rendered pre:not(.frontmatter) > code {
   display: block;
   overflow-x: auto;
-  white-space: var(--code-white-space);
+  white-space: var(--s9-code-block-white-space);
   padding: 16px 20px 18px;
   font-family: var(--font-monospace);
   font-size: inherit;

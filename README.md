@@ -31,7 +31,9 @@ Signal9 replaces heavy drop shadows with subtle tonal layering and crisp `1px` h
 | Editor & Reading Canvas | `#0b0b0b` | `#fbfbfc` |
 | Cards, Tables & Code Blocks | `#100f0e` | `#ffffff` |
 | Primary Ink | `#f4f3f1` | `#14161a` |
-| Primary Accent | `#f5c451` (Amber-Gold) | `#14161a` (Ink) + `#f5c451` CTAs |
+| Primary Accent | `#f5c451` (Amber-Gold default) | `#14161a` (Ink default) + `#f5c451` CTAs |
+
+Signal9 keeps its signature default palettes out of the box (Amber-Gold in Dark Mode, crisp monochrome Ink in Light Mode), and automatically recolors links, buttons, toggles, active pills, checkboxes, list bullets, selection, and Dark Mode H1 bars across **both** modes whenever you pick a custom color in **Obsidian > Settings > Appearance > Accent color** (no plugins required). Button and checkbox ink contrast adapts automatically for light and dark accent colors.
 
 ### Zero-Setup Embedded Typography (100% Offline)
 
@@ -103,12 +105,14 @@ Install the **Style Settings** community plugin to unlock Signal9's customizatio
 | Minimal Code Blocks (Hide 3-Dot Header) | Off | Removes the monochrome 3-dot top bar from fenced code blocks |
 | Minimal Hairline Dividers | Off | Replaces diagonal hatched horizontal rules with a plain `1px` hairline |
 | Sans-Serif Blockquotes | Off | Renders blockquotes in DM Sans instead of Source Serif 4 |
-| Underline Links in Dark Mode | Off | Adds subtle gold underlines to internal and external links in Dark Mode |
-| Amber-Gold Accent in Light Mode | Off | Uses warm amber-gold for Light Mode links, active pills, and outline indicators |
+| Underline Links in Dark Mode | Off | Adds subtle accent underlines to internal and external links in Dark Mode |
+| Amber-Gold Accent in Light Mode | Off | Uses warm amber-gold for default Light Mode links, active pills, and outline indicators |
+| Always Monochrome Ink in Light Mode | Off | Keeps crisp charcoal ink for Light Mode links, checkboxes, and active pills even when using a custom Obsidian Accent color |
 | Disable Alternate Checkboxes | Off | Turns off custom icons for extended task markers |
 | Compact Heading Scale | Off | Tightens heading sizes for dense technical reference notes |
 | Readable Line Width | `720px` | Adjusts maximum reading/editing column measure (`560px` to `1100px`) |
 | Prose Line Height | `1.68` | Controls vertical rhythm for body text and lists (`1.35` to `1.95`) |
+| Accent Palette Preset | Native Accent | Switch between Obsidian Native Accent or 5 curated presets (Sage, Slate, Rose, Terracotta, Lavender) |
 | Dark Mode Surface Preset | Obsidian (`#0b0b0b`) | Switch between Obsidian Default, True Black OLED (`#000000`), and Elevated Charcoal (`#141413`) |
 | Primary CTA Accent Fill | `#f5c451` | Overrides the fill color for primary buttons and toggle switches |
 | Primary Accent Color | `#f5c451` / `#14161a` | Overrides links, blockquote bar, and active outline indicators per mode |
@@ -200,28 +204,21 @@ node scripts/fetch-fonts.mjs  # Re-fetch official SIL OFL variable .woff2 font b
 
 ```text
 .
-├── manifest.json                 # Obsidian theme manifest
-├── theme.css                     # Compiled production theme (zero network calls)
-├── screenshot.png                # 1280x720 (16:9) Dark/Light split thumbnail for Obsidian directory
-├── screenshots/
-│   ├── dark.png                  # Full-resolution Dark Mode preview
-│   └── light.png                 # Full-resolution Light Mode preview
-├── .github/workflows/
-│   ├── ci.yml                    # Build sync + security & policy verification on push/PR
-│   └── release.yml               # Automated GitHub Release publishing on semver tags
-├── assets/fonts/                 # Bundled SIL OFL 1.1 variable .woff2 fonts + licenses
-├── src/                          # Modular CSS source files (01-tokens through 13-style-settings)
-├── scripts/                      # Zero-dependency build, font fetch, and policy check scripts
-├── docs/
-│   └── RELEASE-QA.md             # End-to-end release QA playbook
-├── showcase/
-│   ├── showcase.md               # Frame-by-frame screenshot storyboard for store & README captures
-│   ├── Screenshot-Demo.md        # Generic note designed for clean Dark/Light screenshots
-│   └── Signal9-Showcase.md       # Vault test note exercising all components
-└── preview/
-    ├── screenshot.html           # Clean screenshot-ready browser workspace (press H to hide controls)
-    ├── index.html                # Standalone offline browser preview loading ../theme.css
-    └── qa-harness.html           # Automated browser A–Z DOM & visual audit harness
+|-- manifest.json             # Obsidian theme manifest
+|-- theme.css                 # Compiled theme (100% offline)
+|-- screenshot.png            # 1280x720 store thumbnail
+|-- screenshots/
+|   |-- dark.png              # Dark Mode preview
+|   `-- light.png             # Light Mode preview
+|-- .github/workflows/
+|   |-- ci.yml                # Build + policy checks
+|   `-- release.yml           # Automated GitHub releases
+|-- assets/fonts/             # Bundled OFL variable .woff2
+|-- src/                      # Modular CSS (01..13)
+|-- scripts/                  # Build, font fetch & QA scripts
+|-- docs/RELEASE-QA.md        # Release QA playbook
+|-- showcase/                 # Demo & test notes
+`-- preview/                  # Offline HTML preview & QA
 ```
 
 ### Submitting to `obsidianmd/obsidian-releases`

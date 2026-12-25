@@ -34,29 +34,9 @@ body.s9-code-ligatures .cm-inline-code {
   font-feature-settings: 'calt' 1, 'liga' 1;
 }
 
-/* Optional Horizontal Scroll in Code Blocks (No-Wrap Reading & Live Preview) */
-body.s9-code-scroll {
-  --code-white-space: pre;
-}
-
-body.s9-code-scroll .markdown-source-view.mod-cm6 .HyperMD-codeblock:not(.HyperMD-codeblock-begin) {
-  overflow-x: auto;
-  white-space: pre;
-}
-
-/* Optional Native Obsidian Accent Color Sync (respects Appearance -> Accent color picker) */
-body.s9-use-obsidian-accent {
-  --s9-primary: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --s9-primary-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 8%));
-  --s9-cta-bg: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --s9-cta-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 8%));
-  --s9-accent-wash: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.11);
-  --s9-accent-wash-strong: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.18);
-  --s9-accent-line: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.38);
-  --s9-ring: hsla(var(--accent-h), var(--accent-s), var(--accent-l), 0.40);
-  --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --color-accent-1: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
-  --color-accent-2: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 8%));
+/* Optional Word Wrap in Fenced Code Blocks (Default is horizontal scroll to preserve code & tree alignment) */
+body.s9-code-wrap {
+  --s9-code-block-white-space: pre-wrap;
 }
 
 /* Seamless / Borderless Embeds (blends transclusions cleanly into parent note) */
@@ -110,7 +90,7 @@ body.s9-underline-dark-links.theme-dark .markdown-rendered a:not(.tag),
 body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-hmd-internal-link,
 body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-link {
   text-decoration: none;
-  border-bottom: 1px solid rgba(245, 196, 81, 0.42);
+  border-bottom: 1px solid var(--s9-accent-line);
   padding-bottom: 1px;
 }
 
@@ -119,7 +99,7 @@ body.s9-underline-dark-links.theme-dark .cm-s-obsidian .cm-hmd-internal-link:hov
   border-bottom-color: var(--s9-primary-hover);
 }
 
-/* Optional Amber-Gold accent mode in Light Mode */
+/* Optional Amber-Gold accent mode in default Light Mode */
 body.s9-light-gold-accent.theme-light {
   --s9-primary: #a57700;
   --s9-primary-hover: #875f00;
@@ -135,10 +115,28 @@ body.s9-light-gold-accent.theme-light {
   --link-external-color-hover: #6b4b00;
 }
 
+/* Optional Monochrome Ink Accent in Light Mode (forces black links, checkboxes & solid dark nav pills even with a custom Obsidian Accent color) */
+body.s9-light-mono-accent.theme-light {
+  --s9-primary: #14161a;
+  --s9-primary-hover: #000000;
+  --s9-primary-fg: #fbfbfc;
+  --s9-accent-wash: rgba(20, 22, 26, 0.045);
+  --s9-accent-wash-strong: rgba(20, 22, 26, 0.08);
+  --s9-accent-panel: #ecedef;
+  --s9-accent-line: rgba(20, 22, 26, 0.22);
+  --s9-ring: rgba(20, 22, 26, 0.35);
+  --s9-nav-active-bg: #14161a;
+  --s9-nav-active-border: #14161a;
+  --s9-nav-active-fg: #fbfbfc;
+  --text-selection: rgba(20, 22, 26, 0.14);
+  --list-marker-color: rgba(20, 22, 26, 0.55);
+  --icon-color-active: var(--s9-fg);
+}
+
 /* Optional Colored Heading Bars in Light Mode (default Light Mode uses stepped monochrome ink bars) */
 body.s9-light-colored-heading-bars.theme-light,
 body.s9-colored-heading-text.theme-light {
-  --s9-h1: #8f6200;
+  --s9-h1: var(--s9-primary);
   --s9-h2: #9a4e17;
   --s9-h3: #146346;
   --s9-h4: #1f4c8c;
@@ -507,9 +505,9 @@ settings:
     description: Enables JetBrains Mono programming ligatures (joins =>, ===, !==, <= into single glyphs). Off by default for exact character clarity.
     type: class-toggle
     default: false
-  - id: s9-code-scroll
-    title: Horizontal Scroll in Code Blocks
-    description: Prevents long code lines from wrapping in Reading View and Live Preview, adding clean horizontal scrolling instead.
+  - id: s9-code-wrap
+    title: Wrap Long Lines in Code Blocks
+    description: Wraps long lines inside fenced code blocks in Reading View instead of scrolling horizontally.
     type: class-toggle
     default: false
   - id: s9-simple-hr
@@ -524,12 +522,17 @@ settings:
     default: false
   - id: s9-underline-dark-links
     title: Underline Links in Dark Mode
-    description: Adds subtle gold underlines to internal and external links in Dark Mode.
+    description: Adds subtle accent underlines to internal and external links in Dark Mode.
     type: class-toggle
     default: false
   - id: s9-light-gold-accent
     title: Amber-Gold Accent in Light Mode
-    description: Uses warm amber-gold for Light Mode links, active sidebar pills, and outline indicators instead of monochrome ink.
+    description: Uses warm amber-gold for default Light Mode links, active sidebar pills, and outline indicators instead of monochrome ink.
+    type: class-toggle
+    default: false
+  - id: s9-light-mono-accent
+    title: Always Monochrome Ink in Light Mode
+    description: Keeps crisp charcoal ink for Light Mode links, checkboxes, and active sidebar pills even when a custom Obsidian Accent color is chosen.
     type: class-toggle
     default: false
   - id: s9-disable-alt-checkboxes
@@ -626,19 +629,14 @@ settings:
     type: heading
     level: 2
     collapsed: false
-  - id: s9-use-obsidian-accent
-    title: Use Obsidian Native Accent Color
-    description: Syncs Signal9 primary accents and CTAs with the accent color chosen in Obsidian Settings -> Appearance -> Accent color.
-    type: class-toggle
-    default: false
   - id: s9-accent-preset
     title: Accent Palette Preset
-    description: One-click mode-calibrated accent preset across links, active pills, checkboxes, and blockquotes.
+    description: One-click mode-calibrated accent preset across links, active pills, checkboxes, and blockquotes (overrides Obsidian Accent color).
     type: class-select
     allowEmpty: false
     default: s9-accent-default
     options:
-      - label: Signal9 Amber Gold (Default)
+      - label: Obsidian Native Accent (Default Amber Gold)
         value: s9-accent-default
       - label: Terminal Sage
         value: s9-accent-sage

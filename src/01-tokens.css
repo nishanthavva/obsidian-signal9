@@ -6,7 +6,7 @@
 body {
   /* Typography Triad (Base64-Embedded OFL Variable Fonts - Zero Setup, 100% Offline) */
   --s9-font-sans: 'Signal9 Sans', 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --s9-font-mono: 'Signal9 Mono', 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --s9-font-mono: 'Signal9 Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --s9-font-serif: 'Signal9 Serif', 'Source Serif 4', 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
 
   --font-interface-theme: var(--s9-font-sans);
@@ -139,10 +139,13 @@ body {
   --blockquote-background-color: transparent;
   --blockquote-font-style: normal;
 
-  /* Code defaults */
+  /* Code defaults
+     Inline code wraps via --code-white-space; fenced Reading View blocks scroll
+     horizontally by default via --s9-code-block-white-space to preserve ASCII/code alignment. */
   --code-size: 0.9em;
   --code-radius: 5px;
   --code-white-space: pre-wrap;
+  --s9-code-block-white-space: pre;
   --s9-code-block-size: 0.92em;
   --s9-code-ligatures: none;
 
@@ -207,9 +210,9 @@ body {
   --bases-table-header-weight: 600;
   --bases-table-cell-shadow-active: inset 0 0 0 1.5px var(--s9-primary);
 
-  /* Signature Amber-Gold CTA Fill (shared across both themes) */
-  --s9-cta-bg: #f5c451;
-  --s9-cta-fg: #191510;
+  /* Signature CTA Fill (follows Obsidian Appearance -> Accent color; default #f5c451) */
+  --s9-cta-bg: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --s9-cta-fg: hsl(0, 0%, clamp(9%, calc((var(--accent-l) - 60%) * -1000), 98%));
 }
 
 /* --------------------------------------------------------------------------
@@ -243,16 +246,16 @@ body {
   --s9-hover: rgba(255, 255, 255, 0.07);
   --s9-hover-strong: rgba(255, 255, 255, 0.11);
 
-  /* Focal Accent (Amber-Gold #f5c451) */
-  --s9-primary: #f5c451;
-  --s9-primary-hover: #ffd873;
-  --s9-primary-fg: #191510;
-  --s9-cta-hover: #ffd873;
-  --s9-accent-wash: rgba(245, 196, 81, 0.09);
-  --s9-accent-wash-strong: rgba(245, 196, 81, 0.16);
-  --s9-accent-panel: #1d1a11;
-  --s9-accent-line: rgba(245, 196, 81, 0.35);
-  --s9-ring: rgba(245, 196, 81, 0.40);
+  /* Focal Accent (follows Obsidian Appearance -> Accent color; default Amber-Gold #f5c451) */
+  --s9-primary: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --s9-primary-hover: hsl(var(--accent-h), var(--accent-s), min(calc(var(--accent-l) + 9%), 88%));
+  --s9-primary-fg: hsl(0, 0%, clamp(9%, calc((var(--accent-l) - 60%) * -1000), 98%));
+  --s9-cta-hover: hsl(var(--accent-h), var(--accent-s), min(calc(var(--accent-l) + 9%), 88%));
+  --s9-accent-wash: color-mix(in srgb, var(--s9-primary) 10%, transparent);
+  --s9-accent-wash-strong: color-mix(in srgb, var(--s9-primary) 18%, transparent);
+  --s9-accent-panel: color-mix(in srgb, var(--s9-primary) 11%, var(--s9-card-bg));
+  --s9-accent-line: color-mix(in srgb, var(--s9-primary) 36%, transparent);
+  --s9-ring: color-mix(in srgb, var(--s9-primary) 40%, transparent);
 
   /* Active Nav Pill (Warm Gold Wash + Border) */
   --s9-nav-active-bg: var(--s9-accent-wash);
@@ -368,7 +371,7 @@ body {
   --text-error: var(--s9-mark-no);
   --text-warning: var(--s9-mark-gold);
   --text-success: var(--s9-mark-yes);
-  --text-selection: rgba(245, 196, 81, 0.24);
+  --text-selection: color-mix(in srgb, var(--s9-primary) 24%, transparent);
   --text-highlight-bg: rgba(245, 196, 81, 0.22);
   --text-highlight-bg-active: rgba(245, 196, 81, 0.36);
 
@@ -402,7 +405,7 @@ body {
   --status-bar-border-color: var(--s9-line);
 
   /* Headings & Markdown - Neutral Ink Text + Border-Style Signal9 Bar Palette (Dark) */
-  --s9-h1: #f5c451;
+  --s9-h1: var(--s9-primary);
   --s9-h2: #e8b88a;
   --s9-h3: #9ed4b6;
   --s9-h4: #a3c2e6;
@@ -469,7 +472,7 @@ body {
   --checkbox-marker-color: var(--s9-primary-fg);
   --checklist-done-color: var(--s9-fg-subtle);
 
-  --list-marker-color: rgba(245, 196, 81, 0.72);
+  --list-marker-color: color-mix(in srgb, var(--s9-primary) 72%, transparent);
   --list-marker-color-hover: var(--s9-primary);
   --list-marker-color-collapsed: var(--s9-primary);
   --indentation-guide-color: var(--s9-line);
@@ -596,21 +599,21 @@ body {
   --s9-hover: rgba(20, 22, 26, 0.055);
   --s9-hover-strong: rgba(20, 22, 26, 0.09);
 
-  /* Focal Accent (Monochrome Ink Primary + Amber-Gold CTA) */
-  --s9-primary: #14161a;
-  --s9-primary-hover: #000000;
+  /* Focal Accent (follows Obsidian Appearance -> Accent color, auto-darkened for Light Mode readability) */
+  --s9-primary: hsl(var(--accent-h), var(--accent-s), min(var(--accent-l), 34%));
+  --s9-primary-hover: hsl(var(--accent-h), var(--accent-s), max(min(calc(var(--accent-l) - 8%), 26%), 8%));
   --s9-primary-fg: #fbfbfc;
-  --s9-cta-hover: #eab534;
-  --s9-accent-wash: rgba(20, 22, 26, 0.045);
-  --s9-accent-wash-strong: rgba(20, 22, 26, 0.08);
-  --s9-accent-panel: #ecedef;
-  --s9-accent-line: rgba(20, 22, 26, 0.22);
-  --s9-ring: rgba(20, 22, 26, 0.35);
+  --s9-cta-hover: hsl(var(--accent-h), var(--accent-s), max(calc(var(--accent-l) - 7%), 12%));
+  --s9-accent-wash: color-mix(in srgb, var(--s9-primary) 9%, transparent);
+  --s9-accent-wash-strong: color-mix(in srgb, var(--s9-primary) 16%, transparent);
+  --s9-accent-panel: color-mix(in srgb, var(--s9-primary) 8%, var(--s9-card-bg));
+  --s9-accent-line: color-mix(in srgb, var(--s9-primary) 36%, transparent);
+  --s9-ring: color-mix(in srgb, var(--s9-primary) 38%, transparent);
 
-  /* Active Nav Pill (Solid Ink Pill for crisp light-mode contrast) */
-  --s9-nav-active-bg: #14161a;
-  --s9-nav-active-border: #14161a;
-  --s9-nav-active-fg: #fbfbfc;
+  /* Active Nav Pill (Tinted accent wash + deepened accent ink for crisp Light Mode contrast) */
+  --s9-nav-active-bg: color-mix(in srgb, var(--s9-primary) 13%, transparent);
+  --s9-nav-active-border: color-mix(in srgb, var(--s9-primary) 36%, transparent);
+  --s9-nav-active-fg: color-mix(in srgb, var(--s9-primary) 82%, var(--s9-fg));
 
   /* Decorative Motifs */
   --s9-divider-hatch: rgba(20, 22, 26, 0.14);
@@ -721,7 +724,7 @@ body {
   --text-error: var(--s9-mark-no);
   --text-warning: var(--s9-mark-gold);
   --text-success: var(--s9-mark-yes);
-  --text-selection: rgba(20, 22, 26, 0.14);
+  --text-selection: color-mix(in srgb, var(--s9-primary) 18%, transparent);
   --text-highlight-bg: rgba(245, 196, 81, 0.36);
   --text-highlight-bg-active: rgba(245, 196, 81, 0.56);
 
@@ -822,9 +825,9 @@ body {
   --checkbox-marker-color: var(--s9-primary-fg);
   --checklist-done-color: var(--s9-fg-subtle);
 
-  --list-marker-color: rgba(20, 22, 26, 0.55);
-  --list-marker-color-hover: var(--s9-fg);
-  --list-marker-color-collapsed: var(--s9-fg);
+  --list-marker-color: color-mix(in srgb, var(--s9-primary) 72%, transparent);
+  --list-marker-color-hover: var(--s9-primary);
+  --list-marker-color-collapsed: var(--s9-primary);
   --indentation-guide-color: var(--s9-line);
   --indentation-guide-color-active: var(--s9-accent-line);
 
@@ -885,7 +888,7 @@ body {
 
   --icon-color: var(--s9-fg-muted);
   --icon-color-hover: var(--s9-fg);
-  --icon-color-active: var(--s9-fg);
+  --icon-color-active: var(--s9-primary);
   --icon-color-focused: var(--s9-fg);
 
   --scrollbar-bg: transparent;
@@ -916,4 +919,66 @@ body {
 
   --shadow-s: 0 1px 2px rgba(20, 22, 26, 0.06);
   --shadow-l: 0 12px 32px rgba(20, 22, 26, 0.12);
+}
+
+/* Perceptual OKLCH auto-contrast ink on accent buttons & checkboxes (Obsidian 1.6+ / Chromium 119+) */
+@supports (color: oklch(from #f5c451 l c h)) {
+  body {
+    --s9-cta-fg: oklch(from var(--s9-cta-bg) clamp(0.16, calc((l - 0.70) * -1000), 0.99) 0 0);
+  }
+
+  .theme-dark,
+  .theme-light {
+    --s9-primary-fg: oklch(from var(--s9-primary) clamp(0.16, calc((l - 0.70) * -1000), 0.99) 0 0);
+  }
+}
+
+/* Smart Default Light Mode:
+   When Obsidian's Accent Color is untouched (Signal9 default 42 / 89% / 64%) and no
+   Style Settings accent override is active, keep Signal9's crisp monochrome charcoal ink
+   (#14161a) for Light Mode links, active pills, checkboxes & bullets while CTA buttons stay
+   Signature Amber-Gold (#f5c451). Changing Obsidian's Accent Color automatically disables
+   this rule and applies the user's chosen accent across Light Mode as well. */
+@container style(--accent-h: 42) and style(--accent-s: 89%) and style(--accent-l: 64%) {
+  .theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) > * {
+    --s9-primary: #14161a;
+    --s9-primary-hover: #000000;
+    --s9-primary-fg: #fbfbfc;
+    --s9-accent-wash: rgba(20, 22, 26, 0.045);
+    --s9-accent-wash-strong: rgba(20, 22, 26, 0.08);
+    --s9-accent-panel: #ecedef;
+    --s9-accent-line: rgba(20, 22, 26, 0.22);
+    --s9-ring: rgba(20, 22, 26, 0.35);
+    --s9-nav-active-bg: #14161a;
+    --s9-nav-active-border: #14161a;
+    --s9-nav-active-fg: #fbfbfc;
+    --color-accent: #14161a;
+    --color-accent-1: #14161a;
+    --color-accent-2: #000000;
+    --caret-color: #14161a;
+    --background-modifier-active-hover: rgba(20, 22, 26, 0.08);
+    --background-modifier-border-focus: rgba(20, 22, 26, 0.35);
+    --text-accent: #14161a;
+    --text-accent-hover: #000000;
+    --text-selection: rgba(20, 22, 26, 0.14);
+    --link-color: #14161a;
+    --link-color-hover: #000000;
+    --link-external-color: #14161a;
+    --link-external-color-hover: #000000;
+    --blockquote-border-color: #14161a;
+    --s9-checkbox-hover-bg: rgba(20, 22, 26, 0.045);
+    --checkbox-color: #14161a;
+    --checkbox-color-hover: #000000;
+    --checkbox-border-color-hover: #14161a;
+    --checkbox-marker-color: #fbfbfc;
+    --list-marker-color: rgba(20, 22, 26, 0.55);
+    --list-marker-color-hover: #14161a;
+    --list-marker-color-collapsed: #14161a;
+    --indentation-guide-color-active: rgba(20, 22, 26, 0.22);
+    --metadata-property-box-shadow-focus: inset 0 0 0 1px rgba(20, 22, 26, 0.22);
+    --nav-item-background-selected: rgba(20, 22, 26, 0.08);
+    --icon-color-active: #14161a;
+    --graph-node-focused: #14161a;
+    --bases-table-cell-shadow-active: inset 0 0 0 1.5px #14161a;
+  }
 }
