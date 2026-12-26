@@ -292,6 +292,22 @@ assert(
   'Canvas & Bases Integrity Guardrail: Embeds isolated from Canvas/Bases, --canvas-color-1..6 & .canvas-menu styled'
 );
 
+// Guardrail: Obsidian 1.13+ full-color contract for --canvas-color, --canvas-color-1..6 & --callout-color
+assert(
+  !/--canvas-color(?:-[1-6])?\s*:\s*(?:\d+\s*,\s*\d+\s*,\s*\d+|var\(--color-[a-z-]+-rgb\))\s*;/i.test(withoutComments) &&
+    !/--callout-color\s*:\s*(?:\d+\s*,\s*\d+\s*,\s*\d+|var\(--color-[a-z-]+-rgb\))\s*;/i.test(withoutComments) &&
+    !/rgba?\(\s*var\(\s*--(?:canvas|callout)-color\s*\)/i.test(withoutComments),
+  'Obsidian 1.13+ Color Guardrail: --canvas-color(-1..6) & --callout-color use full CSS colors + color-mix() (no bare RGB triplets)'
+);
+
+// Guardrail: Command Palette category prefix & metadata must adapt on selected rows across all modes
+assert(
+  css.includes('.suggestion-item.is-selected .suggestion-prefix') &&
+    css.includes('--s9-nav-active-fg-muted') &&
+    css.includes('--s9-nav-active-highlight'),
+  'Command Palette Contrast Guardrail: .suggestion-prefix, .suggestion-note & .suggestion-highlight adapt cleanly on .is-selected'
+);
+
 // 7. Top-10 Theme Benchmark Audit Guardrails
 assert(
   !/body\s*\{[^}]*--font-text-size\s*:/i.test(withoutComments),

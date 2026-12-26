@@ -422,9 +422,11 @@ input.prompt-input:focus {
   color: var(--s9-nav-active-fg);
 }
 
-.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .suggestion-item.is-selected .suggestion-note,
-.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .suggestion-item.is-selected .suggestion-aux {
-  color: rgba(251, 251, 252, 0.78);
+.suggestion-item.is-selected .suggestion-prefix,
+.suggestion-item.is-selected .suggestion-note,
+.suggestion-item.is-selected .suggestion-aux,
+.suggestion-item.is-selected .suggestion-icon {
+  color: var(--s9-nav-active-fg-muted);
 }
 
 .suggestion-hotkey {
@@ -438,13 +440,8 @@ input.prompt-input:focus {
 }
 
 .suggestion-item.is-selected .suggestion-hotkey {
-  color: var(--s9-nav-active-fg);
-  border-color: var(--s9-nav-active-border);
-}
-
-.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .suggestion-item.is-selected .suggestion-hotkey {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.28);
+  background-color: var(--s9-nav-active-chip-bg);
+  border-color: var(--s9-nav-active-chip-border);
   color: var(--s9-nav-active-fg);
 }
 
@@ -494,8 +491,8 @@ input.prompt-input:focus {
   color: var(--s9-fg-label);
 }
 
-.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .suggestion-item.is-selected .suggestion-highlight {
-  color: var(--s9-cta-bg);
+.suggestion-item.is-selected .suggestion-highlight {
+  color: var(--s9-nav-active-highlight);
 }
 
 /* --------------------------------------------------------------------------

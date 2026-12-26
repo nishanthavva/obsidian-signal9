@@ -128,6 +128,10 @@ body.s9-light-mono-accent.theme-light {
   --s9-nav-active-bg: #14161a;
   --s9-nav-active-border: #14161a;
   --s9-nav-active-fg: #fbfbfc;
+  --s9-nav-active-fg-muted: rgba(251, 251, 252, 0.78);
+  --s9-nav-active-highlight: var(--s9-nav-active-fg);
+  --s9-nav-active-chip-bg: rgba(255, 255, 255, 0.14);
+  --s9-nav-active-chip-border: rgba(255, 255, 255, 0.28);
   --text-selection: rgba(20, 22, 26, 0.14);
   --list-marker-color: rgba(20, 22, 26, 0.55);
   --icon-color-active: var(--s9-fg);

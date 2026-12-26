@@ -126,13 +126,8 @@ body:not(.is-grabbing) .nav-file-title.is-active:hover {
 }
 
 .nav-file-title.is-active .nav-file-tag {
-  color: var(--s9-nav-active-fg);
-  border-color: var(--s9-nav-active-border);
-}
-
-.theme-light:not(.s9-light-gold-accent):not(.s9-accent-sage):not(.s9-accent-slate):not(.s9-accent-rose):not(.s9-accent-terracotta):not(.s9-accent-lavender) .nav-file-title.is-active .nav-file-tag {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.28);
+  background-color: var(--s9-nav-active-chip-bg);
+  border-color: var(--s9-nav-active-chip-border);
   color: var(--s9-nav-active-fg);
 }
 
